@@ -1,23 +1,34 @@
 #!/usr/bin/env node
-// Mental brand-asset generator — deterministic SVG output, zero dependencies (Node 18+).
-// All text is drawn as vector paths (no fonts). Run from repo root.
+// VexMotion brand-asset generator — deterministic SVG output, zero dependencies (Node 18+).
+// All text is drawn as vector paths (no fonts). Run from the repo root.
 //
-//   node scripts/generate-brand-assets.mjs all                      # heroes, release banners, buttons, divider, social SVG
-//   node scripts/generate-brand-assets.mjs header <slug> "TEXT"     # project/assets/headers/<slug>.svg   (54px README section header)
-//   node scripts/generate-brand-assets.mjs release-header <slug> "TEXT"  # project/assets/release/headers/<slug>.svg (42px)
-//   node scripts/generate-brand-assets.mjs button <slug> "TEXT" [filled] # project/assets/buttons/<slug>.svg (46px)
+//   node project/scripts/generate-brand-assets.mjs all        # hero, release banner, buttons, divider, every header
+//   node project/scripts/generate-brand-assets.mjs header <slug> "TEXT"          # project/assets/headers/<slug>.svg (54px)
+//   node project/scripts/generate-brand-assets.mjs release-header <slug> "TEXT"  # project/assets/release/headers/<slug>.svg (42px)
+//   node project/scripts/generate-brand-assets.mjs button <slug> "TEXT" [filled] # project/assets/buttons/<slug>.svg (46px)
 //
-// project/assets/social-preview.png must be re-rasterized after `all` (any SVG->PNG at 1280x640),
-// e.g.: npx @resvg/resvg-js-cli project/assets/social-preview.src.svg -o project/assets/social-preview.png
+// Brand: Vex cobalt #494FDF (dark #2B2F9E, light text #A9ADF5) on black. The V mark is
+// the Vex logo, copied verbatim from the website repository
+// (public/assets/brand/vex-v-cobalto.svg; also kept in project/assets/brand/) — never redrawn.
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-export const ACC = '#FF4655';                 // Mental ember/red accent (static, both themes)
+export const ACC = '#494FDF';                 // Vex cobalt
+export const ACC_DARK = '#2B2F9E';            // Vex cobalt, dark
+export const ACC_LIGHT = '#A9ADF5';           // Vex cobalt, light text
 export const GRAY = '#828994';                // static gray, legible on light + dark GitHub
-export const DARK  = { bg:'#0C0E12', border:'#2A2F38', ink:'#EDEAE4', muted:'#8A919C', rule:'#333944', accent:ACC };
-export const LIGHT = { bg:'#F8F6F2', border:'#DFDAD1', ink:'#1C1E23', muted:'#6E7580', rule:'#D8D3C9', accent:ACC };
+export const T = { bg:'#000000', border:ACC_DARK, ink:'#FFFFFF', muted:ACC_LIGHT, rule:'#1E2160', accent:ACC };
+
+// ——— the Vex V mark (verbatim path from vex-v-cobalto.svg, viewBox 0 0 1160 1080) ———
+export const V_PATH = 'M40.00 40.00 L320.00 40.00 L427.49 380.00 L128.40 380.00 Z M141.40 430.00 L443.29 430.00 L500.20 610.00 L820.00 40.00 L1120.00 40.00 L580.00 1040.00 L300.00 1040.00 Z';
+const V_BOX = { x:40, y:40, w:1080, h:1000 };   // the mark's own bounding box inside that viewBox
+export const vWidth = h => h * V_BOX.w / V_BOX.h;
+/** The V mark with its bounding box at (x, y), h tall. */
+export function vMark(x, y, h, color) {
+  return `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${vWidth(h).toFixed(1)}" height="${h.toFixed(1)}" viewBox="${V_BOX.x} ${V_BOX.y} ${V_BOX.w} ${V_BOX.h}"><path fill="${color}" d="${V_PATH}"/></svg>`;
+}
 
 // ——— stroke font (single-stroke engineered glyphs, cap height 100, y=0 top / 100 baseline) ———
-// Used for headers, buttons, taglines, labels. Stroke width 15u at render (19u for buttons).
+// Used for the wordmark, headers, buttons, taglines, labels. Inherited from upstream Mental's generator.
 export const F = {
 'A':{w:70,l:[[[0,100],[35,0],[70,100]],[[13,68],[57,68]]]},
 'B':{w:56,l:[[[0,0],[0,100]],[[0,0],[42,0],[54,10],[54,38],[42,48],[0,48]],[[42,48],[56,58],[56,90],[44,100],[0,100]]]},
@@ -54,104 +65,92 @@ export const F = {
 '-':{w:40,l:[[[0,50],[40,50]]]},
 '&':{w:66,l:[[[62,52],[24,96],[10,96],[2,88],[2,74],[46,32],[46,12],[36,0],[20,0],[10,10],[10,26],[64,96]]]},
 };
-// NOTE: '8' second loop above must start [13,47]... if a digit/letter is missing, author it in this
-// style: straight segments + faceted corners, drawn on a 100-tall box starting at x=0, w = true bbox.
-
-// ——— wordmark glyphs (FILLED Valorant-style letterforms; bbox-exact: x spans 0..w) ———
-// M: traced from the owner's reference, 25% narrowed, stroke t=19.3, parametric junctions.
-export const VG = {
-'M':{w:109,p:[[[0,100],[44.7,0],[62,0],[62,69],[89.7,0],[109,0],[109,100],[89.7,100],[89.7,48.1],[68.9,100],[42.7,100],[42.7,47.7],[19.3,100]]]},
-'E':{w:54,p:[[[0,0],[54,0],[48,20],[21,20],[21,40],[46,40],[40,60],[21,60],[21,80],[54,80],[54,100],[0,100]]]},
-'N':{w:66,p:[[[0,100],[0,0],[21,0],[45,56],[45,0],[66,0],[66,100],[45,100],[21,44],[21,100]]]},
-'T':{w:58,p:[[[0,0],[58,0],[52,20],[39,20],[39,100],[19,100],[19,20],[0,20]]]},
-'A':{w:66,p:[[[0,100],[24,0],[42,0],[66,100],[45,100],[33,44],[21,100]]]},
-'L':{w:50,p:[[[0,0],[21,0],[21,80],[50,80],[50,92],[42,100],[0,100]]]},
-};
-// Optical compensation: A and L sit 10u left of their metric slot (closes the T's open right cutout).
-export const SHIFT = { A:-10, L:-10 };
-export const WORD_GAP = cap => 0.16*cap;   // uniform bbox-edge-to-edge letter gap
+// A missing glyph is authored in this style: straight segments + faceted corners, drawn on a
+// 100-tall box starting at x=0, w = true bbox.
 
 export function measure(t,cap,tr){const s=cap/100;let w=0;for(const ch of t){w+=(ch===' '?44:(F[ch]?F[ch].w:44))*s+tr;}return w-tr;}
 export function drawText(t,x,y,cap,color,swU,tr){const s=cap/100;let cx=x,out='';for(const ch of t){if(ch===' '||!F[ch]){cx+=44*s+tr;continue;}for(const pl of F[ch].l){out+=`<polyline points="${pl.map(p=>((cx+p[0]*s).toFixed(1)+','+(y+(p[1]-100)*s).toFixed(1))).join(' ')}" fill="none" stroke="${color}" stroke-width="${(swU*s).toFixed(2)}" stroke-linecap="square" stroke-linejoin="round"/>`;}cx+=F[ch].w*s+tr;}return out;}
-export function valText(t,x,y,cap,color){const gap=WORD_GAP(cap),s=cap/100;let cx=x,out='';for(const ch of t){const g=VG[ch];if(!g){cx+=44*s+gap;continue;}const dx=(SHIFT[ch]||0)*s;for(const poly of g.p)out+=`<polygon points="${poly.map(p=>((cx+dx+p[0]*s).toFixed(1)+','+(y+(p[1]-100)*s).toFixed(1))).join(' ')}" fill="${color}"/>`;cx+=g.w*s+gap;}return out;}
-export function valWidth(t,cap){const gap=WORD_GAP(cap),s=cap/100;let w=0;for(const ch of t)w+=(VG[ch]?VG[ch].w:44)*s+gap;return w-gap-10*s;}
-export function marker(cx,cy,r,color,sw){const a=r*0.40,b=r*0.94;let s='';for(const[dx,dy]of[[1,1],[1,-1],[-1,1],[-1,-1]])s+=`<line x1="${(cx+dx*a).toFixed(1)}" y1="${(cy+dy*a).toFixed(1)}" x2="${(cx+dx*b).toFixed(1)}" y2="${(cy+dy*b).toFixed(1)}" stroke="${color}" stroke-width="${sw}" stroke-linecap="square"/>`;const d=sw*0.78;return s+`<rect x="${(cx-d).toFixed(1)}" y="${(cy-d).toFixed(1)}" width="${(d*2).toFixed(1)}" height="${(d*2).toFixed(1)}" fill="${color}" transform="rotate(45 ${cx} ${cy})"/>`;}
 export const SVG=(w,h,body)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
 export const cutPanel=(x,y,w,h,c)=>`M${x+c},${y} H${x+w} V${y+h-c} L${x+w-c},${y+h} H${x} V${y+c} Z`;
-const ruler=(w,h,n,T,sw)=>{let b='';for(let i=1;i<n;i++){const tx=(w/n)*i;b+=`<line x1="${tx}" y1="1.5" x2="${tx}" y2="7.5" stroke="${T.rule}" stroke-width="${sw}"/><line x1="${tx}" y1="${h-1.5}" x2="${tx}" y2="${h-7.5}" stroke="${T.rule}" stroke-width="${sw}"/>`;}return b;};
-const TAG='ASYNC PVP & CLASSIC COMBAT';
+const ruler=(w,h,n,sw)=>{let b='';for(let i=1;i<n;i++){const tx=(w/n)*i;b+=`<line x1="${tx}" y1="1.5" x2="${tx}" y2="7.5" stroke="${T.rule}" stroke-width="${sw}"/><line x1="${tx}" y1="${h-1.5}" x2="${tx}" y2="${h-7.5}" stroke="${T.rule}" stroke-width="${sw}"/>`;}return b;};
 
-export function hero(T){
-  const w=860,h=240,cap=78,mR=30,mGap=32;
-  const wordW=valWidth('MENTAL',cap),total=mR*2+mGap+wordW,x0=(w-total)/2,base=h*0.585;
-  let b=`<path d="${cutPanel(1.5,1.5,w-3,h-3,16)}" fill="${T.bg}" stroke="${T.border}" stroke-width="2"/>`+ruler(w,h,12,T,1.5);
-  b+=marker(x0+mR,base-cap*0.5,mR,T.accent,7)+valText('MENTAL',x0+mR*2+mGap,base,cap,T.ink);
-  const tcap=13,ttr=6,tw=measure(TAG,tcap,ttr),ty=base+45,rl=48,rg=20,tx0=(w-tw)/2;
-  b+=`<line x1="${tx0-rg-rl}" y1="${ty-tcap*0.42}" x2="${tx0-rg}" y2="${ty-tcap*0.42}" stroke="${T.rule}" stroke-width="1.5"/>`;
-  b+=`<line x1="${tx0+tw+rg}" y1="${ty-tcap*0.42}" x2="${tx0+tw+rg+rl}" y2="${ty-tcap*0.42}" stroke="${T.rule}" stroke-width="1.5"/>`;
+const NAME='VEXMOTION', TAG='CLASSIC COMBAT, ENGINEERED';
+
+/** The lockup: V mark + VEXMOTION, the mark as tall as the letters. Returns {svg, w}. */
+function lockup(x,base,cap,sw,tr,gap){
+  const vw=vWidth(cap);
+  return { svg: vMark(x,base-cap,cap,T.accent)+drawText(NAME,x+vw+gap,base,cap,T.ink,sw,tr), w: vw+gap+measure(NAME,cap,tr) };
+}
+
+export function hero(){
+  const w=860,h=240,cap=54,sw=17,tr=9,gap=26,base=h*0.56;
+  const lw=vWidth(cap)+gap+measure(NAME,cap,tr);
+  let b=`<path d="${cutPanel(1.5,1.5,w-3,h-3,16)}" fill="${T.bg}" stroke="${T.border}" stroke-width="2"/>`+ruler(w,h,12,1.5);
+  b+=lockup((w-lw)/2,base,cap,sw,tr,gap).svg;
+  const tcap=13,ttr=6,tw=measure(TAG,tcap,ttr),ty=base+48,rl=48,rg=20,tx0=(w-tw)/2;
+  b+=`<line x1="${tx0-rg-rl}" y1="${ty-tcap*0.42}" x2="${tx0-rg}" y2="${ty-tcap*0.42}" stroke="${T.border}" stroke-width="1.5"/>`;
+  b+=`<line x1="${tx0+tw+rg}" y1="${ty-tcap*0.42}" x2="${tx0+tw+rg+rl}" y2="${ty-tcap*0.42}" stroke="${T.border}" stroke-width="1.5"/>`;
   b+=drawText(TAG,tx0,ty,tcap,T.muted,14,ttr);
   return SVG(w,h,b);
 }
-export function banner(T){
-  const w=860,h=120,cap=44,mR=17,base=(h+cap)/2;
-  let b=`<path d="${cutPanel(1.5,1.5,w-3,h-3,12)}" fill="${T.bg}" stroke="${T.border}" stroke-width="2"/>`+ruler(w,h,12,T,1.5);
-  b+=marker(42+mR,base-cap*0.5,mR,T.accent,4.5)+valText('MENTAL',42+mR*2+20,base,cap,T.ink);
+export function banner(){
+  const w=860,h=120,cap=32,base=(h+cap)/2;
+  let b=`<path d="${cutPanel(1.5,1.5,w-3,h-3,12)}" fill="${T.bg}" stroke="${T.border}" stroke-width="2"/>`+ruler(w,h,12,1.5);
+  b+=lockup(42,base,cap,17,6,16).svg;
   const label='RELEASE',lcap=15,ltr=6.5,lw=measure(label,lcap,ltr),lx=w-42-lw,lbase=(h+lcap)/2;
-  b+=`<line x1="${lx-24-52}" y1="${lbase-lcap*0.42}" x2="${lx-24}" y2="${lbase-lcap*0.42}" stroke="${T.rule}" stroke-width="1.5"/>`;
-  b+=drawText(label,lx,lbase,lcap,T.accent,15,ltr);
-  return SVG(w,h,b);
-}
-export function social(){
-  const T=DARK,w=1280,h=640,cap=128,mR=52,mGap=54;
-  let b=`<rect width="${w}" height="${h}" fill="${T.bg}"/><rect x="24" y="24" width="${w-48}" height="${h-48}" fill="none" stroke="${T.border}" stroke-width="2"/>`;
-  for(let i=1;i<16;i++){const tx=24+((w-48)/16)*i;b+=`<line x1="${tx}" y1="24" x2="${tx}" y2="38" stroke="${T.rule}" stroke-width="2"/><line x1="${tx}" y1="${h-24}" x2="${tx}" y2="${h-38}" stroke="${T.rule}" stroke-width="2"/>`;}
-  const wordW=valWidth('MENTAL',cap),total=mR*2+mGap+wordW,x0=(w-total)/2,base=372;
-  b+=marker(x0+mR,base-cap*0.5,mR,T.accent,12)+valText('MENTAL',x0+mR*2+mGap,base,cap,T.ink);
-  const tcap=22,ttr=10,tw=measure(TAG,tcap,ttr),tx0=(w-tw)/2,ty=base+80,rl=84,rg=34;
-  b+=`<line x1="${tx0-rg-rl}" y1="${ty-tcap*0.42}" x2="${tx0-rg}" y2="${ty-tcap*0.42}" stroke="${T.rule}" stroke-width="2"/>`;
-  b+=`<line x1="${tx0+tw+rg}" y1="${ty-tcap*0.42}" x2="${tx0+tw+rg+rl}" y2="${ty-tcap*0.42}" stroke="${T.rule}" stroke-width="2"/>`;
-  b+=drawText(TAG,tx0,ty,tcap,T.muted,14,ttr);
+  b+=`<line x1="${lx-24-52}" y1="${lbase-lcap*0.42}" x2="${lx-24}" y2="${lbase-lcap*0.42}" stroke="${T.border}" stroke-width="1.5"/>`;
+  b+=drawText(label,lx,lbase,lcap,T.muted,15,ltr);
   return SVG(w,h,b);
 }
 export function header(text){        // 54px README section header
-  const cap=20,tr=6.2,mR=10,gap=17,h=54;
-  const tw=measure(text,cap,tr),w=Math.ceil(mR*2+gap+tw+4),base=(h+cap)/2;
-  return SVG(w,h,marker(mR+1,base-cap*0.5,mR,ACC,3)+drawText(text,mR*2+gap,base,cap,ACC,15,tr));
+  const cap=20,tr=6.2,gap=14,h=54,vh=cap;
+  const tw=measure(text,cap,tr),vw=vWidth(vh),w=Math.ceil(1+vw+gap+tw+4),base=(h+cap)/2;
+  return SVG(w,h,vMark(1,base-vh,vh,ACC)+drawText(text,1+vw+gap,base,cap,ACC,15,tr));
 }
 export function releaseHeader(text){ // 42px release-notes header
-  const cap=16,tr=5,mR=8,gap=14,h=42;
-  const tw=measure(text,cap,tr),w=Math.ceil(mR*2+gap+tw+4),base=(h+cap)/2;
-  return SVG(w,h,marker(mR+1,base-cap*0.5,mR,ACC,2.5)+drawText(text,mR*2+gap,base,cap,ACC,15,tr));
+  const cap=16,tr=5,gap=12,h=42,vh=cap;
+  const tw=measure(text,cap,tr),vw=vWidth(vh),w=Math.ceil(1+vw+gap+tw+4),base=(h+cap)/2;
+  return SVG(w,h,vMark(1,base-vh,vh,ACC)+drawText(text,1+vw+gap,base,cap,ACC,15,tr));
 }
 export function button(label,filled){ // 46px download/releases-style button
   const cap=13.5,tr=4,h=46,pad=26,tw=measure(label,cap,tr);
   const iconW=filled?12+15:0,w=Math.ceil(pad+iconW+tw+pad),base=(h+cap)/2;
   const shape=`M0,0 H${w} V${h-9} L${w-9},${h} H0 Z`;let b='';
   if(filled){
-    b+=`<path d="${shape}" fill="${ACC}"/>`;const icx=pad+6,c='#F7F2EC';
+    b+=`<path d="${shape}" fill="${ACC}"/>`;const icx=pad+6,c='#FFFFFF';
     b+=`<line x1="${icx}" y1="15" x2="${icx}" y2="26" stroke="${c}" stroke-width="2.4" stroke-linecap="square"/>`;
     b+=`<polyline points="${icx-4.5},22 ${icx},27.5 ${icx+4.5},22" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="square"/>`;
     b+=`<line x1="${icx-6}" y1="31.5" x2="${icx+6}" y2="31.5" stroke="${c}" stroke-width="2.4" stroke-linecap="square"/>`;
-    b+=drawText(label,pad+iconW,base,cap,'#F7F2EC',19,tr);
+    b+=drawText(label,pad+iconW,base,cap,c,19,tr);
   } else {
     b+=`<path d="${shape}" fill="none" stroke="${GRAY}" stroke-width="2.5"/>`+drawText(label,pad,base,cap,GRAY,19,tr);
   }
   return SVG(w,h,b);
 }
 export function divider(){
-  const w=260,h=22,cy=11;
-  return SVG(w,h,`<line x1="0" y1="${cy}" x2="102" y2="${cy}" stroke="${GRAY}" stroke-width="1.6"/>`+marker(130,cy,9,ACC,2.8)+`<line x1="158" y1="${cy}" x2="260" y2="${cy}" stroke="${GRAY}" stroke-width="1.6"/>`);
+  const w=260,h=22,cy=11,vh=14,vw=vWidth(vh);
+  return SVG(w,h,`<line x1="0" y1="${cy}" x2="108" y2="${cy}" stroke="${GRAY}" stroke-width="1.6"/>`+vMark(130-vw/2,cy-vh/2,vh,ACC)+`<line x1="152" y1="${cy}" x2="260" y2="${cy}" stroke="${GRAY}" stroke-width="1.6"/>`);
 }
+
+/** Every README / release-notes header, slug → text (the README alt text, upper-cased). */
+export const HEADERS = {
+  'features':'FEATURES', 'getting-started':'GETTING STARTED', 'modern-legacy':'MODERN OR LEGACY KNOCKBACK',
+  'presets':'KNOCKBACK PRESETS', 'faster':'FASTER THAN VANILLA', 'ingame':'IN-GAME MANAGEMENT',
+  'configuration':'CONFIGURATION', 'ruleset':'THE 1.8 RULESET', 'faq':'FAQ', 'compatibility':'COMPATIBILITY',
+  'developers':'FOR DEVELOPERS', 'metrics':'METRICS',
+};
+export const RELEASE_HEADERS = { 'changes':'CHANGES', 'fixes':'FIXES' };
 
 // ——— CLI ———
 const [,,cmd,a,b,c] = process.argv;
-const put=(p,s)=>{mkdirSync(p.replace(/\/[^/]+$/,''),{recursive:true});writeFileSync(p,s);console.log('wrote',p);};
+const put=(p,s)=>{mkdirSync(p.replace(/\/[^/]+$/,''),{recursive:true});writeFileSync(p,s+'\n');console.log('wrote',p);};
 if (cmd==='all'){
-  put('project/assets/hero-dark.svg',hero(DARK)); put('project/assets/hero.svg',hero(LIGHT));
-  put('project/assets/release/banner-dark.svg',banner(DARK)); put('project/assets/release/banner.svg',banner(LIGHT));
+  put('project/assets/hero.svg',hero());
+  put('project/assets/release/banner.svg',banner());
   put('project/assets/buttons/download.svg',button('DOWNLOAD LATEST',true)); put('project/assets/buttons/releases.svg',button('ALL RELEASES',false));
-  put('project/assets/divider.svg',divider()); put('project/assets/social-preview.src.svg',social());
-  console.log('NOTE: rasterize project/assets/social-preview.src.svg -> project/assets/social-preview.png (1280x640)');
+  put('project/assets/divider.svg',divider());
+  for (const [slug,text] of Object.entries(HEADERS)) put(`project/assets/headers/${slug}.svg`, header(text));
+  for (const [slug,text] of Object.entries(RELEASE_HEADERS)) put(`project/assets/release/headers/${slug}.svg`, releaseHeader(text));
 } else if (cmd==='header' && a && b) put(`project/assets/headers/${a}.svg`, header(b.toUpperCase()));
 else if (cmd==='release-header' && a && b) put(`project/assets/release/headers/${a}.svg`, releaseHeader(b.toUpperCase()));
 else if (cmd==='button' && a && b) put(`project/assets/buttons/${a}.svg`, button(b.toUpperCase(), c==='filled'));

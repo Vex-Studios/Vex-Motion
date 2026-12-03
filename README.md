@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="project/assets/battlemotion-hero-dark.png">
-    <img src="project/assets/hero.svg" width="860" alt="VexMotion — classic combat, engineered">
-  </picture>
+  <img src="project/assets/hero.svg" width="860" alt="VexMotion — classic combat, engineered">
 </p>
 
 <p align="center">

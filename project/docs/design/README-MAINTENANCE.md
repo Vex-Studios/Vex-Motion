@@ -3,16 +3,16 @@
 How to change `README.md` without breaking the system. Read `docs/design/BRAND-GUIDE.md` first.
 
 ## Structure (in order)
-1. Hero (`<picture>` dark/light) + download/releases buttons
+1. Hero (one black panel, both themes) + download/releases buttons
 2. Positioning paragraph ("Classic 1.7.10 combat…")
-3. Live player chart (`<picture>` → `project/assets/stats/players{,-dark}.svg`, linked to bStats)
+3. (no player chart — bStats is off until VexMotion registers its own id)
 4. FEATURES — 2×3 card table
 5. GETTING STARTED — 3 steps + config/migration paragraph + no-dependencies blockquote
 6. MODERN OR LEGACY — the two knockback calculations
 7. KNOCKBACK PRESETS — 4-row preset table + the rest of the library
 8. FASTER THAN VANILLA (`<a id="faster-than-vanilla">`) — bulleted; linked from the hitreg card ("How? ⌖")
 9. IN-GAME MANAGEMENT · CONFIGURATION · THE 1.8 RULESET · FAQ · COMPATIBILITY · FOR DEVELOPERS
-10. Divider + footer (`MENTAL by @owengregson`)
+10. Divider + footer (`VexMotion by Vex Studios`)
 
 Section headings are SVG images (`height="54"`, centered `<p align="center">`), never `#` text —
 except inside FOR DEVELOPERS where `###` is allowed. `<br>` between major blocks.
@@ -27,12 +27,12 @@ library of switchable modules", "every supported server". Version FACTS are fine
 
 ## Verified facts (do not contradict; do not invent beyond)
 Paper 1.9.4 → 26.x one jar no flags · Folia supported, release-gated · Java 8+ (Multi-Release jar)
-· zero dependencies (PlaceholderAPI optional) · knockback profile is server-wide · `/mental`
-(alias `/mtl`, op by default), `/mental reload` from console · legacy presets in `profiles/legacy/`
+· zero dependencies (PlaceholderAPI optional) · knockback profile is server-wide · `/vexmotion`
+(aliases `/battlemotion`, `/mental`, `/mtl`; op by default), `/vexmotion reload` from console · legacy presets in `profiles/legacy/`
 (signature, lunar, badlion, velt, kohi, minehq, mmc, legacy-1.7, legacy-1.8, custom), modern in
 `profiles/modern/` (modern-vanilla, modern-uplift, modern-combo) · era modules all default OFF ·
-modules: api/kernel/platform/core/compat-folia/tester · public API `me.vexmc:mental-api` (gen 3),
-jar attached to every release · MIT · bStats metrics, opt-out in `config.yml` · fast-path claims
+modules: api/kernel/platform/core/compat-folia/tester · public API `dev.battleclient:battlemotion-api` (gen 3),
+jar attached to every release · MIT · bStats off until VexMotion registers its own id · fast-path claims
 per `project/docs/fast-path.md` (netty-thread read, sub-tick, pre-send, 1.19.4+ bundle, 10–50 ms vanilla
 dead time, TPS-independent registration). **No fabricated screenshots — all art is vector.**
 
@@ -59,12 +59,3 @@ tag), and `{{CHANGELOG}}` (every commit since the last release).
 - **Format / styling** → edit `.github/RELEASE-TEMPLATE.md`; keep the three tokens and the
   absolute raw.githubusercontent image URLs (release pages don't resolve relative paths).
 
-## Player chart
-`project/scripts/render-bstats-chart.mjs` renders `project/assets/stats/players{,-dark}.svg` (players only, last
-14 days). `.github/workflows/bstats-chart.yml` re-renders them every 6 hours and force-pushes the
-result as a single orphan commit to the `bstats-charts` data branch; the README embeds the charts
-from that branch by absolute raw.githubusercontent URL (main is branch-protected, so the refresh
-never lands on main — and release changelogs stay free of chart noise). The copies committed on
-main are a static snapshot; the data branch is the live source. To restyle the chart, edit the
-script's theme objects/renderer — keep it consistent with BRAND-GUIDE (panel, ruler ticks, accent
-line) — then run the workflow once (workflow_dispatch) to publish.
