@@ -1,6 +1,6 @@
 name: VexMotion
 version: '${version}'
-main: me.vexmc.mental.v5.MentalPluginV5
+main: lat.vex.motion.core.VexMotionPlugin
 api-version: '${apiVersion}'
 folia-supported: true
 description: VexMotion — classic 1.7/1.8 combat for modern servers — era knockback and hit registration, latency compensation, and an optional full 1.8 ruleset.

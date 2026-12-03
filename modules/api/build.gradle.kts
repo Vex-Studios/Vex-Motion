@@ -6,7 +6,7 @@ plugins {
  *  API binary-compatibility gate (R12).
  *
  *  The public :api surface may only GROW. `apiCompat` compares the freshly
- *  built jar against the committed v2.2.2 baseline (gradle/api-baseline/) with
+ *  built jar against the committed 4.0.0 baseline (gradle/api-baseline/) with
  *  japicmp and fails on ANY binary-incompatible change — a removed class,
  *  a removed or re-signed method. Additive changes (a new default method such
  *  as apiVersion(), a new event) are binary compatible and pass. It is wired
@@ -34,25 +34,25 @@ java {
 
 publishing {
     publications {
-        create<MavenPublication>("battleMotionApi") {
+        create<MavenPublication>("vexMotionApi") {
             from(components["java"])
-            groupId = "dev.battleclient"
-            artifactId = "battlemotion-api"
+            groupId = "lat.vex"
+            artifactId = "vexmotion-api"
             version = providers.gradleProperty("apiVersion").get()
             pom {
-                name.set("battlemotion-api")
-                description.set("Battle Motion's public combat-integration surface (API generation 3)")
+                name.set("vexmotion-api")
+                description.set("VexMotion's public combat-integration surface (API generation 4)")
             }
         }
     }
 }
 
-val apiBaselineJar = rootProject.layout.projectDirectory.file("gradle/api-baseline/api-2.2.2.jar").asFile
+val apiBaselineJar = rootProject.layout.projectDirectory.file("gradle/api-baseline/api-4.0.0.jar").asFile
 
 val apiCompat = tasks.register<JavaExec>("apiCompat") {
     group = "verification"
     description = "Fails on binary-incompatible changes to the :api surface versus the " +
-            "committed v2.2.2 baseline (additive-only policy)."
+            "committed 4.0.0 baseline (additive-only policy)."
     dependsOn(tasks.named("jar"))
     classpath = japicmp
     mainClass.set("japicmp.JApiCmp")

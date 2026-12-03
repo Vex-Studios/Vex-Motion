@@ -31,7 +31,7 @@ Paper 1.9.4 → 26.x one jar no flags · Folia supported, release-gated · Java 
 (aliases `/battlemotion`, `/mental`, `/mtl`; op by default), `/vexmotion reload` from console · legacy presets in `profiles/legacy/`
 (signature, lunar, badlion, velt, kohi, minehq, mmc, legacy-1.7, legacy-1.8, custom), modern in
 `profiles/modern/` (modern-vanilla, modern-uplift, modern-combo) · era modules all default OFF ·
-modules: api/kernel/platform/core/compat-folia/tester · public API `dev.battleclient:battlemotion-api` (gen 3),
+modules: api/kernel/platform/core/compat-folia/tester · public API `lat.vex:vexmotion-api` (4.x),
 jar attached to every release · MIT · bStats off until VexMotion registers its own id · fast-path claims
 per `project/docs/fast-path.md` (netty-thread read, sub-tick, pre-send, 1.19.4+ bundle, 10–50 ms vanilla
 dead time, TPS-independent registration). **No fabricated screenshots — all art is vector.**

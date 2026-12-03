@@ -241,12 +241,12 @@ run_one() {
     # so the tester's verdict cannot see them — a PASS with matches is downgraded
     # to FAIL with the offending lines echoed. ("to VexMotion" deliberately also
     # matches VexMotionTester — both jars are ours.) A linkage-error line counts
-    # only when its following stack frames name me.vexmc.mental.
+    # only when its following stack frames name lat.vex.motion.
     if [ "$verdict" = "PASS" ]; then
         local scan
-        scan=$( { grep -E "has failed to register events for class me\.vexmc\.mental\.|Could not pass event .* to VexMotion" "$log"; \
+        scan=$( { grep -E "has failed to register events for class lat.vex.motion\.|Could not pass event .* to VexMotion" "$log"; \
                   awk '/java\.lang\.(NoSuchFieldError|NoSuchMethodError|NoClassDefFoundError)/ {err=$0; pend=1; next} \
-                       pend && /^[[:space:]]*at / { if (index($0, "me.vexmc.mental") > 0) {print err; pend=0}; next } \
+                       pend && /^[[:space:]]*at / { if (index($0, "lat.vex.motion") > 0) {print err; pend=0}; next } \
                        {pend=0}' "$log"; } 2>/dev/null )
         if [ -n "$scan" ]; then
             verdict="FAIL(log-scan)"

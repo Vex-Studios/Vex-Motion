@@ -81,7 +81,7 @@ sequence forms and sustains a combo — is asserted in `ComboSuite` (Task 4).
 
 ## §9 mitigation preview — deferred to 3.1
 
-`MentalCombat.previewFinalDamage(...)` (the §9 mitigation curve as data, which
+`VexMotionCombat.previewFinalDamage(...)` (the §9 mitigation curve as data, which
 would let SE retire its hand-tuned `combat.attack-scale` 5.0) is **not shipped in
 3.0.0.** `Capability.MITIGATION_PREVIEW` exists and `has(...)` reports `false`
 for it; `BootSuite` pins that false so the deferral can never silently flip. The
@@ -90,17 +90,17 @@ the same capability with no break.
 
 ## `combat()` nullness — keyed on combo DETECTION being live
 
-`Mental.get().combat()` returns null when the `COMBO_QUERY` capability is absent
+`VexMotion.get().combat()` returns null when the `COMBO_QUERY` capability is absent
 OR **while no combo-family module is enabled.** "Enabled" is `comboKeepers > 0`
 (`SessionService.comboDetectionLive()`) — i.e. **COMBO_HOLD *or*
 COMBO_REACH_HANDICAP**, not COMBO_HOLD alone. Both features spin up the per-victim
 tracker; keying nullness on COMBO_HOLD only would fire chain events (under
 reach-handicap-only) while `combat()` answered null, an incoherent state. The
 facade's javadoc says "while no combo-family module is enabled" for exactly this
-reason (`MentalPluginV5.combatQuery()` → `comboDetectionLive()`).
+reason (`VexMotionPlugin.combatQuery()` → `comboDetectionLive()`).
 
-A held `MentalCombat` handle degrades safely across a toggle-off or plugin
-disable: `MentalCombatService` re-checks `comboDetectionLive()` per call and
+A held `VexMotionCombat` handle degrades safely across a toggle-off or plugin
+disable: `VexMotionCombatService` re-checks `comboDetectionLive()` per call and
 answers the NONE/false shapes, never an exception, never stale ACTIVE state.
 
 ## Active-chain attacker-switch END — keeps `EXPIRED` (frozen public enum)
@@ -129,7 +129,7 @@ Plugin disable now runs, in order:
    live tracker's balanced `DISABLED` terminal (`ComboEndEvent` /
    `ComboChainAbortEvent`) so no consumer ever sees `register(null)` with an
    unbalanced sequence still open.
-3. `Mental.register(null)` + services-manager unregister.
+3. `VexMotion.register(null)` + services-manager unregister.
 4. `sessions.shutdown()`.
 
 The drain terminals fire on the **disabling thread** (main / the shutdown
@@ -139,13 +139,13 @@ during disable, after every region task is already being torn down; a normal
 runtime terminal still fires on the victim's owning region thread. The §11.5
 plugin-disable half is enforced by this construction plus review (the tester
 cannot disable Mental mid-run without killing the harness); the module-toggle
-half is tested live (`ComboSuite`). See `MentalPluginV5.onDisable`.
+half is tested live (`ComboSuite`). See `VexMotionPlugin.onDisable`.
 
 ## Tick reference frame — NAMED per platform, never the server tick
 
 Every tick value in the surface (event `getTick/getStartedTick/getEndedTick/
 getGapDeadlineTick`, `ComboView.lastKnockTick/gapDeadlineTick`,
-`MentalCombat.currentTick()`) lives in **Mental's own session clock frame**, and
+`VexMotionCombat.currentTick()`) lives in **Mental's own session clock frame**, and
 which concrete clock backs it depends on the platform:
 
 - **Modern Paper:** `PaperTickClock`, reading `Bukkit.getCurrentTick()` (netty-safe
@@ -159,14 +159,14 @@ which concrete clock backs it depends on the platform:
   **monotonic and shared across all victims**, but **NOT comparable to the server
   tick or any foreign counter.**
 
-Selection lives in one place: `MentalPluginV5` picks `CounterTickClock` when
+Selection lives in one place: `VexMotionPlugin` picks `CounterTickClock` when
 `capabilities.folia() || !capabilities.currentTick()`, else `PaperTickClock`. The
 only sanctioned comparisons are deltas against other values from this surface —
-above all `MentalCombat.currentTick()`, which exists so a consumer computes "ticks
+above all `VexMotionCombat.currentTick()`, which exists so a consumer computes "ticks
 remaining until the gap deadline" and schedules in its *own* scheduler by delta,
 never by absolute value.
 
-The api↔kernel sentinel translation is pinned too: api `MentalCombat.NO_TICK ==
+The api↔kernel sentinel translation is pinned too: api `VexMotionCombat.NO_TICK ==
 -1L`, kernel `TickStamp.NO_TICK == Integer.MIN_VALUE`; the core boundary
 translates and never leaks the kernel value.
 

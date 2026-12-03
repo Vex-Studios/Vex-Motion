@@ -48,8 +48,8 @@ tasks.shadowJar {
     archiveClassifier.set("modern")
     destinationDirectory.set(layout.buildDirectory.dir("jvmdg-stage"))
 
-    relocate("xyz.jpenilla.reflectionremapper", "me.vexmc.mental.tester.lib.reflectionremapper")
-    relocate("net.fabricmc.mappingio", "me.vexmc.mental.tester.lib.mappingio")
+    relocate("xyz.jpenilla.reflectionremapper", "lat.vex.motion.tester.lib.reflectionremapper")
+    relocate("net.fabricmc.mappingio", "lat.vex.motion.tester.lib.mappingio")
 }
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ tasks.shadowJar {
  *  The tester ships the SAME Multi-Release mega-jar shape as core so it loads on
  *  the Java-8 legacy servers (base v52) and keeps running original v61 bytecode on
  *  modern ones. Its jvmdg runtime relocates under a DISTINCT prefix
- *  (me/vexmc/mental/tester/lib/jvmdg/) — the load-bearing D-8 isolation: two
+ *  (lat/vex/motion/tester/lib/jvmdg/) — the load-bearing D-8 isolation: two
  *  downgraded plugins sharing a same-FQN pruned runtime cross-link and fail on the
  *  server's shared class cache (both failure modes were reproduced live in the spike).
  *
@@ -128,7 +128,7 @@ val megaJar = jvmdg.defaultShadeTask
 megaJar.configure {
     inputFile.set(downgradeMegaJar.flatMap { it.archiveFile })
     downgradeTo.set(JavaVersion.VERSION_1_8)
-    shadePath.set { "me/vexmc/mental/tester/lib/jvmdg/" }
+    shadePath.set { "lat/vex/motion/tester/lib/jvmdg/" }
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
     archiveBaseName.set("VexMotionTester")
     archiveClassifier.set("")

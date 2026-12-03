@@ -13,3 +13,7 @@
   release notes.
 - No usage statistics are sent: the bStats hook stays off until VexMotion has its own
   bStats id.
+- For plugin developers: the API moved to `lat.vex:vexmotion-api` 4.0.0 (package
+  `lat.vex.motion.api`, entry point `VexMotion.get()`). Plugins built against the old
+  `me.vexmc.mental` API need a recompile.
+- Paper 26.2 and 26.3 are recognised and supported.

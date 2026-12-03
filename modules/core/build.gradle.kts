@@ -121,15 +121,15 @@ tasks.shadowJar {
 
     from(project(":compat-folia").sourceSets.main.get().output)
 
-    relocate("com.github.retrooper.packetevents", "me.vexmc.mental.lib.packetevents.api")
-    relocate("io.github.retrooper.packetevents", "me.vexmc.mental.lib.packetevents.impl")
-    relocate("org.bstats", "me.vexmc.mental.lib.bstats")
+    relocate("com.github.retrooper.packetevents", "lat.vex.motion.lib.packetevents.api")
+    relocate("io.github.retrooper.packetevents", "lat.vex.motion.lib.packetevents.impl")
+    relocate("org.bstats", "lat.vex.motion.lib.bstats")
     // Relocate the shaded Adventure (adventure-api + adventure-key + examination,
     // all under net.kyori) so it never collides with — or falls back to — Paper's
     // native Adventure. Every net.kyori reference in core resolves to this copy;
     // no Component crosses a Bukkit boundary (TextPort is the only sink), so on
     // modern servers this copy is inert and on legacy it is the only one present.
-    relocate("net.kyori", "me.vexmc.mental.lib.adventure")
+    relocate("net.kyori", "lat.vex.motion.lib.adventure")
 }
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ tasks.shadowJar {
  *  already ≤ v52 (packetevents/bstats/adventure targets) get no MR duplicate.
  *
  *  jvmdg's ShadeJar then relocates jvmdg's own runtime helpers under
- *  me/vexmc/mental/lib/jvmdg/ and emits the canonical VexMotion-<version>.jar — the
+ *  lat/vex/motion/lib/jvmdg/ and emits the canonical VexMotion-<version>.jar — the
  *  ONLY VexMotion-*.jar in build/libs. Every consumer (build, the run tasks, the
  *  verify gates) reads THIS task's output, never the staged intermediates.
  * ──────────────────────────────────────────────────────────────────────── */
@@ -187,9 +187,9 @@ fun classMajor(bytes: ByteArray): Int {
     return ((bytes[6].toInt() and 0xFF) shl 8) or (bytes[7].toInt() and 0xFF)
 }
 fun isFirstParty(logical: String): Boolean {
-    return logical.startsWith("me/vexmc/mental/")
-            && !logical.startsWith("me/vexmc/mental/lib/")
-            && !logical.startsWith("me/vexmc/mental/tester/lib/")
+    return logical.startsWith("lat/vex/motion/")
+            && !logical.startsWith("lat/vex/motion/lib/")
+            && !logical.startsWith("lat/vex/motion/tester/lib/")
 }
 val jvmdg = extensions.getByType<JVMDowngraderExtension>()
 
@@ -236,8 +236,8 @@ megaJar.configure {
     downgradeTo.set(JavaVersion.VERSION_1_8)
     // The relocation prefix jvmdg PREPENDS to its runtime helpers (Kotlin DSL sets the
     // Function1 property directly; the input class path is ignored — every helper lands
-    // under this one prefix, i.e. me/vexmc/mental/lib/jvmdg/xyz/wagyourtail/…).
-    shadePath.set { "me/vexmc/mental/lib/jvmdg/" }
+    // under this one prefix, i.e. lat/vex/motion/lib/jvmdg/xyz/wagyourtail/…).
+    shadePath.set { "lat/vex/motion/lib/jvmdg/" }
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
     archiveBaseName.set("VexMotion")
     archiveClassifier.set("")
@@ -253,7 +253,7 @@ tasks.build {
  *  Relocation-rot gate (review item F-BP3).
  *
  *  The legacy backport shades Adventure (net.kyori.*) into the jar RELOCATED to
- *  me.vexmc.mental.lib.adventure, so its legacy-string serializer exists on
+ *  lat.vex.motion.lib.adventure, so its legacy-string serializer exists on
  *  servers below Paper 1.16.5 (where net.kyori is absent) while never colliding
  *  with — or falling back to — Paper's native Adventure on modern servers. That
  *  whole safety property rests on the relocation holding: an un-relocated
@@ -268,7 +268,7 @@ tasks.build {
  *      un-relocated Adventure class or resource file. Cheap; catches a whole
  *      package slipping the relocator.
  *   2. CLASS REFERENCES (the stronger, constant-pool form) — no .class entry
- *      OUTSIDE the relocated prefix (me/vexmc/mental/lib/) may contain the token
+ *      OUTSIDE the relocated prefix (lat/vex/motion/lib/) may contain the token
  *      "net/kyori" (a type reference) or "net.kyori" (a reflection/service
  *      string). Class bytes are read as ISO-8859-1 (a lossless byte↔char map), so
  *      a substring match is exactly a constant-pool byte-sequence match. This
@@ -276,17 +276,17 @@ tasks.build {
  *
  *  A clean shade has ZERO of either (Mental references Adventure only through the
  *  relocated copy — TextPort is the sole sink and every reference is rewritten to
- *  me.vexmc.mental.lib.adventure). Any hit fails the build.
+ *  lat.vex.motion.lib.adventure). Any hit fails the build.
  * ──────────────────────────────────────────────────────────────────────── */
 val verifyRelocation = tasks.register("verifyRelocation") {
     group = "verification"
     description = "Fails if any un-relocated net/kyori entry or class reference survives the shade " +
-            "(the shaded Adventure must stay under me.vexmc.mental.lib — review F-BP3)."
+            "(the shaded Adventure must stay under lat.vex.motion.lib — review F-BP3)."
     dependsOn(megaJar)
     val jarFile = megaJar.flatMap { it.archiveFile }
     inputs.file(jarFile)
     doLast {
-        val relocatedPrefix = "me/vexmc/mental/lib/"
+        val relocatedPrefix = "lat/vex/motion/lib/"
         val entryViolations = mutableListOf<String>()
         val refViolations = mutableListOf<String>()
         ZipFile(jarFile.get().asFile).use { zip ->
@@ -324,7 +324,7 @@ val verifyRelocation = tasks.register("verifyRelocation") {
                     append("  ${refViolations.size} class(es) outside $relocatedPrefix referencing net.kyori:\n")
                     refViolations.take(20).forEach { append("    - $it\n") }
                 }
-                append("The shaded Adventure MUST relocate to me.vexmc.mental.lib.adventure; check the ")
+                append("The shaded Adventure MUST relocate to lat.vex.motion.lib.adventure; check the ")
                 append("relocate(\"net.kyori\", …) rule and any net.kyori use that crosses a Bukkit boundary.")
             }
             throw GradleException(message)
@@ -434,11 +434,11 @@ val verifyJdk8Api = tasks.register("verifyJdk8Api") {
         val toolClasspath = files(asm.files + out)
 
         // The tester provides no kernel/api/platform/core code (the Mental jar does at runtime), so those
-        // Mental packages are server-provided FROM ITS PERSPECTIVE — ignore me/vexmc/mental/ for it only.
+        // Mental packages are server-provided FROM ITS PERSPECTIVE — ignore lat/vex/motion/ for it only.
         // Inlined as a loop (a local fun here would truncate the Gradle Kotlin DSL script body).
         val gates = listOf(
             Triple(coreJar.get().asFile, serverProvidedIgnores, "VexMotion"),
-            Triple(testerJar.get().asFile, serverProvidedIgnores + "me/vexmc/mental/", "VexMotionTester"))
+            Triple(testerJar.get().asFile, serverProvidedIgnores + "lat/vex/motion/", "VexMotionTester"))
         for ((jar, ignores, label) in gates) {
             val gateArgs = mutableListOf(jar.absolutePath, jdk8.absolutePath,
                 "--allow", allowFile.asFile.absolutePath)
@@ -469,7 +469,7 @@ val verifyDowngrade = tasks.register("verifyDowngrade") {
     doLast {
         val file = jarFile.get().asFile
         val problems = mutableListOf<String>()
-        val sentinel = "me/vexmc/mental/v5/MentalPluginV5.class"
+        val sentinel = "lat/vex/motion/core/VexMotionPlugin.class"
         var baseSentinelMajor = -1
         var v17SentinelMajor = -1
         val baseFirstParty = sortedSetOf<String>()
@@ -520,7 +520,7 @@ val verifyDowngrade = tasks.register("verifyDowngrade") {
                         // H4: no downgraded (non-jvmdg-runtime) base class may reflectively introspect records —
                         // a downgraded record is NOT a reflective record (Class.isRecord()==false). ISO-8859-1
                         // makes a substring match an exact constant-pool byte-sequence match.
-                        if (!logical.startsWith("me/vexmc/mental/lib/jvmdg/")) {
+                        if (!logical.startsWith("lat/vex/motion/lib/jvmdg/")) {
                             val text = String(bytes, Charsets.ISO_8859_1)
                             if (text.contains("isRecord") || text.contains("java/lang/reflect/RecordComponent")) {
                                 problems.add("base class $logical references Class.isRecord/java.lang.reflect.RecordComponent "
@@ -549,7 +549,7 @@ val verifyDowngrade = tasks.register("verifyDowngrade") {
         val baseOnly = baseFirstParty - v17FirstParty
         for (cls in baseOnly) {
             val text = String(baseBytesByLogical.getValue(cls), Charsets.ISO_8859_1)
-            if (text.contains("me/vexmc/mental/lib/jvmdg")) {
+            if (text.contains("lat/vex/motion/lib/jvmdg")) {
                 problems.add("base-only class $cls references the jvmdg runtime but has NO v61 overlay — a "
                         + "shimmed API would load its shim on modern (D-1 break)")
             }
@@ -569,7 +569,7 @@ val verifyDowngrade = tasks.register("verifyDowngrade") {
 
 
 // D-8 has TWO failure modes, both fatal on the shared legacy class cache and both proven live:
-//   (a) the tester carrying Mental's OWN jvmdg-runtime prefix (me/vexmc/mental/lib/jvmdg) — two
+//   (a) the tester carrying Mental's OWN jvmdg-runtime prefix (lat/vex/motion/lib/jvmdg) — two
 //       downgraded plugins sharing a same-FQN pruned runtime cross-link and fail;
 //   (b) a first-party class carrying an UN-RELOCATED jvmdg STUB type in a DESCRIPTOR. jvmdg
 //       rewrites a post-Java-8 type (e.g. java.util.random.RandomGenerator) to a stub under
@@ -587,7 +587,7 @@ val verifyDowngrade = tasks.register("verifyDowngrade") {
 //       constant-pool byte match (verifyRelocation's proven technique).
 val verifyTesterIsolation = tasks.register("verifyTesterIsolation") {
     group = "verification"
-    description = "D-8 gate: the tester mega jar must not carry Mental's me/vexmc/mental/lib/jvmdg " +
+    description = "D-8 gate: the tester mega jar must not carry Mental's lat/vex/motion/lib/jvmdg " +
             "prefix, and NEITHER mega jar may reference an un-relocated jvmdg stub type in a descriptor."
     dependsOn(megaJar, testerMegaJar)
     val coreJar = megaJar.flatMap { it.archiveFile }
@@ -597,7 +597,7 @@ val verifyTesterIsolation = tasks.register("verifyTesterIsolation") {
         val stub = "xyz/wagyourtail/jvmdg/"
         val reloc = "lib/jvmdg/"  // both plugins' relocation prefixes end with this; a relocated stub
                                   // reads …/lib/jvmdg/xyz/wagyourtail/…, so the token is preceded by it.
-        val runtimePrefixes = listOf("me/vexmc/mental/lib/jvmdg/", "me/vexmc/mental/tester/lib/jvmdg/")
+        val runtimePrefixes = listOf("lat/vex/motion/lib/jvmdg/", "lat/vex/motion/tester/lib/jvmdg/")
         val problems = mutableListOf<String>()
         // (a) Mental's jvmdg runtime must never appear inside the tester jar.
         ZipFile(testerJar.get().asFile).use { zip ->
@@ -606,7 +606,7 @@ val verifyTesterIsolation = tasks.register("verifyTesterIsolation") {
                 val e = es.nextElement()
                 if (!e.name.endsWith(".class")) continue
                 val t = zip.getInputStream(e).use { String(it.readBytes(), Charsets.ISO_8859_1) }
-                if (t.contains("me/vexmc/mental/lib/jvmdg")) problems.add("tester references me/vexmc/mental/lib/jvmdg (${e.name})")
+                if (t.contains("lat/vex/motion/lib/jvmdg")) problems.add("tester references lat/vex/motion/lib/jvmdg (${e.name})")
             }
         }
         // (b) No first-party class (NOT the bundled jvmdg runtime under …/lib/jvmdg/, whose own
@@ -686,7 +686,7 @@ fun registerIntegrationServer(
     val nonce = UUID.randomUUID().toString()
 
     val runTask = tasks.register<RunServer>("runIntegrationTest$taskSuffix") {
-        group = "mental integration"
+        group = "vexmotion integration"
         description = "Boots $platform $label with Mental + tester and runs the suite."
         dependsOn(megaJar, testerMegaJar)
         runDirectory.set(runDir)
@@ -700,8 +700,8 @@ fun registerIntegrationServer(
         // disable.watchdog matters on slow CI runners: a >60s tick stall
         // trips the legacy watchdog, whose forced shutdown can deadlock old
         // servers into a hung process that never writes a test result.
-        // mental.tester.suites selects the tester's suite tier for this entry
-        // (boot ⇒ classload/boot-safety suite only); mental.tester.tier is the
+        // vexmotion.tester.suites selects the tester's suite tier for this entry
+        // (boot ⇒ classload/boot-safety suite only); vexmotion.tester.tier is the
         // entry's declared Multi-Release bytecodeTier (the class major its loader ×
         // JVM reads from the mega jar) — the tester asserts the loaded tree against
         // it, so which Multi-Release tree loaded is a live per-version fact. No
@@ -771,7 +771,7 @@ fun registerIntegrationServer(
     }
 
     val checkTask = tasks.register("checkIntegrationTest$taskSuffix") {
-        group = "mental integration"
+        group = "vexmotion integration"
         description = "Verifies the $label suite reported PASS with this run's nonce."
         dependsOn(runTask)
         doLast {
@@ -802,9 +802,9 @@ fun registerIntegrationServer(
             // file alone cannot see them — a PASS with such lines is structurally a FAIL.
             // ("to Mental" deliberately also matches MentalTester — both jars are ours.)
             // A linkage-error line counts only when its following stack frames name
-            // me.vexmc.mental (a relocated-lib frame is ours too).
+            // lat.vex.motion (a relocated-lib frame is ours too).
             val swallowed = Regex(
-                """has failed to register events for class me\.vexmc\.mental\.|Could not pass event .* to VexMotion""")
+                """has failed to register events for class lat.vex.motion\.|Could not pass event .* to VexMotion""")
             val linkage = Regex("""java\.lang\.(NoSuchFieldError|NoSuchMethodError|NoClassDefFoundError)""")
             val scanHits = mutableListOf<String>()
             var pendingLinkage: String? = null
@@ -812,7 +812,7 @@ fun registerIntegrationServer(
                 if (swallowed.containsMatchIn(line)) scanHits.add(line.trim())
                 val frame = line.trimStart().startsWith("at ")
                 if (pendingLinkage != null) {
-                    if (frame && line.contains("me.vexmc.mental")) {
+                    if (frame && line.contains("lat.vex.motion")) {
                         scanHits.add(pendingLinkage!!)
                         pendingLinkage = null
                     } else if (!frame) pendingLinkage = null
@@ -874,7 +874,7 @@ foliaEntries.forEach { entry ->
 }
 
 tasks.register("integrationTest") {
-    group = "mental integration"
+    group = "vexmotion integration"
     description = "Runs the suite on the modern floor and newest supported versions (PR smoke)."
     // The floor+ceiling PR smoke stays on the FULL-tier range: the modern floor (first non-boot entry,
     // 1.17.1) + the ceiling (last paper entry). The re-sort put a boot-tier legacy version at
@@ -888,13 +888,13 @@ tasks.register("integrationTest") {
 }
 
 tasks.register("integrationTestMatrix") {
-    group = "mental integration"
+    group = "vexmotion integration"
     description = "Runs the suite on every paper AND folia entry in project/support-matrix.json."
     dependsOn(checkTasks + foliaCheckTasks)
 }
 
 tasks.register("integrationTestFolia") {
-    group = "mental integration"
+    group = "vexmotion integration"
     description = "Runs the suite on every folia entry in project/support-matrix.json."
     dependsOn(foliaCheckTasks)
 }

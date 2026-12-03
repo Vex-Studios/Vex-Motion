@@ -53,7 +53,7 @@ Current SE integration code and the assumption it is forced to make:
    documents its reference frame (§5.7). On Folia this surface is region-thread-bound per
    victim; on Paper that degenerates to the main thread.
 5. **Additive evolution.** Event classes stay `final`; fields are added, never removed or
-   re-typed. **Every addition to the `MentalApi` interface MUST be `default`-implemented**
+   re-typed. **Every addition to the `VexMotionApi` interface MUST be `default`-implemented**
    (the shipped `apiVersion()` javadoc already states why: binary compatibility for
    implementations compiled against an earlier interface). New behaviour arrives behind a
    new `Capability` constant.
@@ -71,12 +71,12 @@ Current SE integration code and the assumption it is forced to make:
 - Bytecode target: **Java 17 maximum**, no preview features; prefer plain
   classes/interfaces over records so a lower `--release` stays possible if ever needed.
 - Consumers compile `compileOnly` against it and guard entry behind one
-  `Mental.get() != null` check (the facade already self-registers on enable and nulls on
+  `VexMotion.get() != null` check (the facade already self-registers on enable and nulls on
   disable — that contract is formalized in §4). Reflection dies entirely.
 
 ## 4. Discovery & capabilities
 
-Extend the existing `Mental.MentalApi` facade (`api/src/main/java/me/vexmc/mental/api/Mental.java`):
+Extend the existing `VexMotion.VexMotionApi` facade (`api/src/main/java/lat/vex/motion/api/Mental.java`):
 
 ```java
 /**
@@ -103,12 +103,12 @@ enum Capability {
  * implementations (Principle 5). Null when the capability is absent OR the combo-hold
  * module is disabled. Consumers should re-fetch per use rather than caching (see below).
  */
-default @Nullable MentalCombat combat() { return null; }
+default @Nullable VexMotionCombat combat() { return null; }
 ```
 
-Contract: `Mental.register(api)` on enable **before** any gen-3 event can fire;
-`Mental.register(null)` on disable **after** the last balanced terminal event has fired.
-A `MentalCombat` handle a consumer holds across **either** Mental's plugin disable **or a
+Contract: `VexMotion.register(api)` on enable **before** any gen-3 event can fire;
+`VexMotion.register(null)` on disable **after** the last balanced terminal event has fired.
+A `VexMotionCombat` handle a consumer holds across **either** Mental's plugin disable **or a
 runtime combo-hold module toggle-off** degrades identically: every query answers the
 NONE/false shapes — never an exception, never stale ACTIVE state. (Recommended consumer
 pattern regardless: call `combat()` fresh per decision and null-check; it is one volatile
@@ -118,7 +118,7 @@ read.)
 
 Per victim, the published machine is `NONE → DEVELOPING → ACTIVE → NONE`, with
 `DEVELOPING → NONE` (abort) and restart edges. All events: fired on the **victim's owning
-region thread**, not cancellable, `final`, in `me.vexmc.mental.api.event`.
+region thread**, not cancellable, `final`, in `lat.vex.motion.api.event`.
 
 Internal seams (for the implementer): all transitions below are computed inside
 `kernel/combo/ComboTracker` — `onKnockShipped` already distinguishes chain-open
@@ -240,15 +240,15 @@ All tick values — event `getTick()`/`getStartedTick()`/`getEndedTick()`/
 (`TickStamp` / `clock.current()`). Consumers MUST NOT compare them against their own
 plugin's counters or against `Bukkit.getCurrentTick()`; the only sanctioned comparisons
 are (a) against other tick values from this surface and (b) against
-`MentalCombat.currentTick()` (§6), which exists precisely so a consumer can compute "ticks
+`VexMotionCombat.currentTick()` (§6), which exists precisely so a consumer can compute "ticks
 remaining until deadline" and schedule in its own scheduler by *delta*, never by absolute
 value. The frame is monotonic and shared across all victims on a server; on Folia it is
 whatever single counter Mental already feeds every session (the api javadoc must name it).
 
-## 6. `MentalCombat` — the authoritative query service (closes H3, H4)
+## 6. `VexMotionCombat` — the authoritative query service (closes H3, H4)
 
 ```java
-public interface MentalCombat {
+public interface VexMotionCombat {
 
     long NO_TICK = -1;
 
@@ -288,8 +288,8 @@ public interface ComboView {
     @NotNull State state();             // NONE | DEVELOPING | ACTIVE
     @Nullable UUID attackerId();        // null iff NONE
     int hits();
-    long lastKnockTick();               // MentalCombat.NO_TICK iff NONE
-    long gapDeadlineTick();             // MentalCombat.NO_TICK iff NONE
+    long lastKnockTick();               // VexMotionCombat.NO_TICK iff NONE
+    long gapDeadlineTick();             // VexMotionCombat.NO_TICK iff NONE
     enum State { NONE, DEVELOPING, ACTIVE }
 }
 ```
@@ -403,7 +403,7 @@ Add to this docs directory (or the api javadoc package-info):
    consistent (deadline − lastKnock == configured max-gap; an event's tick ≤
    `currentTick()` read in its handler).
 5. Disable/toggle: module off and plugin disable both fire the balanced terminals before
-   `Mental.register(null)`; a held `MentalCombat` reference answers NONE/false after
+   `VexMotion.register(null)`; a held `VexMotionCombat` reference answers NONE/false after
    EITHER (§4).
 6. D1/D2 (as ruled): if D2-include, a natively-blocked cadence sequence forms and
    sustains a combo; if D1-confirmed, a HIGHEST-cancelled velocity advances nothing.
@@ -417,7 +417,7 @@ What SE deletes/changes the day gen 3 ships (SE-side follow-up, not this task):
 
 | SE component (shipping now, gen-2) | Under gen 3 |
 |---|---|
-| `MentalComboBridge` (reflective probe of Start/End) | `compileOnly mental-api`; one `Mental.get()` guard class; typed listeners. Dual-path kept one release for gen-2 servers, then reflection deleted |
+| `MentalComboBridge` (reflective probe of Start/End) | `compileOnly mental-api`; one `VexMotion.get()` guard class; typed listeners. Dual-path kept one release for gen-2 servers, then reflection deleted |
 | SE-side combo mirror store + 600-tick TTL belt | **deleted** — park/flush decisions call `combat().comboOn(victim)` (§6); events only trigger prompt release |
 | Formation gap (continuation-only protection, documented limitation) | **closed** — parking engages on `ComboChainEvent` / `state()==DEVELOPING`, self-expiring by `gapDeadlineTick` vs `currentTick()` deltas (§5.7), released on `ComboChainAbortEvent`; fold-eligibility per §7 includes the DEVELOPING promotion hit |
 | `noDamageTicks <= max/2` window mirror in the paced release | `combat().hurtWindowClear(victim)` (same pinned expression — SE's mirror was already the vanilla-gate variant; SE's Mental-agnostic `ReHitGuard` window reads are out of scope and stay) |
@@ -448,7 +448,7 @@ Fourteen findings, all ACCEPTED and folded:
 - **`snapshot()` is production-dead** → §6 seam note corrected (build a fresh published
   view; nothing consumes ComboSnapshot).
 - **Abort Reason on switch+expiry coincidence** → §5.2 pins SWITCHED-wins.
-- **Tick frame undefined** → new §5.7 + `MentalCombat.currentTick()`; §11.4 pins it.
+- **Tick frame undefined** → new §5.7 + `VexMotionCombat.currentTick()`; §11.4 pins it.
 - **`comboOn` offline/unknown-UUID thread contract unsatisfiable** → §6 re-specified as
   publish-on-transition, any-thread reads, NONE for unknown/offline, never torn.
 - **Outcome/cancel interplay unspecified** → §8 one last-writer-wins ordering across all
@@ -458,5 +458,5 @@ Fourteen findings, all ACCEPTED and folded:
 - **Module-toggle handle lifecycle** → §4 defunct-handle guarantee extended to module
   toggle; re-fetch-per-use recommended.
 - **"Never re-derive" over-claim** → §6 scoped to the Mental-integration decision.
-- **NO_TICK named but undeclared / inconsistent sentinels** → declared on `MentalCombat`,
+- **NO_TICK named but undeclared / inconsistent sentinels** → declared on `VexMotionCombat`,
   referenced uniformly.

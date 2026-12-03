@@ -44,7 +44,7 @@ two produce the identical key, so writers on 1.16+ may use either form.
 
 ## What Mental does with it (v-next)
 
-Mental resolves the effective material via `me.vexmc.mental.platform.EffectiveMaterial.of(item)` (the
+Mental resolves the effective material via `lat.vex.motion.platform.EffectiveMaterial.of(item)` (the
 marked material when present + valid, else the item's own type; unknown names degrade to the type, never
 throw) and honours it **only where its own restore modules are enabled** — Mental owns the era decision;
 the marker never forces legacy values on:
