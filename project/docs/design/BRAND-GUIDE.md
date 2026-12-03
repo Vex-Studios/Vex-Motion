@@ -28,28 +28,28 @@ followed by VEXMOTION in the stroke font.
 | static gray | `#828994` | Secondary strokes on assets shown on BOTH GitHub themes (icons, divider, outline button) |
 
 The hero and the release banner are black panels on both GitHub themes (one file each, no
-`<picture>` swap). Headers, icons, buttons and the divider sit directly on the page, so they use
+`<picture>` swap). Release headers, icons, buttons and the divider sit directly on the page, so they use
 only cobalt + static gray.
 
 ## Type
 All text in committed SVGs is **drawn as paths** — no font files, no `<text>`.
 - **Stroke font** (`F` in the generator, inherited from upstream Mental): single-stroke engineered
-  glyphs, square caps. Wordmark: cap 54, stroke 17u, tracking 9. Headers: cap 20, tracking 6.2.
+  glyphs, square caps. Wordmark: cap 54, stroke 17u, tracking 9.
   Release headers: cap 16/5. Buttons: cap 13.5/4, stroke 19u. Taglines: cap 13/6.
 
 ## Surfaces
 - Panels: cut corners (opposite TL/BR, 12–16px), 2px border, ruler ticks at 1/12ths top+bottom.
-- Hero 860×240, release banner 860×120, buttons h46 (BR corner cut 9), section headers h54 (V mark
-  as tall as the cap), release headers h42, divider 260×22, card icons 40×40.
+- Hero 860×240, release banner 860×120, buttons h46 (BR corner cut 9), release headers h42
+  (V mark as tall as the cap), divider 260×22, card icons 40×40.
 - Icons: hand-authored 40×40, stroke 2.2–2.6, square caps; cobalt for the subject, static gray for
   ground/secondary strokes. To add one, copy an existing icon file and edit — keep it to two colors
   and one idea.
 
 ## Regeneration
 ```bash
-node project/scripts/generate-brand-assets.mjs all                          # hero, banner, buttons, divider, every header
-node project/scripts/generate-brand-assets.mjs header faq "FAQ"             # one new/changed section header
+node project/scripts/generate-brand-assets.mjs all                          # hero, banner, buttons, divider, release headers
 node project/scripts/generate-brand-assets.mjs release-header fixes "FIXES"
 node project/scripts/generate-brand-assets.mjs button download "DOWNLOAD LATEST" filled
 ```
-New headers belong in the generator's `HEADERS` / `RELEASE_HEADERS` maps so `all` keeps them.
+New release headers belong in the generator's `RELEASE_HEADERS` map so `all` keeps them. README
+sections use plain Markdown `##` headings, which follow the reader's GitHub theme.

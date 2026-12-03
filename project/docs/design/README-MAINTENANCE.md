@@ -4,18 +4,18 @@ How to change `README.md` without breaking the system. Read `docs/design/BRAND-G
 
 ## Structure (in order)
 1. Hero (one black panel, both themes) + download/releases buttons
-2. Positioning paragraph ("Classic 1.7.10 combat…")
-3. (no player chart — bStats is off until VexMotion registers its own id)
-4. FEATURES — 2×3 card table
-5. GETTING STARTED — 3 steps + config/migration paragraph + no-dependencies blockquote
-6. MODERN OR LEGACY — the two knockback calculations
-7. KNOCKBACK PRESETS — 4-row preset table + the rest of the library
-8. FASTER THAN VANILLA (`<a id="faster-than-vanilla">`) — bulleted; linked from the hitreg card ("How? ⌖")
-9. IN-GAME MANAGEMENT · CONFIGURATION · THE 1.8 RULESET · FAQ · COMPATIBILITY · FOR DEVELOPERS
+2. Positioning lines ("Classic 1.7.10 combat…") + one small line of version facts
+3. Feature cards — 3×2 table with icons (no bStats chart: it stays off until VexMotion has its own id)
+4. `## Quick start` — 3 steps + one paragraph on settings and migration
+5. `## Knockback` — the two formulas + 4-row preset table + one line for the rest
+6. `## Faster than vanilla` (`<a id="faster-than-vanilla">`, linked from the hit-registration card)
+7. `## In-game menu` · `## Configuration` · `## The 1.8 ruleset`
+8. `## FAQ` — one `<details>` per question, so the page stays short
+9. `## Compatibility` · `## For developers` · `## Credits and license`
 10. Divider + footer (`VexMotion by Vex Studios`)
 
-Section headings are SVG images (`height="54"`, centered `<p align="center">`), never `#` text —
-except inside FOR DEVELOPERS where `###` is allowed. `<br>` between major blocks.
+Section headings are plain Markdown `##` text so they follow the reader's GitHub theme. Keep
+the page short: say each fact once and link to `project/docs/` for depth.
 
 ## Voice rules (hold these on every edit)
 1. Benefit first, mechanism second. 2. Player/owner language above the fold; developer language
@@ -37,12 +37,10 @@ per `project/docs/fast-path.md` (netty-thread read, sub-tick, pre-send, 1.19.4+ 
 dead time, TPS-independent registration). **No fabricated screenshots — all art is vector.**
 
 ## Common edits
-- **Add a section**: `node project/scripts/generate-brand-assets.mjs header <slug> "TITLE"`, then insert
-  `<p align="center"><img src="project/assets/headers/<slug>.svg" height="54" alt="Title"></p>` + content
-  + `<br>`. Same pattern for release headers at `height="42"`.
-- **Feature card**: `<img icons/x.svg width="40"><br><b>Bold noun-phrase title</b><br>` + 1–2
+- **Add a section**: a `## Title` heading + content, placed per the structure above. Release-notes
+  headers are SVGs: `node project/scripts/generate-brand-assets.mjs release-header <slug> "TITLE"`.
+- **Feature card**: `<img icons/x.svg width="36"><br><b>Bold noun-phrase title</b><br>` + 1–2
   sentences. New icon → author per BRAND-GUIDE icon rules.
-- **Rename a section**: regenerate its header SVG (same slug), update `alt`.
 - **Wordmark/hero/banner/buttons/divider change**: edit `project/scripts/generate-brand-assets.mjs`
   (tokens or geometry), run `all`, re-rasterize the social PNG, and remind the owner to re-upload
   the social preview in repo settings.
