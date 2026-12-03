@@ -416,7 +416,9 @@ public final class ConfigStore {
                         .forEach(path -> {
                             String fileName = path.getFileName().toString();
                             String stem = fileName.substring(0, fileName.length() - 4);
-                            String relative = PROFILES_DIR + "/" + profilesDir.relativize(path);
+                            // Always "/" in the log, whatever the OS separator (Windows prints "\").
+                            String relative = PROFILES_DIR + "/"
+                                    + profilesDir.relativize(path).toString().replace(java.io.File.separatorChar, '/');
                             if (profiles.containsKey(stem)) {
                                 log.accept("Ignoring " + relative + ": profile '" + stem
                                         + "' is already loaded from another file — remove one of the two");
