@@ -11,10 +11,7 @@
 -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/release/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/release/banner.svg" width="860" alt="VexMotion {{VERSION}}">
-  </picture>
+  <img src="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/release/banner.svg" width="860" alt="VexMotion {{VERSION}}">
 </p>
 
 <p align="center">

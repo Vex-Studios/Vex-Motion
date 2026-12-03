@@ -1,13 +1,15 @@
-<!-- v1.0.0-beta.1 -->
-- First Battle Motion release: a fork of Mental 2.12.0-beta by Owen Gregson, set up for
-  the Battle Client ecosystem. Combat behaviour (knockback, damage, hit registration,
-  presets) is unchanged from the fork base.
-- The plugin is now called Battle Motion. Use `/battlemotion`; `/mental` and `/mtl` still
-  work as aliases.
-- Settings live in `plugins/BattleMotion/`. If you are coming from Mental, your
-  `plugins/Mental/` folder is copied over automatically on first boot (the old folder is
-  left untouched).
-- Permissions are now `battlemotion.command.use`, `.reload` and `.debug`. Existing
-  `mental.command.*` grants keep working.
-- No usage statistics are sent: the bStats hook is switched off until Battle Motion has
-  its own bStats id.
+<!-- v1.1.0-beta.1 -->
+- The plugin is now called VexMotion, part of the Vex Client ecosystem. Combat behaviour
+  (knockback, damage, hit registration, presets) is unchanged.
+- Use `/vexmotion`; `/battlemotion`, `/mental` and `/mtl` still work as aliases.
+- Settings live in `plugins/VexMotion/`. Your `plugins/BattleMotion/` folder (or
+  `plugins/Mental/`) is copied over automatically on first boot and the old folder is left
+  untouched as a backup. Remove the old BattleMotion jar when you install this one.
+- Permissions are now `vexmotion.command.use`, `.reload`, `.debug` and
+  `vexmotion.pots.fill`. Existing `battlemotion.*` and `mental.*` grants keep working.
+- Preset and bundle files you never edited pick up the new wording on first boot; files
+  you edited are left exactly as they are.
+- The jar is now `VexMotion-<version>.jar`, with new Vex artwork across the README and
+  release notes.
+- No usage statistics are sent: the bStats hook stays off until VexMotion has its own
+  bStats id.
