@@ -28,11 +28,25 @@ public record ServerEnvironment(int major, int minor, int patch, boolean recogni
         try {
             int major = Integer.parseInt(parts[0]);
             int minor = Integer.parseInt(parts[1]);
-            int patch = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
+            // 26.2+ reports e.g. "26.2.build.135-stable": a two-part version followed by a build tag,
+            // so a non-numeric third segment means "no patch", not "unrecognized".
+            int patch = parts.length > 2 && isDigits(parts[2]) ? Integer.parseInt(parts[2]) : 0;
             return new ServerEnvironment(major, minor, patch, true, bukkitVersion);
         } catch (NumberFormatException malformed) {
             return new ServerEnvironment(0, 0, 0, false, bukkitVersion);
         }
+    }
+
+    private static boolean isDigits(String segment) {
+        if (segment.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < segment.length(); i++) {
+            if (!Character.isDigit(segment.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean isAtLeast(int major, int minor, int patch) {

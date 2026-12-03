@@ -36,6 +36,18 @@ class ServerEnvironmentTest {
     }
 
     @Test
+    void parsesYearSchemeVersionWithBuildTag() {
+        // Paper 26.2+ shape: no patch, then a build tag.
+        ServerEnvironment env = ServerEnvironment.parse("26.2.build.135-stable");
+        assertTrue(env.recognized());
+        assertEquals(26, env.major());
+        assertEquals(2, env.minor());
+        assertEquals(0, env.patch());
+        assertTrue(env.yearScheme());
+        assertTrue(ServerEnvironment.parse("26.3.build.273-stable").isAtLeast(26, 3, 0));
+    }
+
+    @Test
     void yearSchemeOrdersAboveEveryLegacyVersion() {
         ServerEnvironment year = ServerEnvironment.parse("26.0");
         assertTrue(year.isAtLeast(1, 21, 11));
