@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

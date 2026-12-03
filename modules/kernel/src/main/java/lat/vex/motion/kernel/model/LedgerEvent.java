@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 /**
  * A motion event emitted by the connection thread (GroundFsm) into the

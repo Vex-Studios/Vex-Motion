@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -37,9 +37,9 @@ class AttributeModifiersTest {
         assertNotNull(modifier, "the legacy ctor builds the modifier");
         assertEquals(AttributeModifier.Operation.MULTIPLY_SCALAR_1, modifier.getOperation());
         assertEquals(-0.2, modifier.getAmount(), 1e-12);
-        assertEquals("mental:combo-reach", modifier.getName(), "the fixed legacy identity name");
+        assertEquals("vexmotion:combo-reach", modifier.getName(), "the fixed legacy identity name");
         assertEquals(
-                UUID.nameUUIDFromBytes("mental:combo-reach".getBytes(java.nio.charset.StandardCharsets.UTF_8)),
+                UUID.nameUUIDFromBytes("vexmotion:combo-reach".getBytes(java.nio.charset.StandardCharsets.UTF_8)),
                 modifier.getUniqueId(),
                 "the deterministic legacy identity uuid — stable across restarts");
     }

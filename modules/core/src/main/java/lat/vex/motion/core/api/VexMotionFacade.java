@@ -1,21 +1,21 @@
-package me.vexmc.mental.v5.api;
+package lat.vex.motion.core.api;
 
 import java.util.OptionalDouble;
 import java.util.Set;
-import me.vexmc.mental.api.Mental;
-import me.vexmc.mental.api.MentalCombat;
-import me.vexmc.mental.kernel.wire.LatencyModel;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.manage.Management;
+import lat.vex.motion.api.VexMotion;
+import lat.vex.motion.api.VexMotionCombat;
+import lat.vex.motion.kernel.wire.LatencyModel;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.manage.Management;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The v5 implementation of the public {@link Mental.MentalApi} surface (spec
+ * The v5 implementation of the public {@link VexMotion.VexMotionApi} surface (spec
  * §11) — the successor to the retired {@code MentalApiImpl}. Registered in
- * {@code onEnable} both in the static {@link Mental} holder and the Bukkit
+ * {@code onEnable} both in the static {@link VexMotion} holder and the Bukkit
  * {@code ServicesManager}, and unregistered in {@code onDisable}.
  *
  * <p>Reads project onto the v5 seams: module enablement through the reconciler's
@@ -23,10 +23,10 @@ import org.jetbrains.annotations.Nullable;
  * kernel {@link LatencyModel}. Profile mutation delegates to {@link Management},
  * so the API and the (Phase 6) GUI share one write-back path.</p>
  */
-public record MentalFacade(
-        @NotNull MentalPluginV5 plugin,
+public record VexMotionFacade(
+        @NotNull VexMotionPlugin plugin,
         @NotNull Management management,
-        @NotNull LatencyModel latency) implements Mental.MentalApi {
+        @NotNull LatencyModel latency) implements VexMotion.VexMotionApi {
 
     @Override
     public boolean moduleEnabled(@NotNull String moduleId) {
@@ -70,7 +70,7 @@ public record MentalFacade(
     }
 
     @Override
-    public boolean has(@NotNull Mental.MentalApi.Capability capability) {
+    public boolean has(@NotNull VexMotion.VexMotionApi.Capability capability) {
         return switch (capability) {
             case COMBO_EVENTS, COMBO_CHAIN_EVENTS, COMBO_HIT_EVENTS,
                  COMBO_QUERY, WINDOW_QUERY, KNOCKBACK_OUTCOMES -> true;
@@ -79,7 +79,7 @@ public record MentalFacade(
     }
 
     @Override
-    public @Nullable MentalCombat combat() {
+    public @Nullable VexMotionCombat combat() {
         return plugin.combatQuery();
     }
 }

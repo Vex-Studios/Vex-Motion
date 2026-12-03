@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import java.util.List;
-import me.vexmc.mental.kernel.wire.PositionRing;
+import lat.vex.motion.kernel.wire.PositionRing;
 
 /**
  * The netty fast path's reach-validation decision, factored out of

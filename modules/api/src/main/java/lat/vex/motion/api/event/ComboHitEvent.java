@@ -1,7 +1,7 @@
-package me.vexmc.mental.api.event;
+package lat.vex.motion.api.event;
 
 import java.util.UUID;
-import me.vexmc.mental.api.MentalCombat;
+import lat.vex.motion.api.VexMotionCombat;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
@@ -54,7 +54,7 @@ public final class ComboHitEvent extends Event {
         return hits;
     }
 
-    /** The Mental-clock tick (see {@link MentalCombat}) this knock shipped on. */
+    /** The Mental-clock tick (see {@link VexMotionCombat}) this knock shipped on. */
     public long getTick() {
         return tick;
     }
@@ -62,7 +62,7 @@ public final class ComboHitEvent extends Event {
     /**
      * The Mental-clock tick by which the next qualifying knock must ship or the
      * combo ends. Compute "ticks remaining" only as a delta against
-     * {@link MentalCombat#currentTick()}.
+     * {@link VexMotionCombat#currentTick()}.
      */
     public long getGapDeadlineTick() {
         return gapDeadlineTick;

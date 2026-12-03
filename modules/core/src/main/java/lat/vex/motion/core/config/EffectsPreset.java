@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
 
 /**
  * One Combat Effects preset — one complete cosmetic tune for the FEEDBACK

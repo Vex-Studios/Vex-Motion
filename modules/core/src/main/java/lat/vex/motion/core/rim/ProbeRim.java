@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -7,7 +7,7 @@ import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPong;
 import java.util.UUID;
-import me.vexmc.mental.kernel.wire.LatencyModel;
+import lat.vex.motion.kernel.wire.LatencyModel;
 
 /**
  * The latency probe receive side (spec §5): it matches inbound Play PONG ids

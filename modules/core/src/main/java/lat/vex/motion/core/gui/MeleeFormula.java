@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
 
 /**
  * The melee knockback FORMULA a profile uses — the category the GUI groups
@@ -9,7 +9,7 @@ import me.vexmc.mental.kernel.profile.KnockbackProfile;
  * read straight off {@link KnockbackProfile#modern()}, so a profile always
  * appears under the formula it actually computes.
  *
- * <p>The display-metadata shape mirrors {@link me.vexmc.mental.v5.feature.Family}
+ * <p>The display-metadata shape mirrors {@link lat.vex.motion.core.feature.Family}
  * (title, icon material, one-line blurb); the icon names resolve through the
  * platform layer's name-probe, so an absent material degrades to a staple.</p>
  */

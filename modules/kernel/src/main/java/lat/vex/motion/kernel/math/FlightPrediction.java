@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The predictor's output (combo-hold §3.2/§3.2b) — the affine map from the

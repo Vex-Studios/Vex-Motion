@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.UUID;
-import me.vexmc.mental.kernel.fx.IndicatorPlacement;
+import lat.vex.motion.kernel.fx.IndicatorPlacement;
 import org.junit.jupiter.api.Test;
 
 /**

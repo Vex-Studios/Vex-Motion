@@ -1,15 +1,15 @@
-package me.vexmc.mental.v5.preset;
+package lat.vex.motion.core.preset;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.v5.config.EffectsPreset;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
-import me.vexmc.mental.v5.manage.Management;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.core.config.EffectsPreset;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.manage.Management;
 import org.jetbrains.annotations.NotNull;
 
 /**

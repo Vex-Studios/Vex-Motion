@@ -1,7 +1,7 @@
-package me.vexmc.mental.api.event;
+package lat.vex.motion.api.event;
 
 import java.util.UUID;
-import me.vexmc.mental.api.MentalCombat;
+import lat.vex.motion.api.VexMotionCombat;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -72,7 +72,7 @@ public final class ComboEndEvent extends Event {
      */
     @Deprecated
     public ComboEndEvent(@NotNull Player victim, @Nullable LivingEntity attacker, @NotNull Reason reason) {
-        this(victim, attacker, attacker != null ? attacker.getUniqueId() : null, reason, 0, MentalCombat.NO_TICK);
+        this(victim, attacker, attacker != null ? attacker.getUniqueId() : null, reason, 0, VexMotionCombat.NO_TICK);
     }
 
     /** The player who was being combo'd. */
@@ -100,7 +100,7 @@ public final class ComboEndEvent extends Event {
         return hits;
     }
 
-    /** The Mental-clock tick (see {@link MentalCombat}) the combo ended on. */
+    /** The Mental-clock tick (see {@link VexMotionCombat}) the combo ended on. */
     public long getEndedTick() {
         return endedTick;
     }

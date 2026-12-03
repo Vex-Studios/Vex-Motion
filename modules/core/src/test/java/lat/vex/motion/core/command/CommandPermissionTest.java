@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.command;
+package lat.vex.motion.core.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -26,27 +26,27 @@ class CommandPermissionTest {
 
     @Test
     void theNewNodeIsEnough() {
-        assertTrue(MentalCommand.allowed(holding("vexmotion.command.use"), MentalCommand.USE_PERMISSION));
+        assertTrue(VexMotionCommand.allowed(holding("vexmotion.command.use"), VexMotionCommand.USE_PERMISSION));
     }
 
     @Test
     void battleMotionGrantsKeepWorking() {
         Permissible admin = holding("battlemotion.command.reload");
-        assertTrue(MentalCommand.allowed(admin, MentalCommand.RELOAD_PERMISSION));
-        assertFalse(MentalCommand.allowed(admin, MentalCommand.USE_PERMISSION));
+        assertTrue(VexMotionCommand.allowed(admin, VexMotionCommand.RELOAD_PERMISSION));
+        assertFalse(VexMotionCommand.allowed(admin, VexMotionCommand.USE_PERMISSION));
     }
 
     @Test
     void mentalGrantsKeepWorking() {
-        assertTrue(MentalCommand.allowed(holding("mental.command.debug"), MentalCommand.DEBUG_PERMISSION));
+        assertTrue(VexMotionCommand.allowed(holding("mental.command.debug"), VexMotionCommand.DEBUG_PERMISSION));
     }
 
     @Test
     void nothingGrantedMeansRefused() {
         Permissible nobody = holding();
-        assertFalse(MentalCommand.allowed(nobody, MentalCommand.USE_PERMISSION));
-        assertFalse(MentalCommand.allowed(nobody, MentalCommand.RELOAD_PERMISSION));
-        assertFalse(MentalCommand.allowed(nobody, MentalCommand.DEBUG_PERMISSION));
+        assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.USE_PERMISSION));
+        assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.RELOAD_PERMISSION));
+        assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.DEBUG_PERMISSION));
     }
 
     @Test
@@ -58,7 +58,7 @@ class CommandPermissionTest {
         ConfigurationSection command = yml.getConfigurationSection("commands.vexmotion");
         assertNotNull(command, "the main command must be /vexmotion");
         assertTrue(command.getStringList("aliases").containsAll(List.of("battlemotion", "mental", "mtl")));
-        assertEquals(MentalCommand.USE_PERMISSION, command.getString("permission"));
+        assertEquals(VexMotionCommand.USE_PERMISSION, command.getString("permission"));
 
         for (String suffix : List.of("command.use", "command.reload", "command.debug", "pots.fill")) {
             assertEquals("op", yml.getString("permissions.vexmotion." + suffix + ".default"),

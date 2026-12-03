@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 /**
  * The sixteen stained-glass-pane colours as a version-blind vocabulary. Modern

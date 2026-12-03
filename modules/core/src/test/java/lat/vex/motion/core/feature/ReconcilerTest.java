@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
-import me.vexmc.mental.v5.config.ConfigStore;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.SnapshotParser;
+import lat.vex.motion.core.config.ConfigStore;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.SnapshotParser;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 

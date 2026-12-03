@@ -1,7 +1,7 @@
-package me.vexmc.mental.kernel.ledger;
+package lat.vex.motion.kernel.ledger;
 
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * One victim's legacy motion fields — the single-writer residual fold that

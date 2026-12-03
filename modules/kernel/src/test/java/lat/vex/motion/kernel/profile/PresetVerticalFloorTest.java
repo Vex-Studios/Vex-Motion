@@ -1,12 +1,12 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.random.RandomGenerator;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.KnockbackVector;
 import org.junit.jupiter.api.Test;
 
 /**

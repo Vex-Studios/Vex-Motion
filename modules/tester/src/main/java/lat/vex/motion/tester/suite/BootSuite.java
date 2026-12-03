@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -7,36 +7,36 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import me.vexmc.mental.api.Mental;
-import me.vexmc.mental.platform.MenuMaterials;
-import me.vexmc.mental.platform.PaneColor;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.ProbeStrategy;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.damage.DamageShaper;
-import me.vexmc.mental.v5.feature.sustain.GoldenApplesUnit;
-import me.vexmc.mental.v5.gui.Category;
-import me.vexmc.mental.v5.gui.CategoryMenu;
-import me.vexmc.mental.v5.gui.ChatPrompt;
-import me.vexmc.mental.v5.gui.CombatPresetsMenu;
-import me.vexmc.mental.v5.gui.CompatibilityMenu;
-import me.vexmc.mental.v5.gui.DashboardMenu;
-import me.vexmc.mental.v5.gui.DebugMenu;
-import me.vexmc.mental.v5.gui.FamilyMenu;
-import me.vexmc.mental.v5.gui.MeleeFormula;
-import me.vexmc.mental.v5.gui.Menu;
-import me.vexmc.mental.v5.gui.MenuContext;
-import me.vexmc.mental.v5.gui.PresetGalleryMenu;
-import me.vexmc.mental.v5.gui.SettingsCatalog;
-import me.vexmc.mental.v5.gui.SettingsMenu;
-import me.vexmc.mental.v5.platform.ManifestEntry;
-import me.vexmc.mental.v5.platform.SwordBlockAdapter;
-import me.vexmc.mental.v5.platform.WeaponTooltipAdapter;
-import me.vexmc.mental.v5.preset.PresetKind;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
+import lat.vex.motion.api.VexMotion;
+import lat.vex.motion.platform.MenuMaterials;
+import lat.vex.motion.platform.PaneColor;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.ProbeStrategy;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.damage.DamageShaper;
+import lat.vex.motion.core.feature.sustain.GoldenApplesUnit;
+import lat.vex.motion.core.gui.Category;
+import lat.vex.motion.core.gui.CategoryMenu;
+import lat.vex.motion.core.gui.ChatPrompt;
+import lat.vex.motion.core.gui.CombatPresetsMenu;
+import lat.vex.motion.core.gui.CompatibilityMenu;
+import lat.vex.motion.core.gui.DashboardMenu;
+import lat.vex.motion.core.gui.DebugMenu;
+import lat.vex.motion.core.gui.FamilyMenu;
+import lat.vex.motion.core.gui.MeleeFormula;
+import lat.vex.motion.core.gui.Menu;
+import lat.vex.motion.core.gui.MenuContext;
+import lat.vex.motion.core.gui.PresetGalleryMenu;
+import lat.vex.motion.core.gui.SettingsCatalog;
+import lat.vex.motion.core.gui.SettingsMenu;
+import lat.vex.motion.core.platform.ManifestEntry;
+import lat.vex.motion.core.platform.SwordBlockAdapter;
+import lat.vex.motion.core.platform.WeaponTooltipAdapter;
+import lat.vex.motion.core.preset.PresetKind;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
@@ -58,7 +58,7 @@ public final class BootSuite {
 
     private BootSuite() {}
 
-    public static @NotNull List<TestCase> tests(@NotNull MentalPluginV5 mental) {
+    public static @NotNull List<TestCase> tests(@NotNull VexMotionPlugin mental) {
         return List.of(
                 new TestCase("boot: every delivery/knockback feature converged active", context -> {
                     for (Feature feature : EXPECTED_FEATURES) {
@@ -95,14 +95,14 @@ public final class BootSuite {
                     int expected = expectedBytecodeMajor();
                     context.expect(actual == expected,
                             "loaded bytecode major " + actual + " ("
-                                    + MentalPluginV5.describeBytecodeTier(actual) + ") != expected " + expected
-                                    + " (" + MentalPluginV5.describeBytecodeTier(expected) + ") on "
+                                    + VexMotionPlugin.describeBytecodeTier(actual) + ") != expected " + expected
+                                    + " (" + VexMotionPlugin.describeBytecodeTier(expected) + ") on "
                                     + mental.environment().describe() + " [java.specification.version="
-                                    + System.getProperty("java.specification.version") + ", mental.tester.tier="
-                                    + System.getProperty("mental.tester.tier", "<unset>") + "]");
+                                    + System.getProperty("java.specification.version") + ", vexmotion.tester.tier="
+                                    + System.getProperty("vexmotion.tester.tier", "<unset>") + "]");
                 }),
                 new TestCase("boot: public api facade responds", context -> {
-                    var api = Mental.get();
+                    var api = VexMotion.get();
                     context.expect(api != null, "Mental API facade is not registered");
                     context.expect(api.moduleEnabled("knockback"), "API reports knockback disabled");
                     context.expect(!api.moduleEnabled("not-a-module"), "API invented a module");
@@ -113,13 +113,13 @@ public final class BootSuite {
                     // deferred to 3.1 answers false. combat() is the runtime signal — null at
                     // the default-OFF combo modules (detection not running), even though
                     // COMBO_QUERY the capability stays true.
-                    context.expect(api.has(Mental.MentalApi.Capability.COMBO_EVENTS), "COMBO_EVENTS capability missing");
-                    context.expect(api.has(Mental.MentalApi.Capability.COMBO_CHAIN_EVENTS), "COMBO_CHAIN_EVENTS capability missing");
-                    context.expect(api.has(Mental.MentalApi.Capability.COMBO_HIT_EVENTS), "COMBO_HIT_EVENTS capability missing");
-                    context.expect(api.has(Mental.MentalApi.Capability.COMBO_QUERY), "COMBO_QUERY capability missing");
-                    context.expect(api.has(Mental.MentalApi.Capability.WINDOW_QUERY), "WINDOW_QUERY capability missing");
-                    context.expect(api.has(Mental.MentalApi.Capability.KNOCKBACK_OUTCOMES), "KNOCKBACK_OUTCOMES capability missing");
-                    context.expect(!api.has(Mental.MentalApi.Capability.MITIGATION_PREVIEW),
+                    context.expect(api.has(VexMotion.VexMotionApi.Capability.COMBO_EVENTS), "COMBO_EVENTS capability missing");
+                    context.expect(api.has(VexMotion.VexMotionApi.Capability.COMBO_CHAIN_EVENTS), "COMBO_CHAIN_EVENTS capability missing");
+                    context.expect(api.has(VexMotion.VexMotionApi.Capability.COMBO_HIT_EVENTS), "COMBO_HIT_EVENTS capability missing");
+                    context.expect(api.has(VexMotion.VexMotionApi.Capability.COMBO_QUERY), "COMBO_QUERY capability missing");
+                    context.expect(api.has(VexMotion.VexMotionApi.Capability.WINDOW_QUERY), "WINDOW_QUERY capability missing");
+                    context.expect(api.has(VexMotion.VexMotionApi.Capability.KNOCKBACK_OUTCOMES), "KNOCKBACK_OUTCOMES capability missing");
+                    context.expect(!api.has(VexMotion.VexMotionApi.Capability.MITIGATION_PREVIEW),
                             "MITIGATION_PREVIEW deferred to 3.1 — must be false");
                     context.expect(api.combat() == null, "combat() must be null with combo modules at default OFF");
                 }),
@@ -258,7 +258,7 @@ public final class BootSuite {
      * matrix; this default only backs ad-hoc boots that do not set it.)
      */
     private static int expectedBytecodeMajor() {
-        String declared = System.getProperty("mental.tester.tier");
+        String declared = System.getProperty("vexmotion.tester.tier");
         if (declared != null && !declared.trim().isEmpty()) {
             return Integer.parseInt(declared.trim());
         }
@@ -293,7 +293,7 @@ public final class BootSuite {
      * probe on any single version fails structurally here. The table must stay complete in both
      * directions: an unknown entry name or a stale table key is itself a failure.
      */
-    private static void manifestDegradesPerVersion(MentalPluginV5 mental, TestContext context) {
+    private static void manifestDegradesPerVersion(VexMotionPlugin mental, TestContext context) {
         ServerEnvironment env = mental.environment();
         Map<String, int[]> presentSince = manifestPresentSince();
         Set<String> seen = new HashSet<>();
@@ -367,7 +367,7 @@ public final class BootSuite {
      * since 1.9–1.16 survival reach is already ~3.0. Pins enable-converges + zero-touch teardown.
      * Skips (with a reason) at/above 1.20.5 where the levers become live (covered by HitboxSuite).
      */
-    private static void legacyHitboxEnables(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void legacyHitboxEnables(VexMotionPlugin mental, TestContext context) throws Exception {
         if (mental.environment().isAtLeast(1, 20, 5)) {
             context.note("skipped: the hitbox-reach levers are live at/above 1.20.5 ("
                     + mental.environment().describe() + ") — this case pins the legacy no-op band.");
@@ -395,7 +395,7 @@ public final class BootSuite {
      * SHIELD resolves, and disable restores zero-touch. The live inject/revert leak-check needs a real
      * player (Phase 5 FakePlayer) — stated here, never silently skipped.
      */
-    private static void legacySwordBlockDecoration(MentalPluginV5 mental, TestContext context)
+    private static void legacySwordBlockDecoration(VexMotionPlugin mental, TestContext context)
             throws Exception {
         if (mental.environment().isAtLeast(1, 21, 0)) {
             context.note("skipped: 1.21+ drives the in-place component sword-block pose ("
@@ -427,7 +427,7 @@ public final class BootSuite {
      * NOT attack_speed. Skips (with a reason) where path C is unavailable (1.16.5+, where path B/A own
      * the strip and the existing AttackCooldownUnit unit test covers it).
      */
-    private static void legacyTooltipStrip(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void legacyTooltipStrip(VexMotionPlugin mental, TestContext context) throws Exception {
         WeaponTooltipAdapter tooltip = mental.platformProfile().weaponTooltip();
         Material diamondSword = Material.getMaterial("DIAMOND_SWORD");
         context.expect(diamondSword != null, "DIAMOND_SWORD did not resolve — environment misread?");
@@ -527,7 +527,7 @@ public final class BootSuite {
      * compound rename traps. It also proves the DAMAGE family enables on legacy.
      * Identity on flattened servers, so it skips (with a reason) at/above 1.13.
      */
-    private static void legacyEraDamageSmoke(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void legacyEraDamageSmoke(VexMotionPlugin mental, TestContext context) throws Exception {
         if (mental.environment().isAtLeast(1, 13, 0)) {
             context.note("skipped: the flattening name seam is identity on 1.13+ ("
                     + mental.environment().describe() + ") — legacy names never surface there.");
@@ -593,7 +593,7 @@ public final class BootSuite {
      * notch-apple recipe actually registered — proof the real recipe path engaged.
      * Skips (with a reason) at/above 1.17 so the modern boot run is left untouched.
      */
-    private static void legacyGoldenApplesSmoke(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void legacyGoldenApplesSmoke(VexMotionPlugin mental, TestContext context) throws Exception {
         if (mental.environment().isAtLeast(1, 17, 0)) {
             context.note("skipped: the golden-apples legacy verification targets the 1.9–1.16 band ("
                     + mental.environment().describe() + ").");
@@ -635,7 +635,7 @@ public final class BootSuite {
 
     /** Toggles a feature through the management write-back seam and waits one tick for convergence. */
     private static void setFeature(
-            MentalPluginV5 mental, TestContext context, Feature feature, boolean enabled) throws Exception {
+            VexMotionPlugin mental, TestContext context, Feature feature, boolean enabled) throws Exception {
         context.syncRun(() -> mental.management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }

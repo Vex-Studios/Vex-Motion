@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.MemoryConfiguration;

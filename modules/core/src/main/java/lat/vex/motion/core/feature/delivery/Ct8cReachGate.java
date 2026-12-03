@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
-import me.vexmc.mental.kernel.math.Ct8cTables;
-import me.vexmc.mental.v5.feature.loadout.Ct8cReachTable;
+import lat.vex.motion.kernel.math.Ct8cTables;
+import lat.vex.motion.core.feature.loadout.Ct8cReachTable;
 
 /**
  * The CT8c reach the fast path's rewound reach validation enforces when {@code

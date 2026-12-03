@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.delivery;
+package lat.vex.motion.core.delivery;
 
-import me.vexmc.mental.kernel.delivery.Directive;
-import me.vexmc.mental.kernel.delivery.ValvePayload;
+import lat.vex.motion.kernel.delivery.Directive;
+import lat.vex.motion.kernel.delivery.ValvePayload;
 
 /**
  * Executes a kernel {@link Directive} against a {@link VelocitySink} — the pure

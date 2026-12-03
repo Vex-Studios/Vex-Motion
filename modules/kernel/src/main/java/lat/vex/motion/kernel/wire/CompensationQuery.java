@@ -1,8 +1,8 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.MotionMath;
-import me.vexmc.mental.kernel.model.PlayerView;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.MotionMath;
+import lat.vex.motion.kernel.model.PlayerView;
 
 /**
  * B11's answer: a stateless per-hit vertical compensation query (spec §5).

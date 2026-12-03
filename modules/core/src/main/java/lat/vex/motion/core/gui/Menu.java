@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.PaneColor;
-import me.vexmc.mental.v5.text.TextPort;
+import lat.vex.motion.platform.PaneColor;
+import lat.vex.motion.core.text.TextPort;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;

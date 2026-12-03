@@ -1,8 +1,8 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.KnockbackVector;
 
 /**
  * The 1.7.10 fishing-hook cast velocity: direction from yaw/pitch × 0.4,

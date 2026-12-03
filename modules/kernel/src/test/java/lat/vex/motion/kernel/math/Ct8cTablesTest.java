@@ -1,9 +1,9 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import me.vexmc.mental.kernel.math.Ct8cTables.Tier;
-import me.vexmc.mental.kernel.math.Ct8cTables.WeaponClass;
+import lat.vex.motion.kernel.math.Ct8cTables.Tier;
+import lat.vex.motion.kernel.math.Ct8cTables.WeaponClass;
 import org.junit.jupiter.api.Test;
 
 /**

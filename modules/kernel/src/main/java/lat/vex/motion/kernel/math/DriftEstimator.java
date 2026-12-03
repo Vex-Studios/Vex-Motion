@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * Recovers the victim's held mid-air input from the wire, history-free

@@ -1,8 +1,8 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import me.vexmc.mental.kernel.math.DamageTables;
+import lat.vex.motion.kernel.math.DamageTables;
 import org.junit.jupiter.api.Test;
 
 /**

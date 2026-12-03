@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * How the pocket servo picks the separation it steers the victim toward

@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The 1.8 sword-blocking damage reduction, as a pure function.

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
@@ -14,8 +14,8 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEn
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerHurtAnimation;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSoundEffect;
 import java.util.List;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.wire.FeedbackPlan;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.wire.FeedbackPlan;
 
 /**
  * Executes a kernel-computed {@link FeedbackPlan} through a victim's PacketEvents
@@ -57,7 +57,7 @@ public final class BurstSender {
      * entity.player.hurt} is UNIVERSAL (1.9.4+) and a KNOWN PacketEvents sound, so
      * it carries a valid per-version id across the whole range with no era table —
      * unlike a user-configured name, which is why {@link
-     * me.vexmc.mental.v5.feature.feedback.FeedbackSoundTable} is not needed here.
+     * lat.vex.motion.core.feature.feedback.FeedbackSoundTable} is not needed here.
      */
     private final Sound hurtSound;
 

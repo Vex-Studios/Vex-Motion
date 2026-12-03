@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -76,7 +76,7 @@ class RimArchitectureTest {
 
     /** The Gradle test working directory is the module dir; the module dir also works if run from root. */
     private static Path locateRimSource() {
-        String relative = "src/main/java/me/vexmc/mental/v5/rim";
+        String relative = "src/main/java/lat/vex/motion/core/rim";
         for (Path candidate : List.of(Path.of(relative), Path.of("core").resolve(relative))) {
             if (Files.isDirectory(candidate)) {
                 return candidate;

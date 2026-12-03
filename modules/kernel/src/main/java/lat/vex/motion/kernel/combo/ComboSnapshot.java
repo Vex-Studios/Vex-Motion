@@ -1,7 +1,7 @@
-package me.vexmc.mental.kernel.combo;
+package lat.vex.motion.kernel.combo;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * An immutable read of the {@link ComboTracker}'s state, taken on the owning

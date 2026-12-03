@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.delivery;
+package lat.vex.motion.core.delivery;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import me.vexmc.mental.kernel.delivery.Directive;
-import me.vexmc.mental.kernel.delivery.ValvePayload;
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.delivery.Directive;
+import lat.vex.motion.kernel.delivery.ValvePayload;
+import lat.vex.motion.kernel.model.KnockbackVector;
 import org.junit.jupiter.api.Test;
 
 /**

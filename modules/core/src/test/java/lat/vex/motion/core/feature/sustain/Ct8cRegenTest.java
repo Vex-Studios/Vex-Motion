@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import me.vexmc.mental.v5.feature.sustain.Ct8cRegenDriver.Outcome;
+import lat.vex.motion.core.feature.sustain.Ct8cRegenDriver.Outcome;
 import org.junit.jupiter.api.Test;
 
 /**

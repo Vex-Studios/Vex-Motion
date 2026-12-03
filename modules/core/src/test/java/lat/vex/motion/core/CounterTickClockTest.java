@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.concurrent.atomic.AtomicInteger;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.model.TickStamp;
 import org.junit.jupiter.api.Test;
 
 /** Pins the two unwired TickClock implementations (the Folia counter + the Paper supplier). */

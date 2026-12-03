@@ -1,19 +1,19 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.kernel.math.SwordBlockReduction;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.HandStates;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.kernel.math.SwordBlockReduction;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.HandStates;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -57,7 +57,7 @@ public final class BlockingSuite {
     private BlockingSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("block: right-click with a sword enters the blocking state", context ->
                         runEnterBlock(mental, tester, context)),
@@ -101,7 +101,7 @@ public final class BlockingSuite {
      * clientlessly on ≤1.20.6 — so this note-SKIPs off the BLOCKS_ATTACKS tier.</p>
      */
     private static void runBlockedKnockDelivery(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!NativeBlockStaging.blocksAttacksPresent()) {
             context.note("no BLOCKS_ATTACKS tier on this version — the silent-block-knock bug is "
                     + "component-tier-specific (software tiers fire a velocity event normally; the off-hand "
@@ -239,7 +239,7 @@ public final class BlockingSuite {
      * false PASS, never a false regression).</p>
      */
     private static void runHeldBlockFreshSprint(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer blocker = new FakePlayer(tester, mental.scheduling());
 
@@ -306,7 +306,7 @@ public final class BlockingSuite {
      * every off-hand-tier version).</p>
      */
     private static void runTempShieldFullBlock(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer control = new FakePlayer(tester, mental.scheduling());
@@ -458,7 +458,7 @@ public final class BlockingSuite {
      * covers a clientless staging gap).
      */
     private static void runOffhandRevert(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer blocker = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -527,7 +527,7 @@ public final class BlockingSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runEnterBlock(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer blocker = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -594,7 +594,7 @@ public final class BlockingSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runBlockedReduction(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer control = new FakePlayer(tester, mental.scheduling());
@@ -785,7 +785,7 @@ public final class BlockingSuite {
     }
 
     /** The number of journal entries that recorded a SHIP (a delivered vector), read region-safely. */
-    private static int shipCount(TestContext context, MentalPluginV5 mental, FakePlayer victim) throws Exception {
+    private static int shipCount(TestContext context, VexMotionPlugin mental, FakePlayer victim) throws Exception {
         return context.sync(() -> {
             CombatSession session = mental.sessions().sessionFor(victim.uuid());
             if (session == null) {
@@ -803,7 +803,7 @@ public final class BlockingSuite {
 
     /** Polls the victim's desk journal for a NEW SHIP entry beyond {@code shipsBefore}. */
     private static JournalEntry awaitNewShip(
-            TestContext context, MentalPluginV5 mental, FakePlayer victim, int shipsBefore) throws Exception {
+            TestContext context, VexMotionPlugin mental, FakePlayer victim, int shipsBefore) throws Exception {
         for (int round = 0; round < 12; round++) {
             JournalEntry ship = context.sync(() -> {
                 CombatSession session = mental.sessions().sessionFor(victim.uuid());
@@ -836,12 +836,12 @@ public final class BlockingSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

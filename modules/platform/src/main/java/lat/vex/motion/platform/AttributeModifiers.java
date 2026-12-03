@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
@@ -48,10 +48,10 @@ import org.jetbrains.annotations.Nullable;
 public final class AttributeModifiers {
 
     /** The modern (1.21+) identity: {@code mental:combo-reach}. */
-    private static final NamespacedKey COMBO_REACH_KEY = new NamespacedKey("mental", "combo-reach");
+    private static final NamespacedKey COMBO_REACH_KEY = new NamespacedKey("vexmotion", "combo-reach");
 
     /** The legacy (≤1.20.6) identity name — matched against {@code getName()} on those runtimes. */
-    private static final String COMBO_REACH_NAME = "mental:combo-reach";
+    private static final String COMBO_REACH_NAME = "vexmotion:combo-reach";
 
     /**
      * The legacy identity UUID — a deterministic name-hash so removal-by-uuid is

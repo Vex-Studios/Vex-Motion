@@ -1,15 +1,15 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.util.function.Supplier;
-import me.vexmc.mental.kernel.math.SwordBlockReduction;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.EphemeralDecoration;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.knockback.BlockResetTap;
-import me.vexmc.mental.v5.platform.SwordBlockAdapter;
-import me.vexmc.mental.v5.rim.ConnectionDomains;
+import lat.vex.motion.kernel.math.SwordBlockReduction;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.EphemeralDecoration;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.knockback.BlockResetTap;
+import lat.vex.motion.core.platform.SwordBlockAdapter;
+import lat.vex.motion.core.rim.ConnectionDomains;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;

@@ -1,17 +1,17 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.manage.Management.BundleApplyResult;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.manage.Management.BundleApplyResult;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
@@ -58,7 +58,7 @@ public final class RulesBundleSuite {
     private RulesBundleSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("bundle: ct8c converges the CT8c feature set + selects the ct8c profile", context ->
                         runCt8cBundle(mental, context)),
@@ -74,7 +74,7 @@ public final class RulesBundleSuite {
     /*  ct8c — all CT8c on, all classics off, the ct8c profile             */
     /* ------------------------------------------------------------------ */
 
-    private static void runCt8cBundle(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void runCt8cBundle(VexMotionPlugin mental, TestContext context) throws Exception {
         Snapshot before = capture(mental);
         try {
             BundleApplyResult result = context.sync(() -> mental.management().applyBundle("ct8c"));
@@ -103,7 +103,7 @@ public final class RulesBundleSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runVanillaBundle(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Snapshot before = capture(mental);
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
@@ -162,7 +162,7 @@ public final class RulesBundleSuite {
     /*  signature — the classic ruleset restored                           */
     /* ------------------------------------------------------------------ */
 
-    private static void runSignatureBundle(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void runSignatureBundle(VexMotionPlugin mental, TestContext context) throws Exception {
         Snapshot before = capture(mental);
         try {
             BundleApplyResult result = context.sync(() -> mental.management().applyBundle("signature"));
@@ -195,7 +195,7 @@ public final class RulesBundleSuite {
     /*  unknown — a clean refusal, nothing applied                         */
     /* ------------------------------------------------------------------ */
 
-    private static void runUnknownBundle(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void runUnknownBundle(VexMotionPlugin mental, TestContext context) throws Exception {
         Snapshot before = capture(mental);
         BundleApplyResult result = context.sync(() -> mental.management().applyBundle("no-such-bundle-xyz"));
         context.expect(!result.applied(), "an unknown bundle name must be refused");
@@ -213,7 +213,7 @@ public final class RulesBundleSuite {
     /** The full toggleable-feature state + active profile, so any bundle apply can be undone exactly. */
     private record Snapshot(Map<Feature, Boolean> states, String profile) {}
 
-    private static Snapshot capture(MentalPluginV5 mental) {
+    private static Snapshot capture(VexMotionPlugin mental) {
         Map<Feature, Boolean> states = new LinkedHashMap<>();
         for (Feature feature : Feature.values()) {
             if (!feature.infrastructure()) {
@@ -223,7 +223,7 @@ public final class RulesBundleSuite {
         return new Snapshot(states, mental.snapshot().defaultProfile());
     }
 
-    private static void restore(MentalPluginV5 mental, TestContext context, Snapshot snapshot) throws Exception {
+    private static void restore(VexMotionPlugin mental, TestContext context, Snapshot snapshot) throws Exception {
         context.syncRun(() -> {
             Map<String, Object> overlay = new LinkedHashMap<>();
             snapshot.states.forEach((feature, enabled) -> overlay.put("modules." + feature.yamlKey(), enabled));
@@ -235,7 +235,7 @@ public final class RulesBundleSuite {
         context.awaitTicks(2);
     }
 
-    private static boolean active(MentalPluginV5 mental, String moduleId) {
+    private static boolean active(VexMotionPlugin mental, String moduleId) {
         return Feature.byModuleId(moduleId).map(mental::featureActive).orElse(false);
     }
 }

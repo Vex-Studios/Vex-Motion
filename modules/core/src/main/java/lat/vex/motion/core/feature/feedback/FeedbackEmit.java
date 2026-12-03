@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.protocol.particle.Particle;
 import com.github.retrooper.packetevents.protocol.sound.Sound;
@@ -11,9 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Logger;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.Mode;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.ParticleSpec;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.SoundSpec;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.Mode;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.ParticleSpec;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.SoundSpec;
 
 /**
  * The FEEDBACK family's shared assemble-time resolution and hot-path packet

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
 import org.junit.jupiter.api.Test;
 
 /**

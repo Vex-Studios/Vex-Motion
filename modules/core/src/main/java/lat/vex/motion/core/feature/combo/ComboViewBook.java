@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.combo;
+package lat.vex.motion.core.feature.combo;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.api.ComboView;
-import me.vexmc.mental.api.MentalCombat;
-import me.vexmc.mental.kernel.combo.ComboViewState;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.api.ComboView;
+import lat.vex.motion.api.VexMotionCombat;
+import lat.vex.motion.kernel.combo.ComboViewState;
+import lat.vex.motion.kernel.model.TickStamp;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -18,7 +18,7 @@ public final class ComboViewBook {
 
     /**
      * The shared NONE view — a victim with no chain, an offline victim, or a
-     * UUID Mental has never seen. Exposed so {@code MentalCombatService} answers
+     * UUID Mental has never seen. Exposed so {@code VexMotionCombatService} answers
      * the §4 defunct-handle shape from ONE constant (never a fresh allocation).
      */
     public static final ComboView NONE_VIEW = PublishedComboView.NONE;
@@ -57,7 +57,7 @@ public final class ComboViewBook {
 
     /** The api sentinel translation — kernel NO_TICK (MIN_VALUE) must never leak. */
     static long tickValue(TickStamp stamp) {
-        return stamp != null && stamp.known() ? stamp.value() : MentalCombat.NO_TICK;
+        return stamp != null && stamp.known() ? stamp.value() : VexMotionCombat.NO_TICK;
     }
 
     /** The immutable published shape — one per victim, never a live tracker reference. */
@@ -65,7 +65,7 @@ public final class ComboViewBook {
                               long lastKnockTick, long gapDeadlineTick) implements ComboView {
 
         static final PublishedComboView NONE = new PublishedComboView(
-                ComboView.State.NONE, null, 0, MentalCombat.NO_TICK, MentalCombat.NO_TICK);
+                ComboView.State.NONE, null, 0, VexMotionCombat.NO_TICK, VexMotionCombat.NO_TICK);
 
         static PublishedComboView of(ComboViewState state) {
             return new PublishedComboView(

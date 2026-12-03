@@ -1,15 +1,15 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.platform.SweepCauses;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.cadence.SweepDamageListener;
+import lat.vex.motion.platform.SweepCauses;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.cadence.SweepDamageListener;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -47,7 +47,7 @@ public final class InventoryRulesSuite {
     private InventoryRulesSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("rules: disable-sword-sweep cancels the sweep damage", context ->
                         runDisableSwordSweep(mental, tester, context)),
@@ -72,7 +72,7 @@ public final class InventoryRulesSuite {
      * module reads only the cause, not any populated modifier.
      */
     private static void runDisableSwordSweep(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
 
@@ -188,7 +188,7 @@ public final class InventoryRulesSuite {
      * control) it must survive.
      */
     private static void runDisableOffhand(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer player = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -271,7 +271,7 @@ public final class InventoryRulesSuite {
      * is trivially feasible, and otherwise SKIP rather than fail.
      */
     private static void runDisableCrafting(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer crafter = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -304,12 +304,12 @@ public final class InventoryRulesSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

@@ -1,8 +1,8 @@
-package me.vexmc.mental.kernel.timing;
+package lat.vex.motion.kernel.timing;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * The live registry of temporary per-(victim, attacker) window re-pricings (the

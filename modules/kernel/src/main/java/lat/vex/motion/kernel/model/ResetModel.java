@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 /**
  * The attacker's sprint-reset model at a hit instant (servo dynamic-chase spec,

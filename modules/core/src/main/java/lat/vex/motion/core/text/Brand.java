@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.text;
+package lat.vex.motion.core.text;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
  * Centralised visual identity. Every user-facing line carries the same
  * prefix so operators can attribute output at a glance.
  *
- * <p>Lifted from the retired {@code me.vexmc.mental.text.Brand}
+ * <p>Lifted from the retired {@code lat.vex.motion.text.Brand}
  * reuse-ledger asset (only the package moved to the v5 tree).</p>
  */
 public final class Brand {

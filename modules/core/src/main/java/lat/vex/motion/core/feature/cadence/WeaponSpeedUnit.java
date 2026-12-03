@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.WeaponSpeedSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -27,7 +27,7 @@ import org.jetbrains.annotations.NotNull;
  * Combat Test 8c weapon attack speeds ({@code weapon-attack-speeds}, CT8c
  * decompile, spec §2.2). Recomputes the player's ATTACK_SPEED attribute base from
  * the held item's CT8c weapon class on join / respawn / world-change / hotbar /
- * off-hand swap (the {@link me.vexmc.mental.v5.feature.loadout.HitboxUnit}
+ * off-hand swap (the {@link lat.vex.motion.core.feature.loadout.HitboxUnit}
  * reconcile pattern) via {@link Ct8cWeaponSpeedAttribute} (the {@link
  * AttackChargeReset} attribute-capture template), so a sword reads 4.5 att/s, an
  * axe 3.5, the bare hand 4.0 — the CT8c cadence.
@@ -64,7 +64,7 @@ public final class WeaponSpeedUnit implements FeatureUnit, Listener {
     @Override
     @SuppressWarnings("unchecked")
     public void assemble(Scope scope, Snapshot snapshot) {
-        MentalPluginV5 plugin = JavaPlugin.getPlugin(MentalPluginV5.class);
+        VexMotionPlugin plugin = JavaPlugin.getPlugin(VexMotionPlugin.class);
 
         // Mutually hostile with attack-cooldown's 1024 base spoof: cooldown wins,
         // this unit no-ops (spec §3.2 / plan Task C). Decided once at assemble.

@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.timing;
+package lat.vex.motion.kernel.timing;
 
 /**
  * The pure arithmetic of a temporary hit-window re-pricing (the public

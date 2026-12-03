@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.player.PlayerManager;
@@ -27,10 +27,10 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings.KillTitle;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.ParticleSpec;
-import me.vexmc.mental.v5.text.Placeholders;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings.KillTitle;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.ParticleSpec;
+import lat.vex.motion.core.text.Placeholders;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;

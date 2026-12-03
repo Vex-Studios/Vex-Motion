@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 /**
  * The modern (Paper 26.1.2) melee knockback formula — the per-profile knob

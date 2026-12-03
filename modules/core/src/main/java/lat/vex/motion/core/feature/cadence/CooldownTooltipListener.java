@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -10,7 +10,7 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerWi
 import io.github.retrooper.packetevents.util.SpigotConversionUtil;
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.v5.platform.WeaponTooltipAdapter;
+import lat.vex.motion.core.platform.WeaponTooltipAdapter;
 
 /**
  * The tooltip-hider half of attack-cooldown removal (mandate B5(c)): strips the

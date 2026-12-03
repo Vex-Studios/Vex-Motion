@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import java.lang.reflect.Method;
 import java.util.EnumSet;

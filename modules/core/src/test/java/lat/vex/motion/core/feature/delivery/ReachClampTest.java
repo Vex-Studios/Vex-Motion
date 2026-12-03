@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
-import me.vexmc.mental.kernel.wire.PositionRing;
+import lat.vex.motion.kernel.wire.PositionRing;
 import org.junit.jupiter.api.Test;
 
 /**

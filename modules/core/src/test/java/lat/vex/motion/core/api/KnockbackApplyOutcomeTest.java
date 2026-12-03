@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.api;
+package lat.vex.motion.core.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import me.vexmc.mental.api.event.KnockbackApplyEvent;
+import lat.vex.motion.api.event.KnockbackApplyEvent;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.Test;
 

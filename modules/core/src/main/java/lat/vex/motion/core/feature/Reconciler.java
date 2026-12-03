@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
-import me.vexmc.mental.v5.config.Snapshot;
+import lat.vex.motion.core.config.Snapshot;
 
 /**
  * Converges the registered {@link FeatureUnit}s against a {@link Snapshot}: it
@@ -46,7 +46,7 @@ public final class Reconciler {
 
     /**
      * As {@link #Reconciler(Registrar, Consumer)} but with a platform veto: a
-     * feature a {@link me.vexmc.mental.v5.platform.PlatformProfile} Required miss
+     * feature a {@link lat.vex.motion.core.platform.PlatformProfile} Required miss
      * disabled stays off no matter what the config says (the loud log already
      * fired at profile resolve). Empty on every supported version.
      */

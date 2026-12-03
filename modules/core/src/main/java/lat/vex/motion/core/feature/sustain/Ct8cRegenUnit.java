@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
 import java.lang.reflect.Method;
 import java.util.UUID;
@@ -6,17 +6,17 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.DoubleSupplier;
 import java.util.function.Predicate;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.HandStates;
-import me.vexmc.mental.platform.NaturalRegen;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.sustain.Ct8cRegenDriver.Outcome;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.HandStates;
+import lat.vex.motion.platform.NaturalRegen;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.sustain.Ct8cRegenDriver.Outcome;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -37,7 +37,7 @@ import org.jetbrains.annotations.NotNull;
  * Combat Test 8c food/regen ({@code ct8c-regen}, design spec §2.7) — the
  * 1.8-style {@code FoodData}. Mirrors {@code RegenUnit}'s structure with the CT8c
  * cadence ({@link Ct8cRegen}/{@link Ct8cRegenDriver}, kernel {@link
- * me.vexmc.mental.kernel.math.Ct8cRegenMath}):
+ * lat.vex.motion.kernel.math.Ct8cRegenMath}):
  *
  * <ul>
  *   <li>the modern {@code SATIATED} natural-regen path is suppressed for players
@@ -94,7 +94,7 @@ public final class Ct8cRegenUnit implements FeatureUnit, Listener {
         // The skeleton is registered no-arg (Task B owns registerUnits), so the
         // scheduling/interrupt dependencies are resolved from the plugin singleton
         // here at enable rather than injected through the constructor.
-        MentalPluginV5 plugin = (MentalPluginV5) JavaPlugin.getProvidingPlugin(getClass());
+        VexMotionPlugin plugin = (VexMotionPlugin) JavaPlugin.getProvidingPlugin(getClass());
         this.scheduling = plugin.scheduling();
         this.interrupt = ConsumeInterrupt.probe(plugin.environment(), plugin.getLogger()::warning);
         // Resolve the gamerule read once, here, and cache it as a predicate — the

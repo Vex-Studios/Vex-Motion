@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import org.bukkit.Material;
 import org.bukkit.entity.HumanEntity;

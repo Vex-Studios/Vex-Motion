@@ -1,24 +1,24 @@
-package me.vexmc.mental.v5.debug;
+package lat.vex.motion.core.debug;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.function.Supplier;
-import me.vexmc.mental.kernel.delivery.JournalObserver;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitGeometry;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.wire.InputEvent;
-import me.vexmc.mental.kernel.wire.InputLedger;
-import me.vexmc.mental.platform.debug.DebugLog;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.rim.ConnectionDomains;
+import lat.vex.motion.kernel.delivery.JournalObserver;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitGeometry;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.wire.InputEvent;
+import lat.vex.motion.kernel.wire.InputLedger;
+import lat.vex.motion.platform.debug.DebugLog;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.rim.ConnectionDomains;
 
 /**
  * The F9 delivery-journal capture: a {@link JournalObserver} that formats one

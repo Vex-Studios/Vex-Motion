@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import com.github.retrooper.packetevents.protocol.attribute.Attributes;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerUpdateAttributes;

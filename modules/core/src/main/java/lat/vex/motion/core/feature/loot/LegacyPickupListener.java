@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.loot;
+package lat.vex.motion.core.feature.loot;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

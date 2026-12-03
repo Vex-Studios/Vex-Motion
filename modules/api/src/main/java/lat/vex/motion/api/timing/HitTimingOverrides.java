@@ -1,4 +1,4 @@
-package me.vexmc.mental.api.timing;
+package lat.vex.motion.api.timing;
 
 import java.util.UUID;
 

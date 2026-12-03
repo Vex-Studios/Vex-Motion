@@ -1,21 +1,21 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
-import me.vexmc.mental.kernel.profile.KnockbackDelivery;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.Friction;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.Limits;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.Push;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.RangeReduction;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.WtapExtra;
-import me.vexmc.mental.kernel.profile.ModernKnockback;
-import me.vexmc.mental.kernel.profile.PaceScaling;
-import me.vexmc.mental.kernel.profile.ResistancePolicy;
-import me.vexmc.mental.kernel.profile.VerticalMode;
-import me.vexmc.mental.kernel.profile.VerticalShape;
+import lat.vex.motion.kernel.profile.KnockbackDelivery;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.KnockbackProfile.Friction;
+import lat.vex.motion.kernel.profile.KnockbackProfile.Limits;
+import lat.vex.motion.kernel.profile.KnockbackProfile.Push;
+import lat.vex.motion.kernel.profile.KnockbackProfile.RangeReduction;
+import lat.vex.motion.kernel.profile.KnockbackProfile.WtapExtra;
+import lat.vex.motion.kernel.profile.ModernKnockback;
+import lat.vex.motion.kernel.profile.PaceScaling;
+import lat.vex.motion.kernel.profile.ResistancePolicy;
+import lat.vex.motion.kernel.profile.VerticalMode;
+import lat.vex.motion.kernel.profile.VerticalShape;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**

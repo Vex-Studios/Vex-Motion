@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.loot;
+package lat.vex.motion.core.feature.loot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.UUID;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings.GlowColor;
+import lat.vex.motion.core.config.settings.DropProtectionSettings.GlowColor;
 import org.junit.jupiter.api.Test;
 
 /**

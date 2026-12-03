@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The precision-round predictor inputs (combo-hold §3.2b; precision-derivation
@@ -6,7 +6,7 @@ package me.vexmc.mental.kernel.math;
  * the four v1 inputs ({@code d0}, {@code residualCarry}, the shipped vertical
  * stamp, the attacker's normalized speed). One immutable value both compute sites
  * (netty pre-send D1, region compute D2) freeze and pass into the engine's servo
- * overload; the engine grows no {@link me.vexmc.mental.kernel.model.EntityState}
+ * overload; the engine grows no {@link lat.vex.motion.kernel.model.EntityState}
  * arity (the seams doc's zero-EntityState-growth rule), so this record is the
  * whole precision seam.
  *

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import me.vexmc.mental.platform.Attributes;
+import lat.vex.motion.platform.Attributes;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -51,7 +51,7 @@ final class Ct8cShieldResistance {
     /** Spec §2.6: a blocking shield adds 0.5 to the victim's knockback resistance. */
     static final double AMOUNT = 0.5;
 
-    private static final String IDENTITY = "mental:ct8c-shield-kbresist";
+    private static final String IDENTITY = "vexmotion:ct8c-shield-kbresist";
 
     /** The deterministic legacy identity UUID — a leaked modifier from a prior boot carries the same value. */
     private static final UUID IDENTITY_UUID =
@@ -176,7 +176,7 @@ final class Ct8cShieldResistance {
      * is never forced on a sub-1.12 server.
      */
     private static @NotNull Object modernKey() {
-        return new org.bukkit.NamespacedKey("mental", "ct8c-shield-kbresist");
+        return new org.bukkit.NamespacedKey("vexmotion", "ct8c-shield-kbresist");
     }
 
     /** The modern ctor matched by parameter-type NAME, so no {@code NamespacedKey} class-literal is linked. */

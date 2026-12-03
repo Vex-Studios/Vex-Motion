@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.util.concurrent.ThreadLocalRandom;
-import me.vexmc.mental.kernel.math.ToolDurabilityMath;
-import me.vexmc.mental.platform.Enchantments;
-import me.vexmc.mental.v5.platform.PlatformProfile;
+import lat.vex.motion.kernel.math.ToolDurabilityMath;
+import lat.vex.motion.platform.Enchantments;
+import lat.vex.motion.core.platform.PlatformProfile;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;

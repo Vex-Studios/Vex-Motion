@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import me.vexmc.mental.kernel.profile.SupersededPresets;
+import lat.vex.motion.kernel.profile.SupersededPresets;
 import org.junit.jupiter.api.Test;
 
 /**

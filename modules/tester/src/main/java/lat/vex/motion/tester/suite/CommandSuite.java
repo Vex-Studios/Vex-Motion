@@ -1,12 +1,12 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.gui.Menu;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.gui.Menu;
 import org.bukkit.Bukkit;
 import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
@@ -25,7 +25,7 @@ public final class CommandSuite {
     private CommandSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("command: console reload and bare hint are handled", context -> {
                     boolean reload = context.sync(() ->

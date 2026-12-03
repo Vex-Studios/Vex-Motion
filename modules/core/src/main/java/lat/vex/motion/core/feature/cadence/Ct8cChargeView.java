@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import java.util.Map;
 import java.util.Set;

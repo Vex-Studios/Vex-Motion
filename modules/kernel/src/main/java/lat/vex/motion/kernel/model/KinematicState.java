@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 /**
  * The victim kinematics the compensation query reads from the published view

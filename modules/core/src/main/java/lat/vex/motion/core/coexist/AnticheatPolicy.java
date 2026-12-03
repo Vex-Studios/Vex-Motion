@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.coexist;
+package lat.vex.motion.core.coexist;
 
 import java.util.List;
 

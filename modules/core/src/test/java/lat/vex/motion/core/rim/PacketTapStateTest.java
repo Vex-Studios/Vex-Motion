@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -21,11 +21,11 @@ import com.github.retrooper.packetevents.protocol.player.UserProfile;
 import io.github.retrooper.packetevents.impl.netty.NettyManagerImpl;
 import java.util.UUID;
 import java.util.stream.Stream;
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.v5.session.SessionAccess;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.core.session.SessionAccess;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;

@@ -1,12 +1,12 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * The per-attacker input ledger (2.6.0, input-ledger spec): the

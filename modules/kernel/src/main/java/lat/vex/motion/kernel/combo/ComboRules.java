@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.combo;
+package lat.vex.motion.kernel.combo;
 
 /**
  * The detector's tunables (combo-hold §3.1) — a kernel-pure, immutable value the

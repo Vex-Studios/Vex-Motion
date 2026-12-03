@@ -1,7 +1,7 @@
 /**
  * Mental's temporary hit-timing override surface (API generation 3).
  *
- * <p>One service — {@link me.vexmc.mental.api.timing.HitTimingOverrides} — through
+ * <p>One service — {@link lat.vex.motion.api.timing.HitTimingOverrides} — through
  * which a third party may TEMPORARILY re-price a victim's hit-admission window for
  * ONE attacker, inside Mental's own timing math. It exists so no consumer ever
  * writes {@code noDamageTicks} around Mental's model and fights the pipeline that
@@ -14,4 +14,4 @@
  * a class or version string). All descriptor types are Java-8 (UUID, primitives),
  * so the surface crosses a cross-plugin API boundary cleanly.</p>
  */
-package me.vexmc.mental.api.timing;
+package lat.vex.motion.api.timing;

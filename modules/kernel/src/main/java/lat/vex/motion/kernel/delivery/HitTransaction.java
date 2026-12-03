@@ -1,9 +1,9 @@
-package me.vexmc.mental.kernel.delivery;
+package lat.vex.motion.kernel.delivery;
 
 import java.util.EnumSet;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitGeometry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitGeometry;
+import lat.vex.motion.kernel.model.KnockbackVector;
 
 /**
  * One hit's lifecycle state machine (spec §3.2). Transitions are methods that

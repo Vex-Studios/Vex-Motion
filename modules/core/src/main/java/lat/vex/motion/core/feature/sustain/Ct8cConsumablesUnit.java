@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.platform.Ct8cConsumableAdapter;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.platform.Ct8cConsumableAdapter;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -52,7 +52,7 @@ public final class Ct8cConsumablesUnit implements FeatureUnit, Listener {
 
     @Override
     public void assemble(Scope scope, Snapshot snapshot) {
-        MentalPluginV5 plugin = (MentalPluginV5) JavaPlugin.getProvidingPlugin(getClass());
+        VexMotionPlugin plugin = (VexMotionPlugin) JavaPlugin.getProvidingPlugin(getClass());
         this.scheduling = plugin.scheduling();
         this.adapter = Ct8cConsumableAdapter.probe(plugin.environment(), plugin.getLogger()::warning);
 

@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 /**
  * When the victim's client receives the knockback relative to the victim's

@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
-import me.vexmc.mental.v5.feature.cadence.Ct8cChargeLedger.Decision;
+import lat.vex.motion.core.feature.cadence.Ct8cChargeLedger.Decision;
 import org.junit.jupiter.api.Test;
 
 /**

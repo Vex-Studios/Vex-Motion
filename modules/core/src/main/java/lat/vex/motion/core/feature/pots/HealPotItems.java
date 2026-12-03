@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
-import me.vexmc.mental.platform.Enchantments;
+import lat.vex.motion.platform.Enchantments;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;

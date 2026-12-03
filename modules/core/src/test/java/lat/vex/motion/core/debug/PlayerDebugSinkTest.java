@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.debug;
+package lat.vex.motion.core.debug;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -9,8 +9,8 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.debug.DebugCategory;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.debug.DebugCategory;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.Test;
 

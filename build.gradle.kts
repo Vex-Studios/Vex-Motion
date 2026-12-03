@@ -1,5 +1,5 @@
 allprojects {
-    group = "me.vexmc"
+    group = "lat.vex"
     // The single version home is gradle.properties; every module reads it here.
     version = providers.gradleProperty("version").get()
 

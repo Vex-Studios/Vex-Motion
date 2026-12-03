@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Map;
-import me.vexmc.mental.kernel.math.PotionDurations;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.kernel.math.PotionDurations;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.ThrownPotion;

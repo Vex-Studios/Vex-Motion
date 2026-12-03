@@ -1,13 +1,13 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.wire.GroundFsm.ViewSlice;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.wire.GroundFsm.ViewSlice;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -84,7 +84,7 @@ class GroundFsmTest {
 
         LedgerEvent.Liftoff liftoff = assertInstanceOf(LedgerEvent.Liftoff.class,
                 fsm.onMovement(false, true, 63.9, view(true, 0.0f, 0))); // y fell
-        assertEquals(me.vexmc.mental.kernel.math.Decay.groundedEquilibrium(GRAVITY),
+        assertEquals(lat.vex.motion.kernel.math.Decay.groundedEquilibrium(GRAVITY),
                 liftoff.jumpVy(), EPSILON);
         assertEquals(0.0, liftoff.pushX(), EPSILON);
         assertEquals(0.0, liftoff.pushZ(), EPSILON);

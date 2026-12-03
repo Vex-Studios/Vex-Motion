@@ -1,6 +1,6 @@
 name: VexMotionTester
 version: '${version}'
-main: me.vexmc.mental.tester.MentalTesterPlugin
+main: lat.vex.motion.tester.VexMotionTesterPlugin
 api-version: '${apiVersion}'
 folia-supported: true
 description: In-server integration test driver for VexMotion.

@@ -1,8 +1,8 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import java.lang.reflect.Field;
 import java.util.Optional;
-import me.vexmc.mental.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.EntityState;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.LivingEntity;
@@ -63,7 +63,7 @@ public final class Attributes {
      * reads it through {@link #movementSpeedWalkNormalized}, which strips the
      * sprint modifier so the pace factor is stance-agnostic. Absent only
      * pre-attribute-API (below the runtime floor) — callers fall back to {@link
-     * me.vexmc.mental.kernel.model.EntityState#MOVE_SPEED_UNAVAILABLE}.
+     * lat.vex.motion.kernel.model.EntityState#MOVE_SPEED_UNAVAILABLE}.
      */
     public static @Nullable Attribute movementSpeed() {
         return MOVEMENT_SPEED;

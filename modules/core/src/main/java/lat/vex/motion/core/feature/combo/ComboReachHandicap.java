@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.combo;
+package lat.vex.motion.core.feature.combo;
 
 import java.util.function.Supplier;
-import me.vexmc.mental.platform.AttributeModifiers;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.ReachHandicapSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.platform.AttributeModifiers;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.ReachHandicapSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.SettingsKey;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;

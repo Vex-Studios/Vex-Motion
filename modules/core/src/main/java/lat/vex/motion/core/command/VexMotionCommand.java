@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.command;
+package lat.vex.motion.core.command;
 
 import java.util.List;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.gui.MenuManager;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.gui.MenuManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -19,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
  * prints the reload hint. plugin.yml already declares the command and its
  * permissions; this only supplies the executor.
  */
-public final class MentalCommand implements CommandExecutor {
+public final class VexMotionCommand implements CommandExecutor {
 
     static final String RELOAD_PERMISSION = "vexmotion.command.reload";
     static final String USE_PERMISSION = "vexmotion.command.use";
@@ -31,10 +31,10 @@ public final class MentalCommand implements CommandExecutor {
      */
     static final List<String> LEGACY_ROOTS = List.of("battlemotion.", "mental.");
 
-    private final MentalPluginV5 plugin;
+    private final VexMotionPlugin plugin;
     private final MenuManager menus;
 
-    public MentalCommand(@NotNull MentalPluginV5 plugin, @NotNull MenuManager menus) {
+    public VexMotionCommand(@NotNull VexMotionPlugin plugin, @NotNull MenuManager menus) {
         this.plugin = plugin;
         this.menus = menus;
     }

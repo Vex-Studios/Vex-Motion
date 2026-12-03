@@ -1,8 +1,8 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * The client-movement FSM, owned by one connection thread (spec §2, D1). A

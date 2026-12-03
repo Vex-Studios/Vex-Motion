@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import java.util.List;
 import java.util.function.Supplier;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.command.MentalCommand;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
-import me.vexmc.mental.v5.text.TextPort;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.command.VexMotionCommand;
+import lat.vex.motion.core.config.settings.PotFillSettings;
+import lat.vex.motion.core.text.TextPort;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.command.Command;
@@ -57,7 +57,7 @@ public final class PotFillCommand extends Command {
      */
     static boolean permitted(@NotNull Permissible player, @NotNull String node) {
         if (PotFillSettings.DEFAULT_PERMISSION.equals(node)) {
-            return MentalCommand.allowed(player, node);
+            return VexMotionCommand.allowed(player, node);
         }
         return player.hasPermission(node);
     }

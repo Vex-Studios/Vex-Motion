@@ -1,6 +1,6 @@
-package me.vexmc.mental.kernel.port;
+package lat.vex.motion.kernel.port;
 
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * The kernel's only clock (spec §2). Core implements it — Paper wraps

@@ -1,14 +1,14 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import java.util.List;
 import java.util.function.Supplier;
-import me.vexmc.mental.kernel.wire.PositionRing;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.FastPotsSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.kernel.wire.PositionRing;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.FastPotsSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;

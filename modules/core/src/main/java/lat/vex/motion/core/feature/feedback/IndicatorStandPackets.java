@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityDataTypes;
@@ -15,9 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import me.vexmc.mental.kernel.fx.IndicatorBallistics;
-import me.vexmc.mental.kernel.fx.IndicatorPlacement;
-import me.vexmc.mental.v5.text.TextPort;
+import lat.vex.motion.kernel.fx.IndicatorBallistics;
+import lat.vex.motion.kernel.fx.IndicatorPlacement;
+import lat.vex.motion.core.text.TextPort;
 import net.kyori.adventure.text.Component;
 
 /**

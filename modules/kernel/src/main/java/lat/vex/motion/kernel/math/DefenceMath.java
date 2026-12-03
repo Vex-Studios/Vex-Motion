@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * Pure 1.8 armour defence math — no Bukkit dependencies, fully unit-testable.

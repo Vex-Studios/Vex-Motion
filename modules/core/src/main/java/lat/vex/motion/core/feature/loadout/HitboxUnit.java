@@ -1,17 +1,17 @@
-package me.vexmc.mental.v5.feature.loadout;
+package lat.vex.motion.core.feature.loadout;
 
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.api.event.ComboEndEvent;
-import me.vexmc.mental.api.event.ComboStartEvent;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.combo.ComboReachHandicap;
-import me.vexmc.mental.v5.platform.AttackRangeAdapter;
+import lat.vex.motion.api.event.ComboEndEvent;
+import lat.vex.motion.api.event.ComboStartEvent;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.combo.ComboReachHandicap;
+import lat.vex.motion.core.platform.AttackRangeAdapter;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.delivery;
+package lat.vex.motion.core.delivery;
 
 import java.util.concurrent.atomic.AtomicLong;
-import me.vexmc.mental.kernel.model.HitId;
+import lat.vex.motion.kernel.model.HitId;
 
 /**
  * The single global {@link HitId} counter (spec §3.1). One instance is shared by

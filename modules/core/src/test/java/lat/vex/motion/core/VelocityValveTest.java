@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.delivery.ValvePayload;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.delivery.ValvePayload;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.TickStamp;
 import org.junit.jupiter.api.Test;
 
 /**

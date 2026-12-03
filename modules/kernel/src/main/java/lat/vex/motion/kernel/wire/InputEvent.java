@@ -1,6 +1,6 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * One entry in an {@link InputLedger}'s diagnostic event ring: what the wire

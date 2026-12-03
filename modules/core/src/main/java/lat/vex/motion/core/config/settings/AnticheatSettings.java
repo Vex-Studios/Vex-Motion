@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
 import java.util.List;
-import me.vexmc.mental.v5.config.AnticheatMode;
+import lat.vex.motion.core.config.AnticheatMode;
 
 /**
  * The plugin-wide anticheat-coexistence section (config.yml {@code anticheat}),

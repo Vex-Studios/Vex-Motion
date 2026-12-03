@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 /**
  * The exact slice of an entity the knockback formula consumes — capturable

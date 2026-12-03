@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.debug.DebugCategory;
-import me.vexmc.mental.v5.text.Brand;
+import lat.vex.motion.platform.debug.DebugCategory;
+import lat.vex.motion.core.text.Brand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
@@ -19,12 +19,12 @@ import org.jetbrains.annotations.NotNull;
  * DebugCategory} channel, laid out through {@link Layout#contentRow} (no
  * hand-synced slot array). The master switch writes the {@code debug.enabled}
  * machine-overlay key; each channel writes {@code debug.categories.<key>}; both
- * reload through {@link me.vexmc.mental.v5.manage.Management} so the human YAML is
+ * reload through {@link lat.vex.motion.core.manage.Management} so the human YAML is
  * never re-serialized, and both carry the ⚑/Q-reset affordance. The active set is
  * read back from the live snapshot's {@code debug.categories()}.
  *
  * <p>The "stream to my chat" tile flips the in-memory {@link
- * me.vexmc.mental.v5.debug.PlayerDebugSink} subscription directly on the viewer's
+ * lat.vex.motion.core.debug.PlayerDebugSink} subscription directly on the viewer's
  * region thread — a per-session convenience with no config write and no reload.</p>
  */
 public final class DebugMenu extends Menu {

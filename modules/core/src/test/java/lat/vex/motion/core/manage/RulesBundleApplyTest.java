@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.manage;
+package lat.vex.motion.core.manage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -15,9 +15,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import me.vexmc.mental.v5.config.ConfigIssues;
-import me.vexmc.mental.v5.config.RulesBundle;
-import me.vexmc.mental.v5.config.RulesBundleParser;
+import lat.vex.motion.core.config.ConfigIssues;
+import lat.vex.motion.core.config.RulesBundle;
+import lat.vex.motion.core.config.RulesBundleParser;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 

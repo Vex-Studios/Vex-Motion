@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.session;
+package lat.vex.motion.core.session;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;

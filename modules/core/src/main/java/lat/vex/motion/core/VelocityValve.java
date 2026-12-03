@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
-import me.vexmc.mental.kernel.delivery.ValvePayload;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.delivery.ValvePayload;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * The velocity valve — the PacketEvents-independent replacement for

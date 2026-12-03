@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-import me.vexmc.mental.platform.Scheduling;
+import lat.vex.motion.platform.Scheduling;
 import org.bukkit.entity.LivingEntity;
 
 /**

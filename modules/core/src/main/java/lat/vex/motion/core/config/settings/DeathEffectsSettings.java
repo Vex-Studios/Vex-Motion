@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
 import java.util.List;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.ParticleSpec;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.SoundSpec;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.ParticleSpec;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.SoundSpec;
 
 /**
  * The {@code death-effects} module's tunables: what plays at the moment a

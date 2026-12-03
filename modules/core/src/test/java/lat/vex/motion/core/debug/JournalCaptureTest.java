@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.debug;
+package lat.vex.motion.core.debug;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -7,18 +7,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitGeometry;
-import me.vexmc.mental.kernel.model.HitId;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.wire.InputEvent;
-import me.vexmc.mental.v5.config.ConfigStore;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.SnapshotParser;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitGeometry;
+import lat.vex.motion.kernel.model.HitId;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.wire.InputEvent;
+import lat.vex.motion.core.config.ConfigStore;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.SnapshotParser;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 

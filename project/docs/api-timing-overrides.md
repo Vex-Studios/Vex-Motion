@@ -46,7 +46,7 @@ One interface, registered with Bukkit's `ServicesManager` at Mental enable (the 
 signal — consumers probe the registration, never a class or version string):
 
 ```java
-package me.vexmc.mental.api.timing;
+package lat.vex.motion.api.timing;
 
 import java.util.UUID;
 

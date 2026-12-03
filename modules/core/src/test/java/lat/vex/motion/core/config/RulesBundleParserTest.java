@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

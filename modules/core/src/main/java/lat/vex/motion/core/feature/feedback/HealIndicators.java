@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.player.PlayerManager;
@@ -11,12 +11,12 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Logger;
-import me.vexmc.mental.kernel.fx.IndicatorBallistics;
-import me.vexmc.mental.kernel.fx.IndicatorPlacement;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.kernel.fx.IndicatorBallistics;
+import lat.vex.motion.kernel.fx.IndicatorPlacement;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.session.SessionService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;

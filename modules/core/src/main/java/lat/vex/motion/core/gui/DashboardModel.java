@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.feature.Feature;
 
 /**
  * The dashboard's structure, derived <em>entirely</em> from the descriptor

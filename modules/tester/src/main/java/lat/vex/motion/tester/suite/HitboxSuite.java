@@ -1,17 +1,17 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
-import me.vexmc.mental.kernel.math.EraReach;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.kernel.math.EraReach;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -49,7 +49,7 @@ public final class HitboxSuite {
     private HitboxSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("hitbox: era reach attribute is applied on 1.20.5+", context ->
                         runReachAttribute(mental, tester, context)),
@@ -62,7 +62,7 @@ public final class HitboxSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runReachAttribute(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         // Capability gate (mirrors EntityInteractionRange.supported()): below
         // 1.20.5 the attribute does not exist and the module is a no-op here.
         Attribute reach = Attributes.entityInteractionRange();
@@ -113,7 +113,7 @@ public final class HitboxSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runAttackRangeComponent(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         // Capability gate (mirrors AttackRangeComponents' constructor probe):
         // the component lever exists only where DataComponents.ATTACK_RANGE does
         // (verified present 1.21.11, absent 1.21.4).
@@ -246,12 +246,12 @@ public final class HitboxSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

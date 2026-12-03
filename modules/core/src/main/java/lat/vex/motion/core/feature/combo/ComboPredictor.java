@@ -1,17 +1,17 @@
-package me.vexmc.mental.v5.feature.combo;
+package lat.vex.motion.core.feature.combo;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.DriftEstimator;
-import me.vexmc.mental.kernel.math.PocketServo;
-import me.vexmc.mental.kernel.math.PredictorInputs;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.ResetModel;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.wire.LatencyModel;
-import me.vexmc.mental.kernel.wire.PositionRing;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.DriftEstimator;
+import lat.vex.motion.kernel.math.PocketServo;
+import lat.vex.motion.kernel.math.PredictorInputs;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.ResetModel;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.wire.LatencyModel;
+import lat.vex.motion.kernel.wire.PositionRing;
 
 /**
  * Assembles the pocket-servo precision predictor inputs (combo-hold §3.2b;

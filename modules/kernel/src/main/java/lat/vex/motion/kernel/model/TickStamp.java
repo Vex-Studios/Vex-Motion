@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 /**
  * A server tick index that can express "unknown" without a magic int — the

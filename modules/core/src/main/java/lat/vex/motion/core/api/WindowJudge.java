@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.api;
+package lat.vex.motion.core.api;
 
 /**
  * The gen-3 §6 pinned hurt-window admit test. ONE expression, frozen as the

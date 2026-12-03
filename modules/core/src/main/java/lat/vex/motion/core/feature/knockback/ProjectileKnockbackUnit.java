@@ -1,34 +1,34 @@
-package me.vexmc.mental.v5.feature.knockback;
+package lat.vex.motion.core.feature.knockback;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
-import me.vexmc.mental.platform.PersistentData;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.math.PunchMath;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.platform.Enchantments;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.EntityStates;
-import me.vexmc.mental.v5.Vectors;
-import me.vexmc.mental.v5.config.settings.ProjectileKnockbackSettings;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.delivery.HitIds;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.platform.PersistentData;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.math.PunchMath;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.platform.Enchantments;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.EntityStates;
+import lat.vex.motion.core.Vectors;
+import lat.vex.motion.core.config.settings.ProjectileKnockbackSettings;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.delivery.HitIds;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
+import lat.vex.motion.core.session.SessionService;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -107,7 +107,7 @@ public final class ProjectileKnockbackUnit implements FeatureUnit, Listener {
     /**
      * True on 1.21.2+ where vanilla restored projectile-KB-vs-players (mandate
      * §10 / MC-2110). Boot-resolved from {@link
-     * me.vexmc.mental.v5.platform.PlatformProfile#projectileKnockbackRestored()},
+     * lat.vex.motion.core.platform.PlatformProfile#projectileKnockbackRestored()},
      * frozen for the unit's life.
      */
     private final boolean projectileKnockbackRestored;

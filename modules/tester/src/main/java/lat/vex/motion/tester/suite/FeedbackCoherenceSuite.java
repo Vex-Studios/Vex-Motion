@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,15 +7,15 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.LongSupplier;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.feedback.FeedbackTrace;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.feedback.FeedbackTrace;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
@@ -49,7 +49,7 @@ import org.jetbrains.annotations.NotNull;
  *       attacker; an unattributed heal is silent; the module off writes nothing.</li>
  * </ul>
  *
- * <p><b>Why a suite-local listener.</b> {@link me.vexmc.mental.tester.Captors} is
+ * <p><b>Why a suite-local listener.</b> {@link lat.vex.motion.tester.Captors} is
  * last-write-wins (a map), so it cannot COUNT events — and counting accepted
  * EDBEEs is the coherence oracle. {@link CoherenceProbe} records every EDBEE the
  * victim takes (final damage + pre-hit health at MONITOR) AND cancels the victim's
@@ -80,7 +80,7 @@ public final class FeedbackCoherenceSuite {
     private FeedbackCoherenceSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("coherence: cosmetics fire exactly per accepted hit through the immunity window",
                         context -> runImmunityCoherence(mental, tester, context)),
@@ -137,7 +137,7 @@ public final class FeedbackCoherenceSuite {
      * uniformly EMITTED/NO_VIEWERS and the fold never crosses a death boundary.
      */
     private static void runImmunityCoherence(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -268,7 +268,7 @@ public final class FeedbackCoherenceSuite {
      * oracle that the displayed sum equals the health actually lost.
      */
     private static void runUpgradeDelta(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -405,7 +405,7 @@ public final class FeedbackCoherenceSuite {
      * attribution seam; the folded amount is unit-pinned in {@code HealFoldTest}.</p>
      */
     private static void runHealAttribution(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -494,7 +494,7 @@ public final class FeedbackCoherenceSuite {
      * assert here.
      */
     private static void runSameTickVoiceMerge(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -571,7 +571,7 @@ public final class FeedbackCoherenceSuite {
      * unit-pinned in HealFoldTest, this pins the live wiring end-to-end).
      */
     private static void runSubHeartHoldsThenShips(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -653,7 +653,7 @@ public final class FeedbackCoherenceSuite {
      * unit-pinned in HealFoldTest.</p>
      */
     private static void runHealFoldPacing(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -723,7 +723,7 @@ public final class FeedbackCoherenceSuite {
      * case cannot pass vacuously on a victim whose health never moved.
      */
     private static void runUnattributedHealSilent(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         FeedbackTrace trace = mental.feedbackTrace();
@@ -775,7 +775,7 @@ public final class FeedbackCoherenceSuite {
      * cannot pass vacuously on a hit that never happened.
      */
     private static void runHealZeroTouch(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         CoherenceProbe probe = CoherenceProbe.register(tester, () -> mental.clock().current().value());
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -987,7 +987,7 @@ public final class FeedbackCoherenceSuite {
      */
     private static void setEffectsPreset(TestContext context, String preset) throws Exception {
         context.syncRun(() -> {
-            MentalPluginV5 plugin = (MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion");
+            VexMotionPlugin plugin = (VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion");
             plugin.overlaySet("effects.preset", preset);
             plugin.management().reload();
         });
@@ -998,12 +998,12 @@ public final class FeedbackCoherenceSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

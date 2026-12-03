@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 /**
  * How the modern knockback formula shapes the vertical component of a hit —

@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
-import me.vexmc.mental.kernel.math.Ct8cPotionMath;
+import lat.vex.motion.kernel.math.Ct8cPotionMath;
 
 /**
  * The Combat Test 8c Strength/Weakness melee factors (spec §2.8): CT8c replaces

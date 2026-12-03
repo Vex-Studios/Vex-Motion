@@ -1,14 +1,14 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.FishHook;
@@ -30,7 +30,7 @@ public final class ZeroTouchSuite {
     private ZeroTouchSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("zero-touch: disabled knockback module leaves the vanilla knock alone", context ->
                         runDisabledKnockback(mental, tester, context)),
@@ -43,7 +43,7 @@ public final class ZeroTouchSuite {
     }
 
     private static void runDisabledKnockback(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -83,7 +83,7 @@ public final class ZeroTouchSuite {
     }
 
     private static void runDisabledFishing(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer rodder = new FakePlayer(tester, mental.scheduling());
         FakePlayer caught = new FakePlayer(tester, mental.scheduling());
 
@@ -135,7 +135,7 @@ public final class ZeroTouchSuite {
     }
 
     private static void runDisabledRodVelocity(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer rodder = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -186,7 +186,7 @@ public final class ZeroTouchSuite {
     }
 
     private static void runDisabledProjectile(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer shooter = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -239,12 +239,12 @@ public final class ZeroTouchSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

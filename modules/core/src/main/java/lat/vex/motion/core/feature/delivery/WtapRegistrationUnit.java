@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import java.util.concurrent.atomic.AtomicBoolean;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 
 /**
  * In-order sprint reads for the fast path (the retired {@code WtapRegistrationModule}

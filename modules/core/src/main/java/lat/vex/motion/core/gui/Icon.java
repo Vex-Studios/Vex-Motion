@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.platform.Enchantments;
-import me.vexmc.mental.platform.MenuMaterials;
-import me.vexmc.mental.v5.text.TextPort;
+import lat.vex.motion.platform.Enchantments;
+import lat.vex.motion.platform.MenuMaterials;
+import lat.vex.motion.core.text.TextPort;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;

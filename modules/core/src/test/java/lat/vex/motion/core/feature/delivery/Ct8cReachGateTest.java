@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
  * fast path's rewound reach validation enforces when {@code ct8c-reach} is on, plus
  * the {@code +1.0} a ≥195% charged hit earns when {@code charged-attacks} is on too.
  *
- * <p>The per-weapon selection reads {@link me.vexmc.mental.v5.feature.loadout.Ct8cReachTable}
+ * <p>The per-weapon selection reads {@link lat.vex.motion.core.feature.loadout.Ct8cReachTable}
  * (spec §2.2: base 2.5 / sword 3.0 / hoe+trident 3.5). The netty gate cannot read the
  * attacker's held weapon off-thread (Folia), so it passes a null material and gets the
  * per-weapon CEILING (3.5) — the right bound for a lenient blatant-reach filter (never

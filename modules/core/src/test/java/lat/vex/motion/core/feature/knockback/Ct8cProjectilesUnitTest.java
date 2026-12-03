@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.knockback;
+package lat.vex.motion.core.feature.knockback;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;

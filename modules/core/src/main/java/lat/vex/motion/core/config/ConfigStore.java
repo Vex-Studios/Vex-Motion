@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,9 +15,9 @@ import java.util.TreeMap;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Function;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.profile.Presets;
-import me.vexmc.mental.kernel.profile.SupersededPresets;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.Presets;
+import lat.vex.motion.kernel.profile.SupersededPresets;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.MemoryConfiguration;

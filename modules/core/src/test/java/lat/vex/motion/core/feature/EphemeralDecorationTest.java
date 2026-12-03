@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.v5.platform.SwordBlockAdapter;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.core.platform.SwordBlockAdapter;
 import org.bukkit.Material;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;

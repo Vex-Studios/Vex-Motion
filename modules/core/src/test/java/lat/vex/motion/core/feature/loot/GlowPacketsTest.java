@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.loot;
+package lat.vex.motion.core.feature.loot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -15,7 +15,7 @@ import com.github.retrooper.packetevents.netty.NettyManager;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata;
 import io.github.retrooper.packetevents.impl.netty.NettyManagerImpl;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings.GlowColor;
+import lat.vex.motion.core.config.settings.DropProtectionSettings.GlowColor;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;

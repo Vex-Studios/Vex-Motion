@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;

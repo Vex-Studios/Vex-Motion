@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.feature.loadout;
+package lat.vex.motion.core.feature.loadout;
 
-import me.vexmc.mental.kernel.math.Ct8cTables;
-import me.vexmc.mental.v5.feature.cadence.Ct8cWeapons;
+import lat.vex.motion.kernel.math.Ct8cTables;
+import lat.vex.motion.core.feature.cadence.Ct8cWeapons;
 
 /**
  * Pure per-weapon CT8c melee reach (CT8c decompile, spec §2.2) — a Material NAME

@@ -1,10 +1,10 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.random.RandomGenerator;
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.KnockbackVector;
 import org.junit.jupiter.api.Test;
 
 /**

@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The Combat Test 8c shield math (spec §2.6, code-confirmed against {@code

@@ -1,15 +1,15 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.MotionMath;
-import me.vexmc.mental.kernel.model.KinematicState;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.MotionMath;
+import lat.vex.motion.kernel.model.KinematicState;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
 import org.junit.jupiter.api.Test;
 
 /**

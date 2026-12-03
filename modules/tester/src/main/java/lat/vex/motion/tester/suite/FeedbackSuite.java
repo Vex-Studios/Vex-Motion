@@ -1,8 +1,8 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.tester.Arena;
+import lat.vex.motion.tester.Arena;
 import java.util.concurrent.atomic.AtomicReference;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -12,15 +12,15 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.feedback.FeedbackTrace;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.feedback.FeedbackTrace;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
@@ -52,7 +52,7 @@ public final class FeedbackSuite {
     private FeedbackSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("feedback zero-touch: disabled modules write no trace", context ->
                         runDisabledWritesNoTrace(mental, tester, context)),
@@ -85,7 +85,7 @@ public final class FeedbackSuite {
      * knockback ownership must be untouched by the disabled cosmetics.
      */
     private static void runDisabledWritesNoTrace(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -145,7 +145,7 @@ public final class FeedbackSuite {
      * landed; what each decision ships is unit-pinned on the packet side.
      */
     private static void runHitFeedbackDecision(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -222,7 +222,7 @@ public final class FeedbackSuite {
      * ever being sampled as a heal.
      */
     private static void runLowHealthPercentSemantics(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -337,7 +337,7 @@ public final class FeedbackSuite {
      * pins UNSENDABLE. The decision is the seam; the encode is unit-pinned.
      */
     private static void runIndicatorsOnMobVictim(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FeedbackTrace trace = mental.feedbackTrace();
         AtomicReference<LivingEntity> spawned = new AtomicReference<>();
@@ -420,7 +420,7 @@ public final class FeedbackSuite {
      * never an EntityDamageByEntityEvent), the same proxy the CT8c i-frame suite uses.
      */
     private static void runEnvironmentalFeedback(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         FakePlayer bystander = new FakePlayer(tester, mental.scheduling());
         FeedbackTrace trace = mental.feedbackTrace();
@@ -507,7 +507,7 @@ public final class FeedbackSuite {
     }
 
     private static void runIndicatorsUnsendable(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -579,7 +579,7 @@ public final class FeedbackSuite {
      * real gate for "no exception surfaced".
      */
     private static void runIndicatorsDisableMidFlight(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -640,7 +640,7 @@ public final class FeedbackSuite {
      * past the moment a write could have happened.
      */
     private static void runDeathEffectsZeroTouch(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         FeedbackTrace trace = mental.feedbackTrace();
 
@@ -698,7 +698,7 @@ public final class FeedbackSuite {
      * single-transition.</p>
      */
     private static void runDeathEffectsSignature(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -890,7 +890,7 @@ public final class FeedbackSuite {
      */
     private static void setEffectsPreset(TestContext context, String preset) throws Exception {
         context.syncRun(() -> {
-            MentalPluginV5 plugin = (MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion");
+            VexMotionPlugin plugin = (VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion");
             plugin.overlaySet("effects.preset", preset);
             plugin.management().reload();
         });
@@ -901,12 +901,12 @@ public final class FeedbackSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

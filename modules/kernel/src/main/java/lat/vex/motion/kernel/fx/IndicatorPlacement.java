@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.fx;
+package lat.vex.motion.kernel.fx;
 
 import java.util.Random;
 

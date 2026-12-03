@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.preset;
+package lat.vex.motion.core.preset;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.v5.config.ConfigStore;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.core.config.ConfigStore;
 import org.junit.jupiter.api.Test;
 
 /**

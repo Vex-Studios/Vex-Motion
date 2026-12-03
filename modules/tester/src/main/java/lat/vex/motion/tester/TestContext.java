@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester;
+package lat.vex.motion.tester;
 
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
@@ -8,8 +8,8 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
 import org.jetbrains.annotations.NotNull;
 
 /**

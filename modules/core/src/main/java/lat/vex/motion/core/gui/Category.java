@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.List;
-import me.vexmc.mental.v5.feature.Family;
+import lat.vex.motion.core.feature.Family;
 import org.jetbrains.annotations.NotNull;
 
 /**

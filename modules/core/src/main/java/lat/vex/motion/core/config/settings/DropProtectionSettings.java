@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
 /**
  * The {@code drop-protection} feature's tunables. When enabled, a slain

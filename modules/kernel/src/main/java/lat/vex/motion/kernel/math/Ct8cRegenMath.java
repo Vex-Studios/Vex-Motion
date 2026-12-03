@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The Combat Test 8c food/regen gates (spec §2.7, code-confirmed against the

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -7,8 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import me.vexmc.mental.platform.debug.DebugCategory;
-import me.vexmc.mental.v5.feature.Family;
+import lat.vex.motion.platform.debug.DebugCategory;
+import lat.vex.motion.core.feature.Family;
 import org.junit.jupiter.api.Test;
 
 /**

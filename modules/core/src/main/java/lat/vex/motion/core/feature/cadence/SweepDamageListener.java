@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
-import me.vexmc.mental.platform.SweepCauses;
+import lat.vex.motion.platform.SweepCauses;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;

@@ -1,7 +1,7 @@
-package me.vexmc.mental.kernel.combo;
+package lat.vex.motion.kernel.combo;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * The tracker's full published-view value — unlike {@link ComboSnapshot} it

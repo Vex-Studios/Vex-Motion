@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.preset;
+package lat.vex.motion.core.preset;
 
 import java.util.List;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.v5.config.ConfigStore;
-import me.vexmc.mental.v5.config.EffectsPreset;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.core.config.ConfigStore;
+import lat.vex.motion.core.config.EffectsPreset;
 import org.jetbrains.annotations.NotNull;
 
 /**

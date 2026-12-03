@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 /**
  * How knockback resistance (netherite armor) is honored.

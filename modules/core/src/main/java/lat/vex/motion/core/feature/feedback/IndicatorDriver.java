@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import me.vexmc.mental.kernel.fx.IndicatorBallistics;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
+import lat.vex.motion.kernel.fx.IndicatorBallistics;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
 import org.bukkit.entity.Player;
 
 /**

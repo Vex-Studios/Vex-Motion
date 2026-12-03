@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.util.function.Supplier;
-import me.vexmc.mental.kernel.math.DamageTables;
-import me.vexmc.mental.platform.CritPosture;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.kernel.math.DamageTables;
+import lat.vex.motion.platform.CritPosture;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.session.SessionService;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

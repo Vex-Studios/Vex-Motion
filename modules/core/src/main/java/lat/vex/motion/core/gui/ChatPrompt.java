@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.text.Brand;
-import me.vexmc.mental.v5.text.TextPort;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.text.Brand;
+import lat.vex.motion.core.text.TextPort;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;

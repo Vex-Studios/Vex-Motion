@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.Scheduling;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.Scheduling;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;

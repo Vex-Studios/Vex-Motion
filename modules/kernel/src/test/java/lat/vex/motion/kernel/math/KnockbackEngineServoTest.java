@@ -1,11 +1,11 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Random;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.profile.ResistancePolicy;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.ResistancePolicy;
 import org.junit.jupiter.api.Test;
 
 // PredictorInputs, PocketServo, Decay all live in this package (kernel.math) — no imports.

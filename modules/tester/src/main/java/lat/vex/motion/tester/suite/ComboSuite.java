@@ -1,49 +1,49 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
-import me.vexmc.mental.api.ComboView;
-import me.vexmc.mental.api.Mental;
-import me.vexmc.mental.api.MentalCombat;
-import me.vexmc.mental.api.event.ComboChainAbortEvent;
-import me.vexmc.mental.api.event.ComboChainEvent;
-import me.vexmc.mental.api.event.ComboEndEvent;
-import me.vexmc.mental.api.event.ComboHitEvent;
-import me.vexmc.mental.api.event.ComboStartEvent;
-import me.vexmc.mental.api.event.KnockbackApplyEvent;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.math.PocketServo;
-import me.vexmc.mental.kernel.math.PocketServoConfig;
-import me.vexmc.mental.kernel.math.PredictorInputs;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.ResetModel;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.wire.LatencyModel;
-import me.vexmc.mental.kernel.wire.PositionRing;
-import me.vexmc.mental.platform.AttributeModifiers;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.EntityStates;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.settings.ComboSettings;
-import me.vexmc.mental.v5.config.settings.ReachHandicapSettings;
-import me.vexmc.mental.v5.config.settings.HitRegSettings;
-import me.vexmc.mental.v5.feature.combo.ComboPredictor;
-import me.vexmc.mental.v5.feature.delivery.ReachClamp;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.SettingsKey;
-import me.vexmc.mental.v5.platform.AttackRangeAdapter;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.api.ComboView;
+import lat.vex.motion.api.VexMotion;
+import lat.vex.motion.api.VexMotionCombat;
+import lat.vex.motion.api.event.ComboChainAbortEvent;
+import lat.vex.motion.api.event.ComboChainEvent;
+import lat.vex.motion.api.event.ComboEndEvent;
+import lat.vex.motion.api.event.ComboHitEvent;
+import lat.vex.motion.api.event.ComboStartEvent;
+import lat.vex.motion.api.event.KnockbackApplyEvent;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.math.PocketServo;
+import lat.vex.motion.kernel.math.PocketServoConfig;
+import lat.vex.motion.kernel.math.PredictorInputs;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.ResetModel;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.wire.LatencyModel;
+import lat.vex.motion.kernel.wire.PositionRing;
+import lat.vex.motion.platform.AttributeModifiers;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.EntityStates;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.settings.ComboSettings;
+import lat.vex.motion.core.config.settings.ReachHandicapSettings;
+import lat.vex.motion.core.config.settings.HitRegSettings;
+import lat.vex.motion.core.feature.combo.ComboPredictor;
+import lat.vex.motion.core.feature.delivery.ReachClamp;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.SettingsKey;
+import lat.vex.motion.core.platform.AttackRangeAdapter;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -108,7 +108,7 @@ public final class ComboSuite {
     private ComboSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("combo: a same-attacker chain scales the fresh knock from the active hit",
                         context -> runChainScenario(mental, tester, context)),
@@ -155,7 +155,7 @@ public final class ComboSuite {
     /* --------------------------- scenario 1: the chain --------------------------- */
 
     private static void runChainScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -243,7 +243,7 @@ public final class ComboSuite {
      * (byte-identical) side of the same seam.
      */
     private static void runStrafeAlignmentScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -321,7 +321,7 @@ public final class ComboSuite {
     /* ----------------------- scenario 2: retaliation ends it ---------------------- */
 
     private static void runRetaliationScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -369,7 +369,7 @@ public final class ComboSuite {
      * {@code GROUNDED} end fires — the same assertion the case always made.</p>
      */
     private static void runGroundedScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -447,7 +447,7 @@ public final class ComboSuite {
      * the async teleport on Folia (a region-thread sync teleport is banned). Mirrors
      * {@code FakePlayer.spawn}; call inside a global/owning-thread hop.
      */
-    private static void teleportOnOwningThread(MentalPluginV5 mental, FakePlayer fake, Location location) {
+    private static void teleportOnOwningThread(VexMotionPlugin mental, FakePlayer fake, Location location) {
         if ("folia".equals(mental.scheduling().describe())) {
             fake.player().teleportAsync(location);
         } else {
@@ -458,7 +458,7 @@ public final class ComboSuite {
     /* --------------------------- scenario 4: zero-touch --------------------------- */
 
     private static void runZeroTouchScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -513,7 +513,7 @@ public final class ComboSuite {
     /* ---------------------------- scenario 5: api events -------------------------- */
 
     private static void runApiEventScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ComboEventCaptor captor = new ComboEventCaptor(victim.uuid());
@@ -557,7 +557,7 @@ public final class ComboSuite {
      * (leg 3) — proves the whole family restores exactly.
      */
     private static void runReachHandicapScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!reachAttributeSupported()) {
             context.skip("entity-interaction-range attribute absent (below 1.20.5) — reach handicap is a "
                     + "documented no-op here");
@@ -615,7 +615,7 @@ public final class ComboSuite {
      * combo is live.
      */
     private static void runReachSweepScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!reachAttributeSupported()) {
             context.skip("entity-interaction-range attribute absent (below 1.20.5) — reach handicap is a "
                     + "documented no-op here");
@@ -656,7 +656,7 @@ public final class ComboSuite {
      * inert.
      */
     private static void runReachZeroTouchScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!reachAttributeSupported()) {
             context.skip("entity-interaction-range attribute absent (below 1.20.5) — reach handicap is a "
                     + "documented no-op here");
@@ -711,7 +711,7 @@ public final class ComboSuite {
      * the handicap off. 1.20.5+ only (the handicap lever is a documented no-op below).</p>
      */
     private static void runReachBackstopScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!reachAttributeSupported()) {
             context.skip("entity-interaction-range attribute absent (below 1.20.5) — reach handicap is a "
                     + "documented no-op here");
@@ -781,7 +781,7 @@ public final class ComboSuite {
      * swing is gated by.
      */
     private static void runReachHandicapComponentScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!reachAttributeSupported()) {
             context.skip("entity-interaction-range attribute absent (below 1.20.5) — reach handicap is a "
                     + "documented no-op here");
@@ -871,7 +871,7 @@ public final class ComboSuite {
      * attacker) never contaminates the counts.
      */
     private static void runGen3LifecycleScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ComboEventCaptor captor = new ComboEventCaptor(victim.uuid());
@@ -899,7 +899,7 @@ public final class ComboSuite {
                     "the ComboChainEvent must be the chain opening (hits==1), got " + opener.getHits());
             context.expect(attacker.uuid().equals(opener.getAttackerId()),
                     "the chain opener must name the attacker UUID");
-            context.expect(opener.getGapDeadlineTick() != MentalCombat.NO_TICK,
+            context.expect(opener.getGapDeadlineTick() != VexMotionCombat.NO_TICK,
                     "the chain opener must carry a real gap deadline");
 
             context.expect(captor.starts.size() == 1,
@@ -909,7 +909,7 @@ public final class ComboSuite {
                     "the start must fire at min-hits 2, got " + start.getHits());
             context.expect(start.getAttackerId() != null && attacker.uuid().equals(start.getAttackerId()),
                     "the start must name the attacker UUID");
-            context.expect(start.getStartedTick() != MentalCombat.NO_TICK,
+            context.expect(start.getStartedTick() != VexMotionCombat.NO_TICK,
                     "the start must carry a real started tick");
 
             for (ComboHitEvent hit : captor.hits) {
@@ -935,7 +935,7 @@ public final class ComboSuite {
                     "the end must carry the final chain length 4, got " + end.getHits());
             context.expect(end.getAttackerId() != null && attacker.uuid().equals(end.getAttackerId()),
                     "the end must name the attacker UUID");
-            context.expect(end.getEndedTick() != MentalCombat.NO_TICK,
+            context.expect(end.getEndedTick() != VexMotionCombat.NO_TICK,
                     "the end must carry a real ended tick");
         } finally {
             context.syncRun(() -> HandlerList.unregisterAll(captor));
@@ -952,7 +952,7 @@ public final class ComboSuite {
      * state), hit 3 → ACTIVE/2.
      */
     private static void runPreHitStateScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         PreHitObserver observer = new PreHitObserver(victim.uuid());
@@ -990,7 +990,7 @@ public final class ComboSuite {
      * ACTIVE view whose gap window equals the effective max-gap.
      */
     private static void runQuerySurfaceScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ComboEventCaptor captor = new ComboEventCaptor(victim.uuid());
@@ -1004,14 +1004,14 @@ public final class ComboSuite {
             context.awaitUntil(() -> !captor.hits.isEmpty(), 40, "an active ComboHitEvent");
 
             // combat() is non-null while detection is live; an unknown victim is NONE.
-            context.expect(context.sync(() -> Mental.get().combat() != null),
+            context.expect(context.sync(() -> VexMotion.get().combat() != null),
                     "combat() must be non-null while a combo module is running");
-            ComboView unknown = context.sync(() -> Mental.get().combat().comboOn(new UUID(0, 0)));
+            ComboView unknown = context.sync(() -> VexMotion.get().combat().comboOn(new UUID(0, 0)));
             context.expect(unknown.state() == ComboView.State.NONE,
                     "an unknown victim must read state NONE, got " + unknown.state());
             context.expect(unknown.attackerId() == null
-                            && unknown.lastKnockTick() == MentalCombat.NO_TICK
-                            && unknown.gapDeadlineTick() == MentalCombat.NO_TICK,
+                            && unknown.lastKnockTick() == VexMotionCombat.NO_TICK
+                            && unknown.gapDeadlineTick() == VexMotionCombat.NO_TICK,
                     "an unknown victim's view must carry null attacker + NO_TICK ticks");
 
             // The tick a ComboHitEvent carries is never ahead of the frame sampled
@@ -1023,7 +1023,7 @@ public final class ComboSuite {
                             + sampledCurrent + ") sampled in its handler");
 
             // Off-thread (driver-thread) read: a non-torn ACTIVE view.
-            ComboView view = Mental.get().combat().comboOn(victim.uuid());
+            ComboView view = VexMotion.get().combat().comboOn(victim.uuid());
             context.expect(view.state() == ComboView.State.ACTIVE,
                     "an off-thread comboOn must read ACTIVE, got " + view.state());
             context.expect(attacker.uuid().equals(view.attackerId()),
@@ -1044,13 +1044,13 @@ public final class ComboSuite {
      * the divergence cell versus Mental's internal "+1 staleness" fast-path read.
      */
     private static void runHurtWindowScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
             setUp(mental, context, attacker, victim, /*holdOpenChain=*/ true);
             context.syncRun(() -> {
-                MentalCombat combat = Mental.get().combat();
+                VexMotionCombat combat = VexMotion.get().combat();
                 context.expect(combat != null, "combat() must be non-null with combo-hold on");
                 victim.player().setMaximumNoDamageTicks(20);
                 int[][] cells = {{0, 1}, {10, 1}, {11, 0}, {20, 0}};
@@ -1073,7 +1073,7 @@ public final class ComboSuite {
      * (recovery), proving the gate is the only thing that was in the way.
      */
     private static void runForeignCancelScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ComboEventCaptor captor = new ComboEventCaptor(victim.uuid());
@@ -1090,7 +1090,7 @@ public final class ComboSuite {
             context.expect(captor.chains.isEmpty(),
                     "a foreign-cancelled velocity must advance no chain, got " + captor.chains.size()
                             + " ComboChainEvents");
-            context.expect(context.sync(() -> Mental.get().combat().comboOn(victim.uuid()).state())
+            context.expect(context.sync(() -> VexMotion.get().combat().comboOn(victim.uuid()).state())
                             == ComboView.State.NONE,
                     "a foreign-cancelled hit must leave the victim's combo state NONE");
 
@@ -1130,7 +1130,7 @@ public final class ComboSuite {
      * in {@code KnockbackApplyOutcomeTest}.</p>
      */
     private static void runOutcomeMachineScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         OutcomeCaptor outcomes = new OutcomeCaptor(victim.uuid());
@@ -1245,7 +1245,7 @@ public final class ComboSuite {
      * coincidence is kernel-pinned, so leg (b) stays inside the gap.
      */
     private static void runDevelopingAbortsScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer other = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -1294,7 +1294,7 @@ public final class ComboSuite {
             // in the captor otherwise), THEN reset and open a fresh chain.
             context.awaitUntil(() -> {
                 try {
-                    return context.sync(() -> Mental.get().combat().comboOn(victim.uuid()).state())
+                    return context.sync(() -> VexMotion.get().combat().comboOn(victim.uuid()).state())
                             == ComboView.State.NONE;
                 } catch (Exception failure) {
                     return false;
@@ -1322,12 +1322,12 @@ public final class ComboSuite {
      * §11.5 (case 8, module-toggle half): turning combo-hold off fires the balanced
      * DISABLED terminals — a {@link ComboEndEvent} for an active combo, a
      * {@link ComboChainAbortEvent} for a developing one — and a held
-     * {@link MentalCombat} handle degrades to the NONE/false shapes while the facade's
+     * {@link VexMotionCombat} handle degrades to the NONE/false shapes while the facade's
      * {@code combat()} answers null (§4). (The plugin-disable half is enforced by
      * construction — the tester cannot disable Mental mid-run without killing itself.)
      */
     private static void runModuleToggleTerminalsScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ComboEventCaptor captor = new ComboEventCaptor(victim.uuid());
@@ -1335,7 +1335,7 @@ public final class ComboSuite {
             setUp(mental, context, attacker, victim, /*holdOpenChain=*/ true);
             context.syncRun(() -> Bukkit.getPluginManager().registerEvents(captor, tester));
 
-            MentalCombat held = context.sync(() -> Mental.get().combat());
+            VexMotionCombat held = context.sync(() -> VexMotion.get().combat());
             context.expect(held != null, "combat() must be non-null with combo-hold on");
 
             buildActiveCombo(mental, context, attacker, victim);
@@ -1354,7 +1354,7 @@ public final class ComboSuite {
                     "a held handle must read NONE after the module is disabled");
             context.syncRun(() -> context.expect(!held.hurtWindowClear(victim.player()),
                     "a held handle's hurtWindowClear must read false after disable (the §4 defunct shape)"));
-            context.expect(context.sync(() -> Mental.get().combat()) == null,
+            context.expect(context.sync(() -> VexMotion.get().combat()) == null,
                     "combat() must be null once combo detection stops");
 
             // Toggle back on, build a 1-hit DEVELOPING chain, toggle off → DISABLED abort.
@@ -1391,7 +1391,7 @@ public final class ComboSuite {
      * {@link NativeBlockStaging} to force the clientless native block state.
      */
     private static void runBlockedComboScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!NativeBlockStaging.blocksAttacksPresent()) {
             context.skip("BLOCKS_ATTACKS tier absent — D2 pinned by the desk re-entry funnel");
             return;
@@ -1428,13 +1428,13 @@ public final class ComboSuite {
             }
             context.awaitUntil(() -> {
                 try {
-                    return context.sync(() -> Mental.get().combat().comboOn(blocker.uuid()).state())
+                    return context.sync(() -> VexMotion.get().combat().comboOn(blocker.uuid()).state())
                             == ComboView.State.ACTIVE;
                 } catch (Exception failure) {
                     return false;
                 }
             }, 40, "the blocked cadence to promote to an ACTIVE combo");
-            context.expect(context.sync(() -> Mental.get().combat().comboOn(blocker.uuid()).state())
+            context.expect(context.sync(() -> VexMotion.get().combat().comboOn(blocker.uuid()).state())
                             == ComboView.State.ACTIVE,
                     "a natively blocked cadence must form an ACTIVE combo (D2)");
             context.expect(!captor.starts.isEmpty(),
@@ -1454,7 +1454,7 @@ public final class ComboSuite {
     /* ------------------------------------------------------------------ */
 
     /** The effective inter-hit max-gap the tracker is running under (the setUp overlay widens it). */
-    private static int effectiveMaxGap(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static int effectiveMaxGap(VexMotionPlugin mental, TestContext context) throws Exception {
         return context.sync(() -> comboSettings(mental).rules().maxGapTicks());
     }
 
@@ -1481,7 +1481,7 @@ public final class ComboSuite {
             if (!victimId.equals(event.getEntity().getUniqueId())) {
                 return;
             }
-            MentalCombat combat = Mental.get().combat();
+            VexMotionCombat combat = VexMotion.get().combat();
             if (combat == null) {
                 return;
             }
@@ -1569,7 +1569,7 @@ public final class ComboSuite {
 
     /** setUp (module + widened chain) plus the reach-handicap sub-feature toggled + scale pinned to 0.8. */
     private static void setUpReach(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim,
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim,
             boolean handicap) throws Exception {
         setUp(mental, context, attacker, victim, /*holdOpenChain=*/ true);
         context.syncRun(() -> {
@@ -1582,7 +1582,7 @@ public final class ComboSuite {
 
     /** Restores every reach-handicap + combo overlay and removes the pair. */
     private static void teardownReach(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
         context.syncRun(() -> {
             mental.overlaySet("modules.combo-reach-handicap", false);
             mental.overlaySet("modules.combo-hold", false);
@@ -1604,7 +1604,7 @@ public final class ComboSuite {
 
     /** Spawns the pair, selects signature, enables combo-hold (widening the chain-hold rules when asked). */
     private static void setUp(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim,
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim,
             boolean holdOpenChain) throws Exception {
         context.syncRun(() -> {
             Location centre = Arena.prepare(Bukkit.getWorlds().get(0));
@@ -1630,7 +1630,7 @@ public final class ComboSuite {
 
     /** Configures explicit detector rules (grounded-run / max-gap) and reloads. */
     private static void configureRules(
-            MentalPluginV5 mental, TestContext context, int groundedRun, int maxGap) throws Exception {
+            VexMotionPlugin mental, TestContext context, int groundedRun, int maxGap) throws Exception {
         context.syncRun(() -> {
             mental.overlaySet("combo-hold.grounded-run-ticks", groundedRun);
             mental.overlaySet("combo-hold.max-gap-ticks", maxGap);
@@ -1644,7 +1644,7 @@ public final class ComboSuite {
      * a publish-latency margin — and waits until the view publishes the active combo.
      */
     private static void buildActiveCombo(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
         for (int hit = 0; hit < 3; hit++) {
             context.syncRun(() -> {
                 victim.player().setNoDamageTicks(0);
@@ -1667,7 +1667,7 @@ public final class ComboSuite {
 
     /** Drives one attack and returns the comboFactor the desk journaled for its SHIP. */
     private static double driveHitFactor(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
         int shipsBefore = context.sync(() -> {
             int before = countShips(mental, victim);
             victim.player().setNoDamageTicks(0);
@@ -1680,24 +1680,24 @@ public final class ComboSuite {
     }
 
     @SuppressWarnings("unchecked")
-    private static ComboSettings comboSettings(MentalPluginV5 mental) {
+    private static ComboSettings comboSettings(VexMotionPlugin mental) {
         return mental.snapshot().settings(
                 (SettingsKey<ComboSettings>) Feature.COMBO_HOLD.settingsKey());
     }
 
     @SuppressWarnings("unchecked")
-    private static ReachHandicapSettings reachHandicapSettings(MentalPluginV5 mental) {
+    private static ReachHandicapSettings reachHandicapSettings(VexMotionPlugin mental) {
         return mental.snapshot().settings(
                 (SettingsKey<ReachHandicapSettings>) Feature.COMBO_REACH_HANDICAP.settingsKey());
     }
 
     @SuppressWarnings("unchecked")
-    private static HitRegSettings hitReg(MentalPluginV5 mental) {
+    private static HitRegSettings hitReg(VexMotionPlugin mental) {
         return mental.snapshot().settings(
                 (SettingsKey<HitRegSettings>) Feature.HIT_REGISTRATION.settingsKey());
     }
 
-    private static int countShips(MentalPluginV5 mental, FakePlayer victim) {
+    private static int countShips(VexMotionPlugin mental, FakePlayer victim) {
         CombatSession session = mental.sessions().sessionFor(victim.uuid());
         if (session == null) {
             return 0;
@@ -1712,7 +1712,7 @@ public final class ComboSuite {
     }
 
     private static JournalEntry awaitNewShip(
-            TestContext context, MentalPluginV5 mental, FakePlayer victim, int shipsBefore) throws Exception {
+            TestContext context, VexMotionPlugin mental, FakePlayer victim, int shipsBefore) throws Exception {
         for (int round = 0; round < 12; round++) {
             JournalEntry ship = context.sync(() -> {
                 CombatSession session = mental.sessions().sessionFor(victim.uuid());
@@ -1738,7 +1738,7 @@ public final class ComboSuite {
     }
 
     private static void teardown(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim) throws Exception {
         context.syncRun(() -> {
             mental.overlaySet("modules.combo-hold", false);
             mental.overlaySet("combo-hold.grounded-run-ticks", 10);
@@ -1754,7 +1754,7 @@ public final class ComboSuite {
      * Captures every gen-3 combo api event (the events fire on the victim's owning
      * region thread; the lists are concurrent so the off-thread driver can read
      * them without a hop). For each {@link ComboHitEvent} the captor also records
-     * {@link MentalCombat#currentTick()} sampled INSIDE the handler (index-aligned
+     * {@link VexMotionCombat#currentTick()} sampled INSIDE the handler (index-aligned
      * with {@link #hits}), so the §11.4 "getTick() ≤ currentTick()" pin reads the
      * frame as of the fire, not a later driver read.
      */
@@ -1817,8 +1817,8 @@ public final class ComboSuite {
             // The current-tick sample must come from the SAME region-thread instant
             // the hit fired (combat() is non-null here — a combo is active). Recorded
             // first so hits.get(i) always has a matching hitCurrentTicks.get(i).
-            MentalCombat combat = Mental.get().combat();
-            hitCurrentTicks.add(combat != null ? combat.currentTick() : MentalCombat.NO_TICK);
+            VexMotionCombat combat = VexMotion.get().combat();
+            hitCurrentTicks.add(combat != null ? combat.currentTick() : VexMotionCombat.NO_TICK);
             hits.add(event);
         }
 

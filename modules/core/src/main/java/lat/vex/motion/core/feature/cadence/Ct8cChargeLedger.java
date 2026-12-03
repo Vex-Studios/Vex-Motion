@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.math.Ct8cChargeMath;
-import me.vexmc.mental.kernel.math.Ct8cTables;
+import lat.vex.motion.kernel.math.Ct8cChargeMath;
+import lat.vex.motion.kernel.math.Ct8cTables;
 
 /**
  * The per-player attack-charge ledger for {@code charged-attacks} (CT8c decompile,

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import java.lang.reflect.Method;
 import org.bukkit.Bukkit;

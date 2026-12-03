@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
+import lat.vex.motion.core.config.settings.PotFillSettings;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

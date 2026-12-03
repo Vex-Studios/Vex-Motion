@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import java.lang.reflect.Field;
 import org.bukkit.enchantments.Enchantment;

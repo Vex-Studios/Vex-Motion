@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.feature.knockback;
+package lat.vex.motion.core.feature.knockback;
 
 import java.util.function.Predicate;
-import me.vexmc.mental.v5.rim.ConnectionDomains;
+import lat.vex.motion.core.rim.ConnectionDomains;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;

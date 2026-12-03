@@ -1,6 +1,6 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.KnockbackVector;
 
 /**
  * The legacy Punch enchantment addition, extracted from the projectile

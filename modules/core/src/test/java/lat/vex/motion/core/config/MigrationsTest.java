@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -11,8 +11,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -109,7 +109,7 @@ class MigrationsTest {
         ConfigStore.Sources sources = new ConfigStore(dataFolder, resources, message -> {}).loadSources();
         SnapshotParser.Result parsed = SnapshotParser.parse(sources);
         assertFalse(parsed.snapshot().enabled(
-                me.vexmc.mental.v5.feature.Feature.LATENCY_COMPENSATION));
+                lat.vex.motion.core.feature.Feature.LATENCY_COMPENSATION));
         assertEquals("custom", parsed.snapshot().profileFor("world").name());
         assertEquals(0.42, parsed.snapshot().profileFor("world").base().horizontal());
     }
@@ -399,15 +399,15 @@ class MigrationsTest {
         SnapshotParser.Result parsed = SnapshotParser.parse(store.loadSources());
         assertEquals("custom", parsed.snapshot().selectedEffectsPreset(),
                 "the imported custom preset must be selected (4→5 never flips a custom selection)");
-        me.vexmc.mental.v5.config.settings.HitFeedbackSettings feedback =
-                (me.vexmc.mental.v5.config.settings.HitFeedbackSettings)
+        lat.vex.motion.core.config.settings.HitFeedbackSettings feedback =
+                (lat.vex.motion.core.config.settings.HitFeedbackSettings)
                         parsed.snapshot().settings(
-                                me.vexmc.mental.v5.feature.Feature.HIT_FEEDBACK.settingsKey());
+                                lat.vex.motion.core.feature.Feature.HIT_FEEDBACK.settingsKey());
         assertEquals(SIGNATURE_HIT_SOUNDS, feedback.sounds(),
                 "the server must sound exactly as it did on 2.5.2");
         DeathEffectsSettings death =
                 (DeathEffectsSettings) parsed.snapshot().settings(
-                        me.vexmc.mental.v5.feature.Feature.DEATH_EFFECTS.settingsKey());
+                        lat.vex.motion.core.feature.Feature.DEATH_EFFECTS.settingsKey());
         assertTrue(death.lightning(), "the signature death strike survives the upgrade");
         assertTrue(parsed.issues().isEmpty(), () -> "issues: " + parsed.issues());
         // The whole library is present for the GUI (vanilla retired in 2.5.5).

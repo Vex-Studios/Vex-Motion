@@ -1,14 +1,14 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.Friction;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.Limits;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.Push;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.RangeReduction;
-import me.vexmc.mental.kernel.profile.KnockbackProfile.WtapExtra;
+import lat.vex.motion.kernel.profile.KnockbackProfile.Friction;
+import lat.vex.motion.kernel.profile.KnockbackProfile.Limits;
+import lat.vex.motion.kernel.profile.KnockbackProfile.Push;
+import lat.vex.motion.kernel.profile.KnockbackProfile.RangeReduction;
+import lat.vex.motion.kernel.profile.KnockbackProfile.WtapExtra;
 
 /**
  * The canonical bundled preset values, as Java constants — the single source

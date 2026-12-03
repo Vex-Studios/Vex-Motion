@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.session;
+package lat.vex.motion.core.session;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

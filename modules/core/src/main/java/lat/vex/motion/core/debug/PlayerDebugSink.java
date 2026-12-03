@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.debug;
+package lat.vex.motion.core.debug;
 
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.debug.DebugCategory;
-import me.vexmc.mental.platform.debug.DebugLog;
-import me.vexmc.mental.v5.text.Brand;
-import me.vexmc.mental.v5.text.TextPort;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.debug.DebugCategory;
+import lat.vex.motion.platform.debug.DebugLog;
+import lat.vex.motion.core.text.Brand;
+import lat.vex.motion.core.text.TextPort;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

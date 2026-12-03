@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The measured-reality clamp on the ledger's vertical residual — the single pure
@@ -6,7 +6,7 @@ package me.vexmc.mental.kernel.math;
  * shipped this round per {@code 2026-07-10-downward-kb-and-stacking-diagnoses.md}
  * (report 1, the downward hit-2 root).
  *
- * <p>The {@link me.vexmc.mental.kernel.ledger.MotionLedger} residual models the
+ * <p>The {@link lat.vex.motion.kernel.ledger.MotionLedger} residual models the
  * legacy server's per-tick {@code motY} field — a latency-compensated ESTIMATE of
  * the victim's real flight. For a juggled airborne victim (15–28 tick air stretches,
  * no landing between hits) that estimate free-falls toward the −3.92 terminal

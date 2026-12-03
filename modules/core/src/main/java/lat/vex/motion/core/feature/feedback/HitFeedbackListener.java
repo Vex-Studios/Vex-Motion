@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.player.PlayerManager;
@@ -19,9 +19,9 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Logger;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings.ParticleSpec;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings.ParticleSpec;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;

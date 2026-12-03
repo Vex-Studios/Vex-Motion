@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.combo;
+package lat.vex.motion.core.feature.combo;
 
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.session.SessionService;
 
 /**
  * The combo reach-handicap module (design §1), promoted to its own feature in 2.4.4

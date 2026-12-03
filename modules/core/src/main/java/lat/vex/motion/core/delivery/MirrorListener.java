@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.delivery;
+package lat.vex.motion.core.delivery;
 
 import java.lang.reflect.Method;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.Vectors;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.Vectors;
+import lat.vex.motion.core.session.SessionService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;

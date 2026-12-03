@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
 import java.util.Map;
 import java.util.UUID;

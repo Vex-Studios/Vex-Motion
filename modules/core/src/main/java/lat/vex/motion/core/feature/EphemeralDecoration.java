@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.platform.HandStates;
-import me.vexmc.mental.platform.PersistentData;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
-import me.vexmc.mental.v5.platform.SwordBlockAdapter;
+import lat.vex.motion.platform.HandStates;
+import lat.vex.motion.platform.PersistentData;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
+import lat.vex.motion.core.platform.SwordBlockAdapter;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;

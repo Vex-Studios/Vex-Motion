@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -8,9 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
-import me.vexmc.mental.platform.Capabilities;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.platform.Capabilities;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.core.feature.Feature;
 import org.junit.jupiter.api.Test;
 
 /**

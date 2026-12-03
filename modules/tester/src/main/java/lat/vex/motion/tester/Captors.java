@@ -1,9 +1,9 @@
-package me.vexmc.mental.tester;
+package lat.vex.motion.tester;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.api.event.KnockbackApplyEvent;
+import lat.vex.motion.api.event.KnockbackApplyEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;

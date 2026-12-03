@@ -1,7 +1,7 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.kernel.math.Decay;
+import lat.vex.motion.kernel.math.Decay;
 import org.jetbrains.annotations.NotNull;
 
 /**

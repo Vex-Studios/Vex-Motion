@@ -1,17 +1,17 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.api.timing.HitTimingOverrides;
-import me.vexmc.mental.kernel.timing.WindowPricing;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.damage.Ct8cIframesUnit;
+import lat.vex.motion.api.timing.HitTimingOverrides;
+import lat.vex.motion.kernel.timing.WindowPricing;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.damage.Ct8cIframesUnit;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -44,7 +44,7 @@ public final class TimingOverrideSuite {
     private TimingOverrideSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("timing-override: the service is published on the ServicesManager", context ->
                         runRegistration(context)),
@@ -85,7 +85,7 @@ public final class TimingOverrideSuite {
      * {@code maximumNoDamageTicks} field.
      */
     private static void runPlainProfile(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer third = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -164,7 +164,7 @@ public final class TimingOverrideSuite {
      * doubled transport of the priced logical window (control 14, override(0.5) 8).
      */
     private static void runCt8cComposition(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer third = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -235,7 +235,7 @@ public final class TimingOverrideSuite {
      * out-of-band; here the event-level "real hit" signals are the pins.
      */
     private static void runRealHit(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -290,7 +290,7 @@ public final class TimingOverrideSuite {
      * {@code round(7 * 0.25) = 2}, not the 0.5 window of 4).
      */
     private static void runRefresh(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         HitTimingOverrides service = context.sync(TimingOverrideSuite::resolve);
@@ -345,7 +345,7 @@ public final class TimingOverrideSuite {
      * FeedbackSuite}), and the pair must read inactive.
      */
     private static void runDeathHygiene(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         HitTimingOverrides service = context.sync(TimingOverrideSuite::resolve);
@@ -412,7 +412,7 @@ public final class TimingOverrideSuite {
 
     /** Toggles a feature through the management write-back seam and waits one tick for convergence. */
     private static void setFeature(
-            MentalPluginV5 mental, TestContext context, Feature feature, boolean enabled) throws Exception {
+            VexMotionPlugin mental, TestContext context, Feature feature, boolean enabled) throws Exception {
         context.syncRun(() -> mental.management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }

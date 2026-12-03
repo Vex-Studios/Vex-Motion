@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -12,20 +12,20 @@ import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPl
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPlayerFlying;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPlayerInput;
 import java.util.UUID;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.wire.GroundFsm;
-import me.vexmc.mental.v5.rim.ConnectionDomains.Domain;
-import me.vexmc.mental.v5.session.SessionAccess;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.wire.GroundFsm;
+import lat.vex.motion.core.rim.ConnectionDomains.Domain;
+import lat.vex.motion.core.session.SessionAccess;
 
 /**
  * The inbound movement/sprint tap (spec §4, §6) — the era movement-packet
  * bookkeeping, replayed on the victim's own netty thread in arrival order. It
  * parses client movement into {@link GroundFsm} events (jump stamps, landings)
  * enqueued onto the victim's session inbox, and feeds the connection's
- * {@link me.vexmc.mental.kernel.wire.InputLedger}: START/STOP_SPRINTING (the
+ * {@link lat.vex.motion.kernel.wire.InputLedger}: START/STOP_SPRINTING (the
  * reset gestures), PLAYER_INPUT key snapshots (evidence), CLOSE_WINDOW (the
  * GUI-cycle evidence lane) and RELEASE_USE_ITEM (the block-release evidence
  * lane — always-on since 2.6.0; the ledger method is pure trail evidence, so

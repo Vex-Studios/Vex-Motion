@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.loadout;
+package lat.vex.motion.core.feature.loadout;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.kernel.math.EraReach;
-import me.vexmc.mental.platform.Attributes;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.kernel.math.EraReach;
+import lat.vex.motion.platform.Attributes;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;

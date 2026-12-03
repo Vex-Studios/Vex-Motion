@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.manage;
+package lat.vex.motion.core.manage;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -7,11 +7,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import me.vexmc.mental.api.event.KnockbackProfileChangeEvent;
-import me.vexmc.mental.api.event.RulesBundleAppliedEvent;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.RulesBundle;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.api.event.KnockbackProfileChangeEvent;
+import lat.vex.motion.api.event.RulesBundleAppliedEvent;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.RulesBundle;
+import lat.vex.motion.core.feature.Feature;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
  * {@code manage.ManagementService}.
  *
  * <p>Each method mutates exactly one machine-overlay key and swaps the live
- * typed snapshot atomically through {@link MentalPluginV5#reloadAll()} — the
+ * typed snapshot atomically through {@link VexMotionPlugin#reloadAll()} — the
  * human config files are never re-serialized, so a half-applied config is never
  * read mid-hit. The overlay wins over the human files, so a reload picks up the
  * change; {@code reloadAll} re-reads the persisted overlay from disk, so the
@@ -35,9 +35,9 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class Management {
 
-    private final MentalPluginV5 plugin;
+    private final VexMotionPlugin plugin;
 
-    public Management(@NotNull MentalPluginV5 plugin) {
+    public Management(@NotNull VexMotionPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -125,10 +125,10 @@ public final class Management {
 
     /**
      * Applies a rules bundle server-wide — the Combat Presets GUI screen's
-     * write-back and the {@code MentalApi} bundle seam. A bundle is a macro, not a
+     * write-back and the {@code VexMotionApi} bundle seam. A bundle is a macro, not a
      * mode: this method validates the bundle in full, writes its whole batch of
      * module/profile/preset/settings keys into the machine overlay in ONE persist,
-     * performs ONE {@link MentalPluginV5#reloadAll()} snapshot swap, and fires
+     * performs ONE {@link VexMotionPlugin#reloadAll()} snapshot swap, and fires
      * {@link RulesBundleAppliedEvent}. The human YAML is never re-serialized.
      *
      * <p>Validation is ATOMIC: every module key must resolve to a real

@@ -1,19 +1,19 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import java.util.Queue;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicReference;
-import me.vexmc.mental.kernel.combo.ComboRules;
-import me.vexmc.mental.kernel.combo.ComboTracker;
-import me.vexmc.mental.kernel.delivery.DeliveryDesk;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.delivery.JournalObserver;
-import me.vexmc.mental.kernel.ledger.MotionLedger;
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.combo.ComboRules;
+import lat.vex.motion.kernel.combo.ComboTracker;
+import lat.vex.motion.kernel.delivery.DeliveryDesk;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.delivery.JournalObserver;
+import lat.vex.motion.kernel.ledger.MotionLedger;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * The D2 session scaffold (spec §2) — one player's owning-thread combat state:

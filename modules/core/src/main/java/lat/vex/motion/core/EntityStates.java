@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
-import me.vexmc.mental.kernel.ledger.MotionLedger;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.MeasuredReality;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.Enchantments;
+import lat.vex.motion.kernel.ledger.MotionLedger;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.MeasuredReality;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.Enchantments;
 import org.bukkit.Material;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
@@ -109,7 +109,7 @@ public final class EntityStates {
      * The held Knockback enchant level (main-hand, else off-hand). Public for the
      * {@code SessionService} view freeze — the per-tick owning-thread read that lets
      * the netty pre-send carry the enchant extra ({@link
-     * me.vexmc.mental.kernel.model.PlayerView#kbEnchantLevel()}). Present 1.9+;
+     * lat.vex.motion.kernel.model.PlayerView#kbEnchantLevel()}). Present 1.9+;
      * {@code Enchantment.KNOCKBACK} kept its name across the whole range (the
      * platform seam's own doc), and this exact code already runs on every matrix
      * entry via the live captures, so the freeze adds no cross-version surface.

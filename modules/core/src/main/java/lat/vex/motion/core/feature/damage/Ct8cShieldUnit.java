@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.lang.reflect.Method;
 import java.util.function.ToIntFunction;
-import me.vexmc.mental.kernel.math.Ct8cShieldMath;
-import me.vexmc.mental.platform.Cooldowns;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.kernel.math.Ct8cShieldMath;
+import lat.vex.motion.platform.Cooldowns;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;

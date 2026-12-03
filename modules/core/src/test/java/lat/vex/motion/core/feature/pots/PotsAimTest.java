@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import me.vexmc.mental.v5.feature.pots.PotsAim.Aim;
+import lat.vex.motion.core.feature.pots.PotsAim.Aim;
 import org.junit.jupiter.api.Test;
 
 /**

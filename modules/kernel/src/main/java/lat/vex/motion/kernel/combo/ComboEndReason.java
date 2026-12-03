@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.combo;
+package lat.vex.motion.kernel.combo;
 
 /**
  * Why an active combo ended — the kernel's own vocabulary for the

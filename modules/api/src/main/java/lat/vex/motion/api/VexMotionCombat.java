@@ -1,4 +1,4 @@
-package me.vexmc.mental.api;
+package lat.vex.motion.api;
 
 import java.util.UUID;
 import org.bukkit.entity.Player;
@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * The authoritative combat-state query service (generation 3). Obtained from
- * {@link Mental.MentalApi#combat()} — non-null only while a combo-family module
+ * {@link VexMotion.VexMotionApi#combat()} — non-null only while a combo-family module
  * is running. Every method here answers from published, immutable state: the
  * combo machine writes an immutable view on the victim's session thread at each
  * transition and readers observe it without touching a live tracker.
@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
  * usefully {@code gapDeadlineTick() - currentTick()} for "ticks remaining until
  * the chain lapses", which a consumer then schedules by in its own scheduler.</p>
  */
-public interface MentalCombat {
+public interface VexMotionCombat {
 
     /** Sentinel for "no tick": no chain clock, or the frame is not running. */
     long NO_TICK = -1;

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 import java.util.function.Supplier;
 

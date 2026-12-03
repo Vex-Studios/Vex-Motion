@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.ServerEnvironment;
+import lat.vex.motion.platform.ServerEnvironment;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;

@@ -26,6 +26,6 @@
 # resolve (the logger module is not bundled) and that manager is permanently dormant; org.slf4j resolves on
 # modern Paper (server-provided) and is absent on legacy, where the chain lands on the JUL fallback.
 # Scoped to the shaded packetevents logger package: only the probe managers get this exception.
-CLASS me/vexmc/mental/lib/adventure/adventure/text/logger/slf4j/ComponentLogger FROM me/vexmc/mental/lib/packetevents/api/util/logger/
-CLASS org/slf4j/Logger FROM me/vexmc/mental/lib/packetevents/api/util/logger/
-CLASS org/slf4j/LoggerFactory FROM me/vexmc/mental/lib/packetevents/api/util/logger/
+CLASS lat/vex/motion/lib/adventure/adventure/text/logger/slf4j/ComponentLogger FROM lat/vex/motion/lib/packetevents/api/util/logger/
+CLASS org/slf4j/Logger FROM lat/vex/motion/lib/packetevents/api/util/logger/
+CLASS org/slf4j/LoggerFactory FROM lat/vex/motion/lib/packetevents/api/util/logger/

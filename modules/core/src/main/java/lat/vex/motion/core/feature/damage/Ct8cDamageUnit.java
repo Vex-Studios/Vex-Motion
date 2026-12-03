@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import java.lang.reflect.Field;
-import me.vexmc.mental.platform.CleavingRegistrar;
-import me.vexmc.mental.platform.CritPosture;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.platform.CleavingRegistrar;
+import lat.vex.motion.platform.CritPosture;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -75,7 +75,7 @@ public final class Ct8cDamageUnit implements FeatureUnit, Listener {
         // Strength; with it on it is the CT8c ±20%. Presence-read of the sibling
         // module, decided live per hit (the toggle can change under a reload).
         boolean ct8cPotions =
-                JavaPlugin.getPlugin(MentalPluginV5.class).featureActive(Feature.CT8C_POTIONS);
+                JavaPlugin.getPlugin(VexMotionPlugin.class).featureActive(Feature.CT8C_POTIONS);
         double composed = DamageShaper.composeCt8c(
                 DamageShaper.ct8cToolBase(weapon),
                 DamageShaper.strengthAmplifier(attacker),

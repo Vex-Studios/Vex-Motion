@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Proxy;
 import java.util.Set;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
+import lat.vex.motion.core.config.settings.PotFillSettings;
 import org.bukkit.permissions.Permissible;
 import org.junit.jupiter.api.Test;
 

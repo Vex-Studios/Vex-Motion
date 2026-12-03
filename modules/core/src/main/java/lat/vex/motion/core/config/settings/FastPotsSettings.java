@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
 /**
  * The {@code fast-pots} feature's tunables (the POTS family, owner directive
@@ -34,7 +34,7 @@ package me.vexmc.mental.v5.config.settings;
  * <p>Because {@code minSpeedMultiplier} is clamped to {@code ≤ 1.0} and
  * {@code maxSpeedMultiplier} to {@code ≥ 1.0}, the band is always well-ordered
  * ({@code min ≤ 1 ≤ max}) — no explicit {@code min ≤ max} reconciliation is needed.
- * The exact-ballistic aim ({@link me.vexmc.mental.v5.feature.pots.PotsAim}) spends
+ * The exact-ballistic aim ({@link lat.vex.motion.core.feature.pots.PotsAim}) spends
  * the least speed that lands the burst exactly on the led feet <em>within</em>
  * {@code [min, max] × vanilla}; only the reachable impact-tick {@code N} is
  * restricted — every velocity component stays free and the spawn is never moved.</p>

@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.profile;
+package lat.vex.motion.kernel.profile;
 
 /**
  * Speed-conformal knockback ("pace scaling") — the per-profile knob family that

@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class SchedulingFactory {
 
-    private static final String FOLIA_IMPL = "me.vexmc.mental.compat.folia.FoliaScheduling";
+    private static final String FOLIA_IMPL = "lat.vex.motion.compat.folia.FoliaScheduling";
 
     private SchedulingFactory() {}
 

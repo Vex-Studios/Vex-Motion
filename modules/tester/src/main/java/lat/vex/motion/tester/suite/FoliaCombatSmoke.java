@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
 import java.util.UUID;
@@ -6,27 +6,27 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import me.vexmc.mental.api.ComboView;
-import me.vexmc.mental.api.Mental;
-import me.vexmc.mental.api.MentalCombat;
-import me.vexmc.mental.api.event.ComboChainEvent;
-import me.vexmc.mental.api.event.ComboEndEvent;
-import me.vexmc.mental.api.event.ComboStartEvent;
-import me.vexmc.mental.kernel.delivery.DeliveryDesk;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.EntityStates;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.api.ComboView;
+import lat.vex.motion.api.VexMotion;
+import lat.vex.motion.api.VexMotionCombat;
+import lat.vex.motion.api.event.ComboChainEvent;
+import lat.vex.motion.api.event.ComboEndEvent;
+import lat.vex.motion.api.event.ComboStartEvent;
+import lat.vex.motion.kernel.delivery.DeliveryDesk;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.EntityStates;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -85,7 +85,7 @@ public final class FoliaCombatSmoke {
 
     private FoliaCombatSmoke() {}
 
-    public static List<TestCase> tests(MentalPluginV5 mental, MentalTesterPlugin tester) {
+    public static List<TestCase> tests(VexMotionPlugin mental, VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("folia: same-region hit records the canonical standing vector on the victim desk",
                         ctx -> sameRegionHit(mental, tester, ctx)),
@@ -97,7 +97,7 @@ public final class FoliaCombatSmoke {
 
     /* ------------------------------------------------------------------ */
 
-    private static void sameRegionHit(MentalPluginV5 mental, MentalTesterPlugin tester, TestContext ctx)
+    private static void sameRegionHit(VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext ctx)
             throws Exception {
         Scheduling sched = mental.scheduling();
         World world = Bukkit.getWorlds().get(0);
@@ -157,7 +157,7 @@ public final class FoliaCombatSmoke {
         }
     }
 
-    private static void zeroTouch(MentalPluginV5 mental, MentalTesterPlugin tester, TestContext ctx)
+    private static void zeroTouch(VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext ctx)
             throws Exception {
         Scheduling sched = mental.scheduling();
         World world = Bukkit.getWorlds().get(0);
@@ -200,7 +200,7 @@ public final class FoliaCombatSmoke {
      * per the smoke's conventions; only the combo query is deliberately off-thread —
      * that any-thread contract is exactly what §6 promises.
      */
-    private static void comboRegionEvents(MentalPluginV5 mental, MentalTesterPlugin tester, TestContext ctx)
+    private static void comboRegionEvents(VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext ctx)
             throws Exception {
         Scheduling sched = mental.scheduling();
         World world = Bukkit.getWorlds().get(0);
@@ -247,12 +247,12 @@ public final class FoliaCombatSmoke {
 
             // Off-thread (the test driver, NOT a region thread) untorn ACTIVE read: the
             // four facts must be internally consistent as one snapshot.
-            ComboView view = Mental.get().combat().comboOn(victim.uuid());
+            ComboView view = VexMotion.get().combat().comboOn(victim.uuid());
             ctx.expect(view.state() == ComboView.State.ACTIVE
                             && view.attackerId() != null
                             && view.hits() >= 2
-                            && view.lastKnockTick() != MentalCombat.NO_TICK
-                            && view.gapDeadlineTick() != MentalCombat.NO_TICK,
+                            && view.lastKnockTick() != VexMotionCombat.NO_TICK
+                            && view.gapDeadlineTick() != VexMotionCombat.NO_TICK,
                     "an off-thread comboOn must return a non-torn ACTIVE view (state=" + view.state()
                             + ", attacker=" + view.attackerId() + ", hits=" + view.hits()
                             + ", lastKnock=" + view.lastKnockTick() + ", deadline=" + view.gapDeadlineTick() + ")");

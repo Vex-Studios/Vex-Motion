@@ -1,33 +1,33 @@
-package me.vexmc.mental.tester;
+package lat.vex.motion.tester;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
-import me.vexmc.mental.tester.suite.BlockingSuite;
-import me.vexmc.mental.tester.suite.BootSuite;
-import me.vexmc.mental.tester.suite.CombatTest8cSuite;
-import me.vexmc.mental.tester.suite.CommandSuite;
-import me.vexmc.mental.tester.suite.ConsumableRulesSuite;
-import me.vexmc.mental.tester.suite.ComboSuite;
-import me.vexmc.mental.tester.suite.CosmeticSmokeSuite;
-import me.vexmc.mental.tester.suite.DamageRulesSuite;
-import me.vexmc.mental.tester.suite.EraParitySuite;
-import me.vexmc.mental.tester.suite.FeedbackCoherenceSuite;
-import me.vexmc.mental.tester.suite.FeedbackSuite;
-import me.vexmc.mental.tester.suite.FishingSuite;
-import me.vexmc.mental.tester.suite.FoliaCombatSmoke;
-import me.vexmc.mental.tester.suite.HitboxSuite;
-import me.vexmc.mental.tester.suite.InventoryRulesSuite;
-import me.vexmc.mental.tester.suite.KnockbackSuite;
-import me.vexmc.mental.tester.suite.PotsSuite;
-import me.vexmc.mental.tester.suite.ProfileSuite;
-import me.vexmc.mental.tester.suite.ProjectileSuite;
-import me.vexmc.mental.tester.suite.ReloadSuite;
-import me.vexmc.mental.tester.suite.RulesBundleSuite;
-import me.vexmc.mental.tester.suite.TimingOverrideSuite;
-import me.vexmc.mental.tester.suite.ZeroTouchSuite;
-import me.vexmc.mental.v5.MentalPluginV5;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
+import lat.vex.motion.tester.suite.BlockingSuite;
+import lat.vex.motion.tester.suite.BootSuite;
+import lat.vex.motion.tester.suite.CombatTest8cSuite;
+import lat.vex.motion.tester.suite.CommandSuite;
+import lat.vex.motion.tester.suite.ConsumableRulesSuite;
+import lat.vex.motion.tester.suite.ComboSuite;
+import lat.vex.motion.tester.suite.CosmeticSmokeSuite;
+import lat.vex.motion.tester.suite.DamageRulesSuite;
+import lat.vex.motion.tester.suite.EraParitySuite;
+import lat.vex.motion.tester.suite.FeedbackCoherenceSuite;
+import lat.vex.motion.tester.suite.FeedbackSuite;
+import lat.vex.motion.tester.suite.FishingSuite;
+import lat.vex.motion.tester.suite.FoliaCombatSmoke;
+import lat.vex.motion.tester.suite.HitboxSuite;
+import lat.vex.motion.tester.suite.InventoryRulesSuite;
+import lat.vex.motion.tester.suite.KnockbackSuite;
+import lat.vex.motion.tester.suite.PotsSuite;
+import lat.vex.motion.tester.suite.ProfileSuite;
+import lat.vex.motion.tester.suite.ProjectileSuite;
+import lat.vex.motion.tester.suite.ReloadSuite;
+import lat.vex.motion.tester.suite.RulesBundleSuite;
+import lat.vex.motion.tester.suite.TimingOverrideSuite;
+import lat.vex.motion.tester.suite.ZeroTouchSuite;
+import lat.vex.motion.core.VexMotionPlugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
@@ -44,7 +44,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  * InventoryRules, Pots, Command, Combo, Reload, ZeroTouch, CombatTest8c,
  * RulesBundle}.</p>
  */
-public final class MentalTesterPlugin extends JavaPlugin {
+public final class VexMotionTesterPlugin extends JavaPlugin {
 
     private static final long SETTLE_TICKS = 40L;
 
@@ -55,9 +55,9 @@ public final class MentalTesterPlugin extends JavaPlugin {
         // from an earlier boot can never masquerade as this run's answer.
         // Absent (a manual boot) it defaults to "0" — the check tasks then only
         // pass when they too expect "0", which they never do under the gate.
-        String nonce = System.getProperty("mental.tester.nonce", "0");
+        String nonce = System.getProperty("vexmotion.tester.nonce", "0");
 
-        MentalPluginV5 mental = (MentalPluginV5) getServer().getPluginManager().getPlugin("VexMotion");
+        VexMotionPlugin mental = (VexMotionPlugin) getServer().getPluginManager().getPlugin("VexMotion");
         if (mental == null) {
             getLogger().severe("VexMotion is not installed — cannot test");
             TestResultWriter.write(this, false, List.of("VexMotion plugin missing"), nonce);
@@ -69,7 +69,7 @@ public final class MentalTesterPlugin extends JavaPlugin {
         // the legacy-backport classload/boot-safety tier: run BootSuite ONLY, whatever else is detected —
         // feature correctness on those versions is promoted per-phase. Any other value (or absent, a manual
         // boot) keeps the historical behavior, so every modern/Folia entry is untouched.
-        String suites = System.getProperty("mental.tester.suites", "");
+        String suites = System.getProperty("vexmotion.tester.suites", "");
         boolean bootOnly = "boot".equals(suites);
 
         Scheduling scheduling = mental.scheduling();
@@ -78,7 +78,7 @@ public final class MentalTesterPlugin extends JavaPlugin {
             starter[0].cancel();
             List<TestCase> suite = new ArrayList<>(BootSuite.tests(mental));
             if (bootOnly) {
-                getLogger().info("mental.tester.suites=boot — running the boot suite only "
+                getLogger().info("vexmotion.tester.suites=boot — running the boot suite only "
                         + "(legacy classload/boot-safety tier).");
             } else if (mental.capabilities().folia()) {
                 // The Paper-shaped era suites drive cross-region state from one

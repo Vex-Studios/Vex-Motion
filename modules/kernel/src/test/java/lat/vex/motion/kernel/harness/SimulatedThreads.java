@@ -1,28 +1,28 @@
-package me.vexmc.mental.kernel.harness;
+package lat.vex.motion.kernel.harness;
 
 import java.util.ArrayDeque;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
-import me.vexmc.mental.kernel.delivery.DeliveryDesk;
-import me.vexmc.mental.kernel.delivery.Directive;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.ledger.MotionLedger;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitId;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.KinematicState;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.wire.GroundFsm;
-import me.vexmc.mental.kernel.wire.InputLedger;
+import lat.vex.motion.kernel.delivery.DeliveryDesk;
+import lat.vex.motion.kernel.delivery.Directive;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.ledger.MotionLedger;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitId;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.KinematicState;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.wire.GroundFsm;
+import lat.vex.motion.kernel.wire.InputLedger;
 
 /**
  * A deterministic interleaving harness for the delivery core (spec §12.2). It

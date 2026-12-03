@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.fx.IndicatorPlacement;
+import lat.vex.motion.kernel.fx.IndicatorPlacement;
 
 /**
  * The per-victim damage-WINDOW ledger — ONE indicator per victim per

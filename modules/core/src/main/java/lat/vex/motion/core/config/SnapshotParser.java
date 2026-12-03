@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.util.HashSet;
 import java.util.List;
@@ -6,27 +6,27 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import me.vexmc.mental.v5.config.settings.AnticheatSettings;
-import me.vexmc.mental.v5.config.settings.ChargedAttackSettings;
-import me.vexmc.mental.v5.config.settings.ComboSettings;
-import me.vexmc.mental.v5.config.settings.CompensationSettings;
-import me.vexmc.mental.v5.config.settings.CraftingSettings;
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.DebugSettings;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings;
-import me.vexmc.mental.v5.config.settings.FastPotsSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
-import me.vexmc.mental.v5.config.settings.FishingKnockbackSettings;
-import me.vexmc.mental.v5.config.settings.HitRegSettings;
-import me.vexmc.mental.v5.config.settings.NoSettings;
-import me.vexmc.mental.v5.config.settings.OffhandSettings;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
-import me.vexmc.mental.v5.config.settings.ProjectileKnockbackSettings;
-import me.vexmc.mental.v5.config.settings.ReachHandicapSettings;
-import me.vexmc.mental.v5.config.settings.WeaponSpeedSettings;
-import me.vexmc.mental.kernel.math.TargetMode;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.core.config.settings.AnticheatSettings;
+import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.config.settings.ComboSettings;
+import lat.vex.motion.core.config.settings.CompensationSettings;
+import lat.vex.motion.core.config.settings.CraftingSettings;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.DebugSettings;
+import lat.vex.motion.core.config.settings.DropProtectionSettings;
+import lat.vex.motion.core.config.settings.FastPotsSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.FishingKnockbackSettings;
+import lat.vex.motion.core.config.settings.HitRegSettings;
+import lat.vex.motion.core.config.settings.NoSettings;
+import lat.vex.motion.core.config.settings.OffhandSettings;
+import lat.vex.motion.core.config.settings.PotFillSettings;
+import lat.vex.motion.core.config.settings.ProjectileKnockbackSettings;
+import lat.vex.motion.core.config.settings.ReachHandicapSettings;
+import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
+import lat.vex.motion.kernel.math.TargetMode;
+import lat.vex.motion.core.feature.Feature;
 import org.bukkit.Material;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
@@ -344,7 +344,7 @@ public final class SnapshotParser {
         // The RAW configured transport is stored here; the parser stays version-blind.
         // Its reconciliation to the effective wire transport (below 1.17 → TRANSACTION,
         // at/above → PING; KEEPALIVE always retires) happens at the one boot seam that
-        // knows the server version — MentalPluginV5.parseSnapshot via
+        // knows the server version — VexMotionPlugin.parseSnapshot via
         // ProbeStrategy.resolveEffective, where the loud info/warn line is emitted.
         ProbeStrategy probeStrategy = reader.oneOf("probe-strategy", d.probeStrategy(), ProbeStrategy.class);
         // ping-offset-ms was retired in 2.4.9 — it was never applied (the measured round

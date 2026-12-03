@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Set;
-import me.vexmc.mental.platform.PaneColor;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.preset.PresetKind;
+import lat.vex.motion.platform.PaneColor;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.preset.PresetKind;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.junit.jupiter.api.Test;
 

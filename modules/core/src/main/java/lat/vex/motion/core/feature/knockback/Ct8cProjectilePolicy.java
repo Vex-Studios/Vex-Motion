@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.knockback;
+package lat.vex.motion.core.feature.knockback;
 
 /**
  * The pure Combat Test 8c projectile policy (design spec §2.10, §2.5) — the

@@ -1,12 +1,12 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
-import me.vexmc.mental.kernel.profile.PaceScaling;
+import lat.vex.motion.kernel.profile.PaceScaling;
 
 /**
  * The pace factor {@code s}: how much to scale the horizontal knock Mental
  * delivers, given the attacker's movement-speed attribute and stance
  * (speed-conformal knockback, design 2026-07-04). Pure math, no Bukkit; the
- * {@link me.vexmc.mental.kernel.math.KnockbackEngine} applies the result to the
+ * {@link lat.vex.motion.kernel.math.KnockbackEngine} applies the result to the
  * fresh knock (base push + sprint/wtap/enchant extras), horizontal only.
  *
  * <pre>
@@ -43,7 +43,7 @@ public final class PaceScale {
      * The pace factor for a hit, over a WALK-STANCE-NORMALIZED attribute. Mode
      * {@code OFF} returns exactly {@code 1.0} (the engine then skips the multiply
      * entirely — byte-identity, not merely numerical). An unavailable attribute —
-     * {@link me.vexmc.mental.kernel.model.EntityState#MOVE_SPEED_UNAVAILABLE}, or
+     * {@link lat.vex.motion.kernel.model.EntityState#MOVE_SPEED_UNAVAILABLE}, or
      * any non-positive value — resolves to the walk baseline, i.e. {@code s = 1.0}
      * exactly, never silently something else.
      *

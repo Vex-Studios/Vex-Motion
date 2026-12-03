@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import java.util.function.Supplier;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.core.feature.Feature;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

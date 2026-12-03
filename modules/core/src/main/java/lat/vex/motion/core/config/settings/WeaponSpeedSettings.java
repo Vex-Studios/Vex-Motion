@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
 /**
  * The per-weapon-class attack speeds (attacks per second) for the

@@ -1,10 +1,10 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.List;
-import me.vexmc.mental.kernel.math.GoldenAppleEffects.EffectSpec;
+import lat.vex.motion.kernel.math.GoldenAppleEffects.EffectSpec;
 import org.junit.jupiter.api.Test;
 
 /**

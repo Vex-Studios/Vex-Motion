@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
 /**
  * The {@code damage-indicators} module's tunables. The indicator is an

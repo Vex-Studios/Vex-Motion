@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

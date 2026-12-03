@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The pocket servo's tunables (combo-hold §3.2/§3.2b; the 2.4.5 answer-denial

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.preset;
+package lat.vex.motion.core.preset;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -9,10 +9,10 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
-import me.vexmc.mental.v5.config.ConfigStore;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.SnapshotParser;
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.config.ConfigStore;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.SnapshotParser;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.MemoryConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;

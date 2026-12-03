@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.KnockbackVector;
 import org.bukkit.util.Vector;
 
 /**

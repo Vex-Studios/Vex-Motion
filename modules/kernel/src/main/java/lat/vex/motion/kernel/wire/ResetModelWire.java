@@ -1,9 +1,9 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
 import java.util.concurrent.atomic.AtomicReference;
-import me.vexmc.mental.kernel.model.ResetModel;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.model.ResetModel;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * Arrival-order sprint-reset truth for ONE attacker (servo dynamic-chase spec,

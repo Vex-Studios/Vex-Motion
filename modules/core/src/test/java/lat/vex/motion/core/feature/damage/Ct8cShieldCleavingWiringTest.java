@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.function.ToIntFunction;
-import me.vexmc.mental.platform.CleavingRegistrar;
+import lat.vex.motion.platform.CleavingRegistrar;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
  * degrade contract the wiring depends on — where Cleaving is unresolved (below its
  * ~1.21.3 registry floor, or, as here, a serverless context) the lookup must
  * resolve to level {@code 0} and NEVER throw, so the shield-disable stays at the
- * flat 32-tick base. The exact lambda {@code MentalPluginV5.registerUnits} passes
+ * flat 32-tick base. The exact lambda {@code VexMotionPlugin.registerUnits} passes
  * is reproduced here so a regression to a non-degrading expression is caught.
  */
 class Ct8cShieldCleavingWiringTest {

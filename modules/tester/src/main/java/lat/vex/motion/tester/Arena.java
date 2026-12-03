@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester;
+package lat.vex.motion.tester;
 
 import org.bukkit.Location;
 import org.bukkit.Material;

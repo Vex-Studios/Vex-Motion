@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
-import me.vexmc.mental.platform.PaneColor;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.preset.PresetKind;
+import lat.vex.motion.platform.PaneColor;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.preset.PresetKind;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.jetbrains.annotations.NotNull;
 
@@ -40,9 +40,9 @@ final class Palette {
         };
     }
 
-    /** The home screen's brand theme (gold). */
+    /** The home screen's brand theme (Vex blue — the closest vanilla pane and text colour to cobalt). */
     static @NotNull Theme home() {
-        return new Theme(PaneColor.ORANGE, NamedTextColor.GOLD);
+        return new Theme(PaneColor.BLUE, NamedTextColor.BLUE);
     }
 
     /**

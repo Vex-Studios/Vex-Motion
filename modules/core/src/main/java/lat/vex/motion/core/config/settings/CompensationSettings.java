@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
-import me.vexmc.mental.v5.config.ProbeStrategy;
+import lat.vex.motion.core.config.ProbeStrategy;
 
 /**
  * The latency-compensation feature's tunables. {@code ping-offset-ms} was

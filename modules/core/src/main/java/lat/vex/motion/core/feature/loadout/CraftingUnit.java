@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5.feature.loadout;
+package lat.vex.motion.core.feature.loadout;
 
 import java.util.function.Supplier;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.CraftingSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.CraftingSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;

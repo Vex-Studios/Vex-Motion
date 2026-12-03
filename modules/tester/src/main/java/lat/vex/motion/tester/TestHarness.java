@@ -1,8 +1,8 @@
-package me.vexmc.mental.tester;
+package lat.vex.motion.tester;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.platform.Scheduling;
+import lat.vex.motion.platform.Scheduling;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
@@ -41,7 +41,7 @@ final class TestHarness {
             plugin.getLogger().severe("Test watchdog fired after " + WATCHDOG_SECONDS + "s — forcing FAIL");
             TestResultWriter.write(plugin, false, List.of("watchdog: suite did not finish"), nonce);
             scheduling.runGlobal(Bukkit::shutdown);
-        }, "mental-test-watchdog");
+        }, "vexmotion-test-watchdog");
         watchdog.setDaemon(true);
         watchdog.start();
 
@@ -65,7 +65,7 @@ final class TestHarness {
                     failures.add(detail);
                     plugin.getLogger().severe("[test] FAIL " + detail);
                     for (StackTraceElement frame : failure.getStackTrace()) {
-                        if (frame.getClassName().startsWith("me.vexmc.mental")) {
+                        if (frame.getClassName().startsWith("lat.vex.motion")) {
                             plugin.getLogger().severe("[test]      at " + frame);
                         }
                     }
@@ -78,7 +78,7 @@ final class TestHarness {
             TestResultWriter.write(plugin, success, failures, nonce);
             watchdog.interrupt();
             scheduling.runGlobal(Bukkit::shutdown);
-        }, "mental-test-driver");
+        }, "vexmotion-test-driver");
         driver.setDaemon(false);
         driver.start();
     }

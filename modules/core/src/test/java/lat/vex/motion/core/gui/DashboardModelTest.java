@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -9,8 +9,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.feature.Feature;
 import org.junit.jupiter.api.Test;
 
 /**

@@ -1,22 +1,22 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
-import me.vexmc.mental.v5.config.settings.ChargedAttackSettings;
-import me.vexmc.mental.v5.config.settings.ComboSettings;
-import me.vexmc.mental.v5.config.settings.CompensationSettings;
-import me.vexmc.mental.v5.config.settings.CraftingSettings;
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings;
-import me.vexmc.mental.v5.config.settings.FastPotsSettings;
-import me.vexmc.mental.v5.config.settings.FishingKnockbackSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
-import me.vexmc.mental.v5.config.settings.HitRegSettings;
-import me.vexmc.mental.v5.config.settings.NoSettings;
-import me.vexmc.mental.v5.config.settings.OffhandSettings;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
-import me.vexmc.mental.v5.config.settings.ProjectileKnockbackSettings;
-import me.vexmc.mental.v5.config.settings.ReachHandicapSettings;
-import me.vexmc.mental.v5.config.settings.WeaponSpeedSettings;
+import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.config.settings.ComboSettings;
+import lat.vex.motion.core.config.settings.CompensationSettings;
+import lat.vex.motion.core.config.settings.CraftingSettings;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.DropProtectionSettings;
+import lat.vex.motion.core.config.settings.FastPotsSettings;
+import lat.vex.motion.core.config.settings.FishingKnockbackSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.HitRegSettings;
+import lat.vex.motion.core.config.settings.NoSettings;
+import lat.vex.motion.core.config.settings.OffhandSettings;
+import lat.vex.motion.core.config.settings.PotFillSettings;
+import lat.vex.motion.core.config.settings.ProjectileKnockbackSettings;
+import lat.vex.motion.core.config.settings.ReachHandicapSettings;
+import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
 
 /**
  * The single enumerable feature registry (spec §7). One constant per feature,

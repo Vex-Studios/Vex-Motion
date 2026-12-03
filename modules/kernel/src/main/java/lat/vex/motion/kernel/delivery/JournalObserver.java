@@ -1,7 +1,7 @@
-package me.vexmc.mental.kernel.delivery;
+package lat.vex.motion.kernel.delivery;
 
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.JournalEntry;
 
 /**
  * Read-only tap on the desk's journal appends (F9): the desk stays the SOLE

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
@@ -15,123 +15,123 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
-import me.vexmc.mental.platform.Absorptions;
-import me.vexmc.mental.platform.Capabilities;
-import me.vexmc.mental.platform.CleavingRegistrar;
-import me.vexmc.mental.platform.Cooldowns;
-import me.vexmc.mental.platform.CritPosture;
-import me.vexmc.mental.platform.HandStates;
-import me.vexmc.mental.platform.NaturalRegen;
-import me.vexmc.mental.platform.PersistentData;
-import me.vexmc.mental.platform.Pings;
-import me.vexmc.mental.platform.PotionEffects;
-import me.vexmc.mental.platform.Recipes;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.platform.SweepCauses;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.timing.OverrideTable;
-import me.vexmc.mental.kernel.wire.LatencyModel;
-import me.vexmc.mental.kernel.wire.PositionRing;
-import me.vexmc.mental.platform.SchedulingFactory;
-import me.vexmc.mental.platform.debug.DebugCategory;
-import me.vexmc.mental.platform.debug.DebugLog;
-import me.vexmc.mental.api.Mental;
-import me.vexmc.mental.api.MentalCombat;
-import me.vexmc.mental.api.timing.HitTimingOverrides;
-import me.vexmc.mental.v5.api.HitTimingService;
-import me.vexmc.mental.v5.api.MentalCombatService;
-import me.vexmc.mental.v5.api.MentalFacade;
-import me.vexmc.mental.v5.coexist.AnticheatPolicy;
-import me.vexmc.mental.v5.command.MentalCommand;
-import me.vexmc.mental.v5.debug.JournalCapture;
-import me.vexmc.mental.v5.debug.PlayerDebugSink;
-import me.vexmc.mental.v5.gui.ChatPrompt;
-import me.vexmc.mental.v5.gui.MenuContext;
-import me.vexmc.mental.v5.gui.MenuManager;
-import me.vexmc.mental.v5.manage.Management;
-import me.vexmc.mental.v5.config.ConfigIssues;
-import me.vexmc.mental.v5.config.ConfigStore;
-import me.vexmc.mental.v5.config.LegacyDataMigration;
-import me.vexmc.mental.v5.config.Migrations;
-import me.vexmc.mental.v5.config.Overlay;
-import me.vexmc.mental.v5.config.RulesBundle;
-import me.vexmc.mental.v5.config.RulesBundleParser;
-import me.vexmc.mental.v5.config.ProbeStrategy;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.SnapshotParser;
-import me.vexmc.mental.v5.config.settings.CompensationSettings;
-import me.vexmc.mental.v5.feature.SettingsKey;
-import me.vexmc.mental.v5.delivery.DamageRouter;
-import me.vexmc.mental.v5.delivery.DeskRouter;
-import me.vexmc.mental.v5.delivery.HitIds;
-import me.vexmc.mental.v5.delivery.MirrorListener;
-import me.vexmc.mental.v5.feature.BukkitRegistrar;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.Reconciler;
-import me.vexmc.mental.v5.feature.damage.ArmourDurabilityUnit;
-import me.vexmc.mental.v5.feature.damage.ArmourStrengthUnit;
-import me.vexmc.mental.v5.feature.damage.CleavingUnit;
-import me.vexmc.mental.v5.feature.damage.CritFallbackUnit;
-import me.vexmc.mental.v5.feature.damage.Ct8cCritsUnit;
-import me.vexmc.mental.v5.feature.damage.Ct8cDamageUnit;
-import me.vexmc.mental.v5.feature.damage.Ct8cIframesUnit;
-import me.vexmc.mental.v5.feature.damage.Ct8cShieldUnit;
-import me.vexmc.mental.v5.feature.damage.DamageShaper;
-import me.vexmc.mental.v5.feature.damage.PotionValuesUnit;
-import me.vexmc.mental.v5.feature.damage.SwordBlockingUnit;
-import me.vexmc.mental.v5.feature.damage.ToolDurabilityUnit;
-import me.vexmc.mental.v5.feature.damage.ToolWear;
-import me.vexmc.mental.v5.feature.cadence.AttackCooldownUnit;
-import me.vexmc.mental.v5.feature.cadence.AttackSoundsUnit;
-import me.vexmc.mental.v5.feature.cadence.ChargedAttackUnit;
-import me.vexmc.mental.v5.feature.cadence.Ct8cSweepUnit;
-import me.vexmc.mental.v5.feature.cadence.SweepUnit;
-import me.vexmc.mental.v5.feature.cadence.WeaponSpeedUnit;
-import me.vexmc.mental.v5.feature.feedback.DamageIndicatorsUnit;
-import me.vexmc.mental.v5.feature.feedback.DeathEffectsUnit;
-import me.vexmc.mental.v5.feature.feedback.FeedbackTrace;
-import me.vexmc.mental.v5.feature.feedback.HitFeedbackUnit;
-import me.vexmc.mental.v5.feature.combo.ComboEvents;
-import me.vexmc.mental.v5.feature.combo.ComboHoldUnit;
-import me.vexmc.mental.v5.feature.combo.ComboPredictor;
-import me.vexmc.mental.v5.feature.combo.ComboReachHandicap;
-import me.vexmc.mental.v5.feature.combo.ComboViewBook;
-import me.vexmc.mental.v5.feature.combo.ComboReachHandicapUnit;
-import me.vexmc.mental.v5.feature.sustain.Ct8cConsumablesUnit;
-import me.vexmc.mental.v5.feature.sustain.Ct8cPotionsUnit;
-import me.vexmc.mental.v5.feature.sustain.Ct8cRegenUnit;
-import me.vexmc.mental.v5.feature.sustain.EnderPearlCooldownUnit;
-import me.vexmc.mental.v5.feature.sustain.GoldenApplesUnit;
-import me.vexmc.mental.v5.feature.sustain.PotionDurationsUnit;
-import me.vexmc.mental.v5.feature.sustain.RegenUnit;
-import me.vexmc.mental.v5.feature.loadout.CraftingUnit;
-import me.vexmc.mental.v5.feature.loadout.Ct8cReachUnit;
-import me.vexmc.mental.v5.feature.loadout.HitboxUnit;
-import me.vexmc.mental.v5.feature.loadout.OffhandUnit;
-import me.vexmc.mental.v5.feature.loot.DropProtectionUnit;
-import me.vexmc.mental.v5.feature.pots.FastPotsUnit;
-import me.vexmc.mental.v5.feature.pots.PotFillUnit;
-import me.vexmc.mental.v5.feature.EphemeralDecoration;
-import me.vexmc.mental.v5.platform.PlatformProfile;
-import me.vexmc.mental.v5.feature.delivery.AnticheatCompatUnit;
-import me.vexmc.mental.v5.feature.delivery.HitRegistrationUnit;
-import me.vexmc.mental.v5.feature.delivery.WtapRegistrationUnit;
-import me.vexmc.mental.v5.feature.knockback.BlockResetTap;
-import me.vexmc.mental.v5.feature.knockback.Ct8cProjectilesUnit;
-import me.vexmc.mental.v5.feature.knockback.FishingKnockbackUnit;
-import me.vexmc.mental.v5.feature.knockback.KnockbackUnit;
-import me.vexmc.mental.v5.feature.knockback.LatencyCompensationUnit;
-import me.vexmc.mental.v5.feature.knockback.ProjectileKnockbackUnit;
-import me.vexmc.mental.v5.feature.knockback.RodVelocityUnit;
-import me.vexmc.mental.v5.rim.ConnectionDomains;
-import me.vexmc.mental.v5.rim.PacketTap;
-import me.vexmc.mental.v5.rim.ProbeRim;
-import me.vexmc.mental.v5.rim.TransactionProbeRim;
-import me.vexmc.mental.v5.rim.ValveListener;
-import me.vexmc.mental.v5.session.SessionService;
-import me.vexmc.mental.v5.session.ViewBuilder;
+import lat.vex.motion.platform.Absorptions;
+import lat.vex.motion.platform.Capabilities;
+import lat.vex.motion.platform.CleavingRegistrar;
+import lat.vex.motion.platform.Cooldowns;
+import lat.vex.motion.platform.CritPosture;
+import lat.vex.motion.platform.HandStates;
+import lat.vex.motion.platform.NaturalRegen;
+import lat.vex.motion.platform.PersistentData;
+import lat.vex.motion.platform.Pings;
+import lat.vex.motion.platform.PotionEffects;
+import lat.vex.motion.platform.Recipes;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.platform.SweepCauses;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.timing.OverrideTable;
+import lat.vex.motion.kernel.wire.LatencyModel;
+import lat.vex.motion.kernel.wire.PositionRing;
+import lat.vex.motion.platform.SchedulingFactory;
+import lat.vex.motion.platform.debug.DebugCategory;
+import lat.vex.motion.platform.debug.DebugLog;
+import lat.vex.motion.api.VexMotion;
+import lat.vex.motion.api.VexMotionCombat;
+import lat.vex.motion.api.timing.HitTimingOverrides;
+import lat.vex.motion.core.api.HitTimingService;
+import lat.vex.motion.core.api.VexMotionCombatService;
+import lat.vex.motion.core.api.VexMotionFacade;
+import lat.vex.motion.core.coexist.AnticheatPolicy;
+import lat.vex.motion.core.command.VexMotionCommand;
+import lat.vex.motion.core.debug.JournalCapture;
+import lat.vex.motion.core.debug.PlayerDebugSink;
+import lat.vex.motion.core.gui.ChatPrompt;
+import lat.vex.motion.core.gui.MenuContext;
+import lat.vex.motion.core.gui.MenuManager;
+import lat.vex.motion.core.manage.Management;
+import lat.vex.motion.core.config.ConfigIssues;
+import lat.vex.motion.core.config.ConfigStore;
+import lat.vex.motion.core.config.LegacyDataMigration;
+import lat.vex.motion.core.config.Migrations;
+import lat.vex.motion.core.config.Overlay;
+import lat.vex.motion.core.config.RulesBundle;
+import lat.vex.motion.core.config.RulesBundleParser;
+import lat.vex.motion.core.config.ProbeStrategy;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.SnapshotParser;
+import lat.vex.motion.core.config.settings.CompensationSettings;
+import lat.vex.motion.core.feature.SettingsKey;
+import lat.vex.motion.core.delivery.DamageRouter;
+import lat.vex.motion.core.delivery.DeskRouter;
+import lat.vex.motion.core.delivery.HitIds;
+import lat.vex.motion.core.delivery.MirrorListener;
+import lat.vex.motion.core.feature.BukkitRegistrar;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.Reconciler;
+import lat.vex.motion.core.feature.damage.ArmourDurabilityUnit;
+import lat.vex.motion.core.feature.damage.ArmourStrengthUnit;
+import lat.vex.motion.core.feature.damage.CleavingUnit;
+import lat.vex.motion.core.feature.damage.CritFallbackUnit;
+import lat.vex.motion.core.feature.damage.Ct8cCritsUnit;
+import lat.vex.motion.core.feature.damage.Ct8cDamageUnit;
+import lat.vex.motion.core.feature.damage.Ct8cIframesUnit;
+import lat.vex.motion.core.feature.damage.Ct8cShieldUnit;
+import lat.vex.motion.core.feature.damage.DamageShaper;
+import lat.vex.motion.core.feature.damage.PotionValuesUnit;
+import lat.vex.motion.core.feature.damage.SwordBlockingUnit;
+import lat.vex.motion.core.feature.damage.ToolDurabilityUnit;
+import lat.vex.motion.core.feature.damage.ToolWear;
+import lat.vex.motion.core.feature.cadence.AttackCooldownUnit;
+import lat.vex.motion.core.feature.cadence.AttackSoundsUnit;
+import lat.vex.motion.core.feature.cadence.ChargedAttackUnit;
+import lat.vex.motion.core.feature.cadence.Ct8cSweepUnit;
+import lat.vex.motion.core.feature.cadence.SweepUnit;
+import lat.vex.motion.core.feature.cadence.WeaponSpeedUnit;
+import lat.vex.motion.core.feature.feedback.DamageIndicatorsUnit;
+import lat.vex.motion.core.feature.feedback.DeathEffectsUnit;
+import lat.vex.motion.core.feature.feedback.FeedbackTrace;
+import lat.vex.motion.core.feature.feedback.HitFeedbackUnit;
+import lat.vex.motion.core.feature.combo.ComboEvents;
+import lat.vex.motion.core.feature.combo.ComboHoldUnit;
+import lat.vex.motion.core.feature.combo.ComboPredictor;
+import lat.vex.motion.core.feature.combo.ComboReachHandicap;
+import lat.vex.motion.core.feature.combo.ComboViewBook;
+import lat.vex.motion.core.feature.combo.ComboReachHandicapUnit;
+import lat.vex.motion.core.feature.sustain.Ct8cConsumablesUnit;
+import lat.vex.motion.core.feature.sustain.Ct8cPotionsUnit;
+import lat.vex.motion.core.feature.sustain.Ct8cRegenUnit;
+import lat.vex.motion.core.feature.sustain.EnderPearlCooldownUnit;
+import lat.vex.motion.core.feature.sustain.GoldenApplesUnit;
+import lat.vex.motion.core.feature.sustain.PotionDurationsUnit;
+import lat.vex.motion.core.feature.sustain.RegenUnit;
+import lat.vex.motion.core.feature.loadout.CraftingUnit;
+import lat.vex.motion.core.feature.loadout.Ct8cReachUnit;
+import lat.vex.motion.core.feature.loadout.HitboxUnit;
+import lat.vex.motion.core.feature.loadout.OffhandUnit;
+import lat.vex.motion.core.feature.loot.DropProtectionUnit;
+import lat.vex.motion.core.feature.pots.FastPotsUnit;
+import lat.vex.motion.core.feature.pots.PotFillUnit;
+import lat.vex.motion.core.feature.EphemeralDecoration;
+import lat.vex.motion.core.platform.PlatformProfile;
+import lat.vex.motion.core.feature.delivery.AnticheatCompatUnit;
+import lat.vex.motion.core.feature.delivery.HitRegistrationUnit;
+import lat.vex.motion.core.feature.delivery.WtapRegistrationUnit;
+import lat.vex.motion.core.feature.knockback.BlockResetTap;
+import lat.vex.motion.core.feature.knockback.Ct8cProjectilesUnit;
+import lat.vex.motion.core.feature.knockback.FishingKnockbackUnit;
+import lat.vex.motion.core.feature.knockback.KnockbackUnit;
+import lat.vex.motion.core.feature.knockback.LatencyCompensationUnit;
+import lat.vex.motion.core.feature.knockback.ProjectileKnockbackUnit;
+import lat.vex.motion.core.feature.knockback.RodVelocityUnit;
+import lat.vex.motion.core.rim.ConnectionDomains;
+import lat.vex.motion.core.rim.PacketTap;
+import lat.vex.motion.core.rim.ProbeRim;
+import lat.vex.motion.core.rim.TransactionProbeRim;
+import lat.vex.motion.core.rim.ValveListener;
+import lat.vex.motion.core.session.SessionService;
+import lat.vex.motion.core.session.ViewBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -156,7 +156,7 @@ import org.jetbrains.annotations.Nullable;
  * always-on listener has registered (the netty-fast-path init ordering), and
  * terminated in {@code onDisable} last.</p>
  */
-public final class MentalPluginV5 extends JavaPlugin {
+public final class VexMotionPlugin extends JavaPlugin {
 
     /** Per-victim journal ring depth — the bounded "what did we ship" seam (spec §3.6). */
     static final int JOURNAL_CAPACITY = 16;
@@ -205,7 +205,7 @@ public final class MentalPluginV5 extends JavaPlugin {
     private ComboReachHandicap comboReachHandicap;
     private ComboEvents comboEvents;
     /** The gen-3 combat-state query service, backing the facade's {@code combat()}. */
-    private MentalCombatService combatService;
+    private VexMotionCombatService combatService;
     /** The per-(victim, attacker) timing-override registry the admission seams read (gen-3 §timing). */
     private OverrideTable overrideTable;
     /** The always-on {@code HitTimingOverrides} service: API impl, death/quit hygiene, plain-profile window writer. */
@@ -224,7 +224,7 @@ public final class MentalPluginV5 extends JavaPlugin {
     private Management management;
     private MenuManager menuManager;
     private ChatPrompt chatPrompt;
-    private MentalFacade facade;
+    private VexMotionFacade facade;
 
     private List<String> parseIssues = List.of();
 
@@ -363,7 +363,7 @@ public final class MentalPluginV5 extends JavaPlugin {
         // The gen-3 combat-state query service (§6): reads the published view map and
         // the session detection-live gate; the facade's combat() delegates to it via
         // combatQuery(), which returns null while no combo keeper is open.
-        this.combatService = new MentalCombatService(sessions, comboViews, clock);
+        this.combatService = new VexMotionCombatService(sessions, comboViews, clock);
         sessions.start(this);
 
         // The packet rim (spec §6): the netty realm's only Bukkit-adjacent code —
@@ -440,13 +440,13 @@ public final class MentalPluginV5 extends JavaPlugin {
         // 4E seams pulled forward). The facade is published both in the static
         // Mental holder and the Bukkit ServicesManager.
         this.management = new Management(this);
-        this.facade = new MentalFacade(this, management, latency);
+        this.facade = new VexMotionFacade(this, management, latency);
         // Registration lands after converge but BEFORE any gen-3 event can fire —
         // combo events dispatch only from session ticks and velocity events, none of
         // which run during onEnable — so a consumer that grabs the facade the instant
         // it appears never misses a balanced opening (§4).
-        Mental.register(facade);
-        getServer().getServicesManager().register(Mental.MentalApi.class, facade, this, ServicePriority.Normal);
+        VexMotion.register(facade);
+        getServer().getServicesManager().register(VexMotion.VexMotionApi.class, facade, this, ServicePriority.Normal);
         // The gen-3 timing-override service, published on the ServicesManager — the
         // registration IS the capability a consumer probes. Zero-touch until used;
         // a global sweep evicts lapsed pairs (S3) alongside the combo-state cadence.
@@ -466,7 +466,7 @@ public final class MentalPluginV5 extends JavaPlugin {
         getServer().getPluginManager().registerEvents(chatPrompt, this);
         PluginCommand command = getCommand("vexmotion");
         if (command != null) {
-            command.setExecutor(new MentalCommand(this, menuManager));
+            command.setExecutor(new VexMotionCommand(this, menuManager));
         } else {
             getLogger().warning("plugin.yml is missing the 'vexmotion' command — the menu and reload are unavailable.");
         }
@@ -539,9 +539,9 @@ public final class MentalPluginV5 extends JavaPlugin {
             }
         });
         isolate("api facade unregister", () -> {
-            Mental.register(null);
+            VexMotion.register(null);
             if (facade != null) {
-                getServer().getServicesManager().unregister(Mental.MentalApi.class, facade);
+                getServer().getServicesManager().unregister(VexMotion.VexMotionApi.class, facade);
             }
         });
         // The timing-override service: stop the sweep, drop the ServicesManager
@@ -597,7 +597,7 @@ public final class MentalPluginV5 extends JavaPlugin {
      * master switch plus the active category keys (unknown keys are ignored — the
      * framework stays forward-compatible with keys a newer config may carry).
      */
-    private void applyDebug(@NotNull me.vexmc.mental.v5.config.settings.DebugSettings settings) {
+    private void applyDebug(@NotNull lat.vex.motion.core.config.settings.DebugSettings settings) {
         debug.enabled(settings.enabled());
         EnumSet<DebugCategory> active = EnumSet.noneOf(DebugCategory.class);
         for (String key : settings.categories()) {
@@ -645,7 +645,7 @@ public final class MentalPluginV5 extends JavaPlugin {
      * {@code combat()} nullness signal. Keyed on detection-live, not COMBO_HOLD
      * alone: the reach handicap can hold detection open on its own.
      */
-    public @Nullable MentalCombat combatQuery() {
+    public @Nullable VexMotionCombat combatQuery() {
         return sessions != null && sessions.comboDetectionLive() ? combatService : null;
     }
 
@@ -711,7 +711,7 @@ public final class MentalPluginV5 extends JavaPlugin {
      * is simply the one compiled major.
      */
     public int loadedBytecodeMajor() {
-        try (InputStream in = MentalPluginV5.class.getResourceAsStream("MentalPluginV5.class")) {
+        try (InputStream in = VexMotionPlugin.class.getResourceAsStream("VexMotionPlugin.class")) {
             if (in == null) {
                 return -1;
             }

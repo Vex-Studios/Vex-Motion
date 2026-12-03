@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.feature.loot;
+package lat.vex.motion.core.feature.loot;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings.GlowColor;
+import lat.vex.motion.core.config.settings.DropProtectionSettings.GlowColor;
 
 /**
  * The live registry of protected item drops — a pure, thread-safe value store

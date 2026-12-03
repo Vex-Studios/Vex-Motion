@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.delivery;
+package lat.vex.motion.core.delivery;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.session.SessionService;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

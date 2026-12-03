@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.session;
+package lat.vex.motion.core.session;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.model.LedgerEvent;
-import me.vexmc.mental.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.LedgerEvent;
+import lat.vex.motion.kernel.model.PlayerView;
 
 /**
  * The read/enqueue seam the packet rim sees of the session domain — the netty

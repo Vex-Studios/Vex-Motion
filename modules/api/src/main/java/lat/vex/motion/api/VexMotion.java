@@ -1,4 +1,4 @@
-package me.vexmc.mental.api;
+package lat.vex.motion.api;
 
 import java.util.OptionalDouble;
 import java.util.Set;
@@ -10,17 +10,17 @@ import org.jetbrains.annotations.Nullable;
  * Mental's public surface for other plugins.
  *
  * <pre>{@code
- * MentalApi mental = Mental.get();
+ * VexMotionApi mental = VexMotion.get();
  * if (mental != null && mental.moduleEnabled("knockback")) {
  *     // pin the whole server to the kohi feel:
  *     mental.setKnockbackProfile("kohi");
  * }
  * }</pre>
  */
-public final class Mental {
+public final class VexMotion {
 
     /** Implemented by the Mental plugin and published here while enabled. */
-    public interface MentalApi {
+    public interface VexMotionApi {
 
         boolean moduleEnabled(@NotNull String moduleId);
 
@@ -56,7 +56,7 @@ public final class Mental {
         /**
          * The API generation. The pre-rewrite surface is generation 1; the v5
          * facade returned 2; the generation-3 surface (capabilities, the
-         * {@link MentalCombat} query service, the chain/hit events, knockback
+         * {@link VexMotionCombat} query service, the chain/hit events, knockback
          * outcomes) returns 3. The default stays 1 by design — the conservative
          * value is the graceful-degradation contract: an implementation
          * compiled against an earlier interface answers 1, so consumers never
@@ -89,7 +89,7 @@ public final class Mental {
          * safely: after a module toggle-off or plugin disable it answers the
          * NONE/false shapes, never an exception, never stale ACTIVE state.
          */
-        default @Nullable MentalCombat combat() {
+        default @Nullable VexMotionCombat combat() {
             return null;
         }
 
@@ -105,11 +105,11 @@ public final class Mental {
         }
     }
 
-    private static volatile MentalApi instance;
+    private static volatile VexMotionApi instance;
 
-    private Mental() {}
+    private VexMotion() {}
 
-    public static @Nullable MentalApi get() {
+    public static @Nullable VexMotionApi get() {
         return instance;
     }
 
@@ -119,7 +119,7 @@ public final class Mental {
      * <em>after</em> the last balanced terminal event (every open sequence's
      * ComboEnd / ComboChainAbort) has already fired.
      */
-    public static void register(@Nullable MentalApi api) {
+    public static void register(@Nullable VexMotionApi api) {
         instance = api;
     }
 }

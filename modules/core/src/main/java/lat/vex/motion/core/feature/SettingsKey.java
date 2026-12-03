@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 /**
  * A typed settings identity — one per feature, the key under which the

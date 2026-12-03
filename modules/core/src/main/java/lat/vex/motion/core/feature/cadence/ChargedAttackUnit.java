@@ -1,18 +1,18 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.ChargedAttackSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -85,7 +85,7 @@ public final class ChargedAttackUnit implements FeatureUnit, Listener {
     @Override
     @SuppressWarnings("unchecked")
     public void assemble(Scope scope, Snapshot snapshot) {
-        MentalPluginV5 plugin = JavaPlugin.getPlugin(MentalPluginV5.class);
+        VexMotionPlugin plugin = JavaPlugin.getPlugin(VexMotionPlugin.class);
         this.clock = plugin.clock();
         this.settings = snapshot.settings(
                 (SettingsKey<ChargedAttackSettings>) Feature.CHARGED_ATTACKS.settingsKey());

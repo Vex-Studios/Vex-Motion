@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -9,7 +9,7 @@ import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntitySoundEffect;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSoundEffect;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * Cancels the vanilla {@code entity.player.hurt} broadcast that a melee hit the
@@ -18,7 +18,7 @@ import me.vexmc.mental.kernel.port.TickClock;
  * old first-packet consume left every later bystander hearing raw vanilla
  * beside the custom replacement) — and never the hurt sound of a fall, fire, or
  * drowning outside a voiced hit's window. Copies {@link
- * me.vexmc.mental.v5.feature.cadence.AttackSoundListener}'s shape verbatim
+ * lat.vex.motion.core.feature.cadence.AttackSoundListener}'s shape verbatim
  * ({@code PacketListenerAbstract} at NORMAL, reference-compared packet types,
  * every parse wrapped so a failure never propagates on the netty thread) but,
  * crucially, is <em>mark-scoped</em>: the packet is dropped ONLY while a

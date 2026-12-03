@@ -1,6 +1,6 @@
-package me.vexmc.mental.kernel.delivery;
+package lat.vex.motion.kernel.delivery;
 
-import me.vexmc.mental.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.KnockbackVector;
 
 /**
  * What the core shell must do after a velocity-event resolution — the kernel's

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.session;
+package lat.vex.motion.core.session;
 
 /**
  * The single grounded-truth authority the combat/combo path consumes (spec §2,

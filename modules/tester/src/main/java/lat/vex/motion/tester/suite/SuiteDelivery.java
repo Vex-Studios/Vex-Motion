@@ -1,9 +1,9 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.profile.KnockbackDelivery;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.profile.KnockbackDelivery;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
 import org.jetbrains.annotations.Nullable;
 
 /**

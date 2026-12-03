@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import org.jetbrains.annotations.NotNull;
 

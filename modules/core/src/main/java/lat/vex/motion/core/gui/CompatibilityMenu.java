@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.List;
 import java.util.Locale;
-import me.vexmc.mental.v5.config.AnticheatMode;
-import me.vexmc.mental.v5.text.Brand;
+import lat.vex.motion.core.config.AnticheatMode;
+import lat.vex.motion.core.text.Brand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
  * enum ({@code anticheat.mode}).
  *
  * <p>Selecting a tile writes its <em>machine-overlay</em> key and reloads through
- * {@link me.vexmc.mental.v5.manage.Management}; the human YAML is never
+ * {@link lat.vex.motion.core.manage.Management}; the human YAML is never
  * re-serialized. The overlay wins over the file, so the reload picks up the
  * change atomically.</p>
  */

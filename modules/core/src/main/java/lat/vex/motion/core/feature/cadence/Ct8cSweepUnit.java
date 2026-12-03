@@ -1,15 +1,15 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.math.Ct8cChargeMath;
-import me.vexmc.mental.platform.SweepCauses;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.kernel.math.Ct8cChargeMath;
+import lat.vex.motion.platform.SweepCauses;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -167,7 +167,7 @@ public final class Ct8cSweepUnit implements FeatureUnit, Listener {
     }
 
     private void logDegrade() {
-        JavaPlugin.getPlugin(MentalPluginV5.class).getLogger().info(
+        JavaPlugin.getPlugin(VexMotionPlugin.class).getLogger().info(
                 "ct8c-sweep: the ENTITY_SWEEP_ATTACK damage cause is absent on this version (lands 1.11) — "
                         + "sweep splash arrives as plain ENTITY_ATTACK and cannot be discriminated, so this "
                         + "feature is a documented no-op here; vanilla sweep remains.");

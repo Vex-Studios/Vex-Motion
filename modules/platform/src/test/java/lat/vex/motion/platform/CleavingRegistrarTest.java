@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -29,7 +29,7 @@ class CleavingRegistrarTest {
 
     @Test
     void copyTemplateBuildsADistinctInstanceWithEqualComponents() {
-        EnchantmentShaped template = new EnchantmentShaped("Cleaving", 3, List.of("mental"), new Object());
+        EnchantmentShaped template = new EnchantmentShaped("Cleaving", 3, List.of("vexmotion"), new Object());
         Object copy = CleavingRegistrar.copyTemplate(template);
 
         assertTrue(copy instanceof EnchantmentShaped, "the copy re-enters the template's own type, was " + copy);

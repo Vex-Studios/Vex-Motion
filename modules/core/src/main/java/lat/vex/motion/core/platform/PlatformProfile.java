@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -6,14 +6,14 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.Capabilities;
-import me.vexmc.mental.platform.Enchantments;
-import me.vexmc.mental.platform.Recipes;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.platform.SweepCauses;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.Capabilities;
+import lat.vex.motion.platform.Enchantments;
+import lat.vex.motion.platform.Recipes;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.platform.SweepCauses;
+import lat.vex.motion.core.feature.Feature;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.jetbrains.annotations.NotNull;

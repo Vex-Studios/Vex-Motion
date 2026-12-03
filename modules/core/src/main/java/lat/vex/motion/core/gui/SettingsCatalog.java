@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -6,23 +6,23 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.ChargedAttackSettings;
-import me.vexmc.mental.v5.config.settings.ComboSettings;
-import me.vexmc.mental.v5.config.settings.CompensationSettings;
-import me.vexmc.mental.v5.config.settings.DamageIndicatorsSettings;
-import me.vexmc.mental.v5.config.settings.DeathEffectsSettings;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings;
-import me.vexmc.mental.v5.config.settings.FastPotsSettings;
-import me.vexmc.mental.v5.config.settings.FishingKnockbackSettings;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
-import me.vexmc.mental.v5.config.settings.HitRegSettings;
-import me.vexmc.mental.v5.config.settings.OffhandSettings;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
-import me.vexmc.mental.v5.config.settings.ProjectileKnockbackSettings;
-import me.vexmc.mental.v5.config.settings.ReachHandicapSettings;
-import me.vexmc.mental.v5.config.settings.WeaponSpeedSettings;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.config.settings.ComboSettings;
+import lat.vex.motion.core.config.settings.CompensationSettings;
+import lat.vex.motion.core.config.settings.DamageIndicatorsSettings;
+import lat.vex.motion.core.config.settings.DeathEffectsSettings;
+import lat.vex.motion.core.config.settings.DropProtectionSettings;
+import lat.vex.motion.core.config.settings.FastPotsSettings;
+import lat.vex.motion.core.config.settings.FishingKnockbackSettings;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.config.settings.HitRegSettings;
+import lat.vex.motion.core.config.settings.OffhandSettings;
+import lat.vex.motion.core.config.settings.PotFillSettings;
+import lat.vex.motion.core.config.settings.ProjectileKnockbackSettings;
+import lat.vex.motion.core.config.settings.ReachHandicapSettings;
+import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
+import lat.vex.motion.core.feature.Feature;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -491,7 +491,7 @@ public final class SettingsCatalog {
 
     /**
      * The feature's parsed settings, resolved by the descriptor's OWN identity
-     * {@link me.vexmc.mental.v5.feature.SettingsKey} (the snapshot map is
+     * {@link lat.vex.motion.core.feature.SettingsKey} (the snapshot map is
      * identity-keyed — never construct a fresh key).
      */
     private static <S> S settings(Snapshot snapshot, Feature feature, Class<S> type) {

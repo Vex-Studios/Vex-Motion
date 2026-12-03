@@ -1,19 +1,19 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
 import java.util.Random;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.v5.EntityStates;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.settings.FishingKnockbackSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.SettingsKey;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.core.EntityStates;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.settings.FishingKnockbackSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.SettingsKey;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.FishHook;
@@ -35,7 +35,7 @@ public final class FishingSuite {
 
     @SuppressWarnings("unchecked")
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(new TestCase("fishing: hook hit damages and knocks from the angler", context -> {
             Captors captors = Captors.register(tester);
             FakePlayer rodder = new FakePlayer(tester, mental.scheduling());

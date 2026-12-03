@@ -1,8 +1,8 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
-import me.vexmc.mental.platform.HandStates;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.platform.HandStates;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;

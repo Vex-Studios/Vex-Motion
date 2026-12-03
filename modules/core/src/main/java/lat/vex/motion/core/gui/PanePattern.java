@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.Arrays;
-import me.vexmc.mental.platform.PaneColor;
+import lat.vex.motion.platform.PaneColor;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * The house background pattern — "the Mental frame". Computed, never
+ * The house background pattern — "the house frame". Computed, never
  * hand-placed: accent corners, a light-grey fade beside each corner along every
  * edge, an accent mid-bar on the side columns of tall screens, grey everywhere
  * else. Content tiles are drawn OVER the pattern, so the chrome always reads as

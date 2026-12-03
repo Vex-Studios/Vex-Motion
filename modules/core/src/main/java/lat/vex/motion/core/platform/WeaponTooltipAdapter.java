@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import com.google.common.collect.Multimap;
 import java.lang.reflect.Constructor;
@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
-import me.vexmc.mental.platform.ServerEnvironment;
+import lat.vex.motion.platform.ServerEnvironment;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Server;
@@ -293,7 +293,7 @@ public final class WeaponTooltipAdapter {
         if (materialGetItemAttributes == null) {
             return null;
         }
-        org.bukkit.attribute.Attribute attackSpeed = me.vexmc.mental.platform.Attributes.attackSpeed();
+        org.bukkit.attribute.Attribute attackSpeed = lat.vex.motion.platform.Attributes.attackSpeed();
         if (attackSpeed == null) {
             return null;
         }

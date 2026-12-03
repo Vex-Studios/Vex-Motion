@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
 
 /**
  * The scope-owned registry of pending cosmetic-lightning destroy tasks. Each

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 /**
  * Per-victim heal aggregation and pacing (F4). A pot burst's whole heal ships on

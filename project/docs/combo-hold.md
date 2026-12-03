@@ -178,9 +178,9 @@ sight even if this session never applied it.
 Two Bukkit events (fired on the victim's owning region thread) let plugins react —
 a free scoreboard / stats hook:
 
-- `me.vexmc.mental.api.event.ComboStartEvent` — `getVictim()`, `getAttacker()`,
+- `lat.vex.motion.api.event.ComboStartEvent` — `getVictim()`, `getAttacker()`,
   `getHits()`.
-- `me.vexmc.mental.api.event.ComboEndEvent` — `getVictim()`, `getAttacker()`,
+- `lat.vex.motion.api.event.ComboEndEvent` — `getVictim()`, `getAttacker()`,
   `getReason()` (`EXPIRED` / `RETALIATION` / `GROUNDED` / `BLOWOUT` / `RETIRED` /
   `DISABLED`).
 

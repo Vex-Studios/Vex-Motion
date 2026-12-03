@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
 import java.lang.reflect.Method;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.ServerEnvironment;
+import lat.vex.motion.platform.ServerEnvironment;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

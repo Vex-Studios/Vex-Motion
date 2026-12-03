@@ -1,9 +1,9 @@
-package me.vexmc.mental.kernel.combo;
+package lat.vex.motion.kernel.combo;
 
 import java.util.List;
 import java.util.UUID;
-import me.vexmc.mental.kernel.math.PocketServo;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.math.PocketServo;
+import lat.vex.motion.kernel.model.TickStamp;
 
 /**
  * The combo detector (combo-hold §3.1) — a pure per-victim state machine,

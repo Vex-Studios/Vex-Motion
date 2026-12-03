@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import me.vexmc.mental.v5.feature.pots.HealPotItems.BaseStrategy;
-import me.vexmc.mental.v5.feature.pots.HealPotItems.GlintStrategy;
+import lat.vex.motion.core.feature.pots.HealPotItems.BaseStrategy;
+import lat.vex.motion.core.feature.pots.HealPotItems.GlintStrategy;
 import org.junit.jupiter.api.Test;
 
 /**

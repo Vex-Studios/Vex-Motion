@@ -1,25 +1,25 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
-import me.vexmc.mental.kernel.ledger.MotionLedger;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.EntityStates;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.kernel.ledger.MotionLedger;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.EntityStates;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -51,7 +51,7 @@ public final class KnockbackSuite {
     private KnockbackSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("knockback: plain hit matches engine + tracker delivery", context ->
                         runScenario(mental, tester, context, false)),
@@ -97,7 +97,7 @@ public final class KnockbackSuite {
      * the assertion holds either way.
      */
     private static void runPacketlessMeleeJournalScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -155,7 +155,7 @@ public final class KnockbackSuite {
      * override) is exact.</p>
      */
     private static void runAirborneFloorScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context, String preset)
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context, String preset)
             throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -283,7 +283,7 @@ public final class KnockbackSuite {
     }
 
     /** SHIP entries (a delivered vector) currently in the victim's desk journal. */
-    private static int countShips(MentalPluginV5 mental, FakePlayer victim) {
+    private static int countShips(VexMotionPlugin mental, FakePlayer victim) {
         CombatSession session = mental.sessions().sessionFor(victim.uuid());
         if (session == null) {
             return 0;
@@ -299,7 +299,7 @@ public final class KnockbackSuite {
 
     /** Polls the victim's desk journal for a NEW SHIP beyond {@code shipsBefore} (well past the 2-tick sweep). */
     private static JournalEntry awaitNewShip(
-            TestContext context, MentalPluginV5 mental, FakePlayer victim, int shipsBefore) throws Exception {
+            TestContext context, VexMotionPlugin mental, FakePlayer victim, int shipsBefore) throws Exception {
         for (int round = 0; round < 12; round++) {
             JournalEntry ship = context.sync(() -> {
                 CombatSession session = mental.sessions().sessionFor(victim.uuid());
@@ -328,7 +328,7 @@ public final class KnockbackSuite {
      * The 2.4.4 domain-poisoning regression pin. Every tester {@link FakePlayer} is
      * exactly the pathological case: a real Bukkit player whose inbound packets never
      * reach the parse rim (no PacketEvents user), so it must NEVER own a
-     * {@link me.vexmc.mental.v5.rim.ConnectionDomains} entry. Before the fix, landing
+     * {@link lat.vex.motion.core.rim.ConnectionDomains} entry. Before the fix, landing
      * an accepted SPRINT hit as attacker created one as a side effect of the post-hit
      * sprint-clear obligation ({@code KnockbackUnit.applyAttackerObligations →
      * domainFor}); that spurious domain then permanently stood the session ground
@@ -346,7 +346,7 @@ public final class KnockbackSuite {
      * fake cannot be flown, so the matrix pins the mechanism, not the flight.</p>
      */
     private static void runDomainPoisonScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -408,7 +408,7 @@ public final class KnockbackSuite {
     }
 
     private static void runScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context, boolean sprinting)
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context, boolean sprinting)
             throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
@@ -479,7 +479,7 @@ public final class KnockbackSuite {
      * one-tick-later decay candidate absorbs any scheduling slack).
      */
     private static void runComboScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -583,7 +583,7 @@ public final class KnockbackSuite {
     }
 
     /** The knockback profile governing the victim's world (the v5 snapshot resolution). */
-    static KnockbackProfile profileFor(MentalPluginV5 mental, FakePlayer victim) {
+    static KnockbackProfile profileFor(VexMotionPlugin mental, FakePlayer victim) {
         return mental.snapshot().profileFor(victim.player().getWorld().getName());
     }
 

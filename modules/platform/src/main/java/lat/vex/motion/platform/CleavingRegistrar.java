@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -69,7 +69,7 @@ import org.jetbrains.annotations.Nullable;
 public final class CleavingRegistrar {
 
     /** The keys a Cleaving enchant may be registered under — the injected one first, then a vanilla-namespaced datapack fallback. */
-    private static final String INJECTED_NAMESPACE = "mental";
+    private static final String INJECTED_NAMESPACE = "vexmotion";
     private static final String CLEAVING_KEY = "cleaving";
 
     /** Mojang-mapped {@code MappedRegistry.frozen} spellings across the modern range (guarded scan). */
@@ -343,7 +343,7 @@ public final class CleavingRegistrar {
     }
 
     /**
-     * The Mojang-mapped {@code ResourceKey<Enchantment>} for {@code mental:cleaving},
+     * The Mojang-mapped {@code ResourceKey<Enchantment>} for {@code vexmotion:cleaving},
      * or {@code null} on any miss. The location class is {@code ResourceLocation}
      * through 1.21.x and {@code Identifier} on the year scheme (26.x) — both carry
      * the same {@code fromNamespaceAndPath} factory and {@code ResourceKey.create}

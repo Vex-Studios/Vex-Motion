@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
@@ -8,9 +8,9 @@ import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityVelocity;
 import java.util.UUID;
-import me.vexmc.mental.kernel.delivery.ValvePayload;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.v5.VelocityValve;
+import lat.vex.motion.kernel.delivery.ValvePayload;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.core.VelocityValve;
 
 /**
  * The outbound velocity valve (spec §3.5) — the PacketEvents-independent

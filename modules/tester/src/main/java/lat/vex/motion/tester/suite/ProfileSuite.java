@@ -1,29 +1,29 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import me.vexmc.mental.api.event.KnockbackProfileChangeEvent;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.math.PaceScale;
-import me.vexmc.mental.kernel.ledger.MotionLedger;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.EntityStates;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.manage.Management;
-import me.vexmc.mental.v5.preset.PresetCatalog;
-import me.vexmc.mental.v5.preset.PresetKind;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.api.event.KnockbackProfileChangeEvent;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.math.PaceScale;
+import lat.vex.motion.kernel.ledger.MotionLedger;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.EntityStates;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.manage.Management;
+import lat.vex.motion.core.preset.PresetCatalog;
+import lat.vex.motion.core.preset.PresetKind;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -61,7 +61,7 @@ public final class ProfileSuite {
     private ProfileSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("profile: selecting kohi globally reroutes the next hit", context ->
                         runKohiScenario(mental, tester, context)),
@@ -106,7 +106,7 @@ public final class ProfileSuite {
      * version. modern-vanilla/uplift deliver IMMEDIATE (no wire decay).
      */
     private static void runModernScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context,
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context,
             String preset, boolean sprinting, double expectedHorizontal, double expectedVertical)
             throws Exception {
         Captors captors = Captors.register(tester);
@@ -175,7 +175,7 @@ public final class ProfileSuite {
 
     /** A hit under a global kohi selection must equal kohi math, not the legacy default. */
     private static void runKohiScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -234,7 +234,7 @@ public final class ProfileSuite {
      * in the vertical term.
      */
     private static void runMmcScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -295,7 +295,7 @@ public final class ProfileSuite {
      * the superseded recreation (base 0.3535 == cap) couldn't show.
      */
     private static void runLunarScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -350,7 +350,7 @@ public final class ProfileSuite {
      * transition (a re-select of the active profile is a no-op success).
      */
     private static void runGlobalApiScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         List<String> transitions = new CopyOnWriteArrayList<>();
         Listener probe = new Listener() {
             @EventHandler
@@ -424,7 +424,7 @@ public final class ProfileSuite {
      * factor 1.0), so this isolates the pace factor from all other geometry.
      */
     private static void runPaceScaleScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -500,7 +500,7 @@ public final class ProfileSuite {
      * stamp is byte-identical to the base-speed stamp. Proves the era-exact no-op.
      */
     private static void runPaceOffScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -572,7 +572,7 @@ public final class ProfileSuite {
      * carried residual. Delivered end to end through the live ledger + capture.
      */
     private static void runPaceComboScenario(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -690,7 +690,7 @@ public final class ProfileSuite {
      * byte-identical era stamp — regardless of the verdict.
      */
     private static void runStanceMismatchBaseSpeed(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -727,7 +727,7 @@ public final class ProfileSuite {
      * {@code 1.6^0.95 ≈ 1.563}.
      */
     private static void runStanceMismatchSpeedThree(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         try {
@@ -763,7 +763,7 @@ public final class ProfileSuite {
      * mismatch depends on it, so its absence is a staging gap, not a regression.
      */
     private static Double stanceMismatchFactor(
-            MentalPluginV5 mental, TestContext context, FakePlayer attacker, FakePlayer victim,
+            VexMotionPlugin mental, TestContext context, FakePlayer attacker, FakePlayer victim,
             boolean speedThree) throws Exception {
         int[] shipsBefore = new int[1];
         Boolean armed = context.sync(() -> {
@@ -809,7 +809,7 @@ public final class ProfileSuite {
     }
 
     /** SHIP entries (a delivered vector) currently in the victim's desk journal. */
-    private static int countShips(MentalPluginV5 mental, FakePlayer victim) {
+    private static int countShips(VexMotionPlugin mental, FakePlayer victim) {
         CombatSession session = mental.sessions().sessionFor(victim.uuid());
         if (session == null) {
             return 0;
@@ -825,7 +825,7 @@ public final class ProfileSuite {
 
     /** Polls the victim's desk journal for a NEW SHIP beyond {@code shipsBefore}. */
     private static JournalEntry awaitNewShip(
-            TestContext context, MentalPluginV5 mental, FakePlayer victim, int shipsBefore) throws Exception {
+            TestContext context, VexMotionPlugin mental, FakePlayer victim, int shipsBefore) throws Exception {
         for (int round = 0; round < 12; round++) {
             JournalEntry ship = context.sync(() -> {
                 CombatSession session = mental.sessions().sessionFor(victim.uuid());
@@ -879,7 +879,7 @@ public final class ProfileSuite {
     }
 
     private static void teardown(
-            TestContext context, MentalPluginV5 mental, FakePlayer attacker, FakePlayer victim,
+            TestContext context, VexMotionPlugin mental, FakePlayer attacker, FakePlayer victim,
             Captors captors) throws Exception {
         context.syncRun(() -> {
             mental.management().setGlobalProfile(DEFAULT_PROFILE);
@@ -891,7 +891,7 @@ public final class ProfileSuite {
         }
     }
 
-    private static KnockbackProfile profileFor(MentalPluginV5 mental, FakePlayer victim) {
+    private static KnockbackProfile profileFor(VexMotionPlugin mental, FakePlayer victim) {
         return mental.snapshot().profileFor(victim.player().getWorld().getName());
     }
 }

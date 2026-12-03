@@ -1,4 +1,4 @@
-package me.vexmc.mental.api.event;
+package lat.vex.motion.api.event;
 
 import java.util.UUID;
 import org.bukkit.entity.LivingEntity;

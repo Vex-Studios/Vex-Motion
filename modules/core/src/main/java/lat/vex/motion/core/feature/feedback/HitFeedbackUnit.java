@@ -1,16 +1,16 @@
-package me.vexmc.mental.v5.feature.feedback;
+package lat.vex.motion.core.feature.feedback;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import java.util.logging.Logger;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.HitFeedbackSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.HitFeedbackSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
 
 /**
  * Assembles {@code hit-feedback}: the EDBEE MONITOR emitter ({@code scope.listen})

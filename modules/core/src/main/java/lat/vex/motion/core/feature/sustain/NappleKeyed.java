@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
-import me.vexmc.mental.platform.Recipes;
+import lat.vex.motion.platform.Recipes;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;

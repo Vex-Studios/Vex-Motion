@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * The input-driven dynamic chase (servo dynamic-chase spec, 2026-07-07): the axis

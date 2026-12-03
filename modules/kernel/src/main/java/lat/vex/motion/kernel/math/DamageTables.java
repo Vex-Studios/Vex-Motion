@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 /**
  * 1.7.10 damage for the fast path, in the 1.7.10 order: weapon damage,

@@ -1,23 +1,23 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
 import java.util.UUID;
-import me.vexmc.mental.kernel.wire.PositionRing;
-import me.vexmc.mental.platform.CommandMaps;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.settings.FastPotsSettings;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.SettingsKey;
-import me.vexmc.mental.v5.feature.pots.EconomyPort;
-import me.vexmc.mental.v5.feature.pots.FastPotsUnit;
-import me.vexmc.mental.v5.feature.pots.HealPotItems;
-import me.vexmc.mental.v5.feature.pots.PotFiller;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.kernel.wire.PositionRing;
+import lat.vex.motion.platform.CommandMaps;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.settings.FastPotsSettings;
+import lat.vex.motion.core.config.settings.PotFillSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.SettingsKey;
+import lat.vex.motion.core.feature.pots.EconomyPort;
+import lat.vex.motion.core.feature.pots.FastPotsUnit;
+import lat.vex.motion.core.feature.pots.HealPotItems;
+import lat.vex.motion.core.feature.pots.PotFiller;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -63,7 +63,7 @@ public final class PotsSuite {
     private PotsSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("pots: both modules off — /potfill absent and steep throws untouched",
                         context -> zeroTouch(mental, tester, context)),
@@ -86,7 +86,7 @@ public final class PotsSuite {
     /* ------------------------------- 1. zero-touch ------------------------------ */
 
     private static void zeroTouch(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer thrower = new FakePlayer(tester, mental.scheduling());
         try {
             setModule(context, Feature.POT_FILL, false);
@@ -118,7 +118,7 @@ public final class PotsSuite {
 
     /* --------------------------- 2. command registration ------------------------ */
 
-    private static void commandRegistration(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void commandRegistration(VexMotionPlugin mental, TestContext context) throws Exception {
         try {
             setModule(context, Feature.POT_FILL, true);
             context.expect(mental.featureActive(Feature.POT_FILL), "pot-fill failed to enable");
@@ -140,7 +140,7 @@ public final class PotsSuite {
     /* ---------------------------- 3. permission refusal ------------------------- */
 
     private static void refusedWithoutPermission(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer player = new FakePlayer(tester, mental.scheduling());
         try {
             setModule(context, Feature.POT_FILL, true);
@@ -164,7 +164,7 @@ public final class PotsSuite {
     /* ------------------------------- 4. free fill ------------------------------- */
 
     private static void fillsEmptySlots(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         HealPotItems items = new HealPotItems();
         if (!items.available()) {
             context.note("heal potion not constructible on this server (" + items.describe() + ") — skipping fill");
@@ -218,7 +218,7 @@ public final class PotsSuite {
     /* ----------------------- 5. stubbed-economy partial fill -------------------- */
 
     private static void economyPartialFill(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         HealPotItems items = new HealPotItems();
         if (!items.available()) {
             context.note("heal potion not constructible on this server — skipping economy fill");
@@ -265,7 +265,7 @@ public final class PotsSuite {
     /* ------------------------------ 6. fast-pot redirect ------------------------ */
 
     private static void fastPotRedirected(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer thrower = new FakePlayer(tester, mental.scheduling());
         try {
             setModule(context, Feature.FAST_POTS, true);
@@ -323,7 +323,7 @@ public final class PotsSuite {
      * assert {@link FastPotsUnit#throwerVelocity} returns the RING delta.
      */
     private static void fastPotVelocityFromRing(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer thrower = new FakePlayer(tester, mental.scheduling());
         try {
             context.syncRun(() -> {
@@ -357,7 +357,7 @@ public final class PotsSuite {
     /* ------------------------- 7. fast-pot leave-alone cases -------------------- */
 
     private static void fastPotUntouched(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer thrower = new FakePlayer(tester, mental.scheduling());
         try {
             setModule(context, Feature.FAST_POTS, true);
@@ -431,7 +431,7 @@ public final class PotsSuite {
      * {@code [expected, applied]}.
      */
     private static @Nullable Object[] throwSplashObserving(
-            MentalPluginV5 mental, TestContext context, FakePlayer thrower, float pitch,
+            VexMotionPlugin mental, TestContext context, FakePlayer thrower, float pitch,
             @Nullable ItemStack potionItem, Vector launch, FastPotsSettings settings) throws Exception {
         return context.sync(() -> {
             ThrownPotion potion = stagePotion(thrower, pitch, potionItem, launch);
@@ -534,14 +534,14 @@ public final class PotsSuite {
     }
 
     @SuppressWarnings("unchecked")
-    private static FastPotsSettings fastPotsSettings(MentalPluginV5 mental) {
+    private static FastPotsSettings fastPotsSettings(VexMotionPlugin mental) {
         return mental.snapshot().settings(
                 (SettingsKey<FastPotsSettings>) Feature.FAST_POTS.settingsKey());
     }
 
     /** Toggles a module through the real management seam and waits for convergence. */
     private static void setModule(TestContext context, Feature feature, boolean enabled) throws Exception {
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 /**
  * The Combat Test 8c Sweeping-Edge ratio (CT8c decompile, spec §2.3) —

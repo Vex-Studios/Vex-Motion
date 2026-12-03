@@ -1,22 +1,22 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.delivery.DeliveryDesk;
-import me.vexmc.mental.kernel.delivery.Directive;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitId;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.v5.rim.BurstSender.Outcome;
+import lat.vex.motion.kernel.delivery.DeliveryDesk;
+import lat.vex.motion.kernel.delivery.Directive;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitId;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.core.rim.BurstSender.Outcome;
 import org.junit.jupiter.api.Test;
 
 /**

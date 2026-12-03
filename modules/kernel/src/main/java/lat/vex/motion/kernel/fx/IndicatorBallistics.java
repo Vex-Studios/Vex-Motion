@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.fx;
+package lat.vex.motion.kernel.fx;
 
 /**
  * The indicator's pop-off flight: an item-drop-like arc — up for a few ticks,

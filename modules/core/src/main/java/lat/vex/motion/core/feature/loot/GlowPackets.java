@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.loot;
+package lat.vex.motion.core.feature.loot;
 
 import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityDataTypes;
@@ -11,7 +11,7 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTe
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTeams.ScoreBoardTeamInfo;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTeams.TeamMode;
 import java.util.List;
-import me.vexmc.mental.v5.config.settings.DropProtectionSettings.GlowColor;
+import lat.vex.motion.core.config.settings.DropProtectionSettings.GlowColor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
@@ -40,7 +40,7 @@ public final class GlowPackets {
 
     /** The fixed per-colour team name (distinct so a colour change is a distinct team). */
     static String teamName(GlowColor color) {
-        return color == GlowColor.YELLOW ? "mental_loot_y" : "mental_loot_g";
+        return color == GlowColor.YELLOW ? "vexmotion_loot_y" : "vexmotion_loot_g";
     }
 
     /** The named team colour that tints the glow. */

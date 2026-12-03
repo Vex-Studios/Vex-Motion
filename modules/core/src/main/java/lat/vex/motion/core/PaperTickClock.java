@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import java.util.function.IntSupplier;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * The Paper {@link TickClock}: wraps an {@link IntSupplier} — in production

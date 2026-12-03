@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester.fake;
+package lat.vex.motion.tester.fake;
 
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
@@ -23,8 +23,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -533,7 +533,7 @@ public final class FakePlayer {
             @SuppressWarnings("deprecation") // legacy ctor works across the whole supported range
             AsyncPlayerPreLoginEvent event = new AsyncPlayerPreLoginEvent(name, address, uuid);
             Thread async = new Thread(() -> Bukkit.getPluginManager().callEvent(event),
-                    "mental-test-prelogin");
+                    "vexmotion-test-prelogin");
             async.start();
             async.join(5000L);
         } catch (Exception failure) {
@@ -771,7 +771,7 @@ public final class FakePlayer {
      */
     private EmbeddedChannel newVoidOutboundChannel() {
         EmbeddedChannel channel = new EmbeddedChannel(new ChannelInboundHandlerAdapter());
-        channel.pipeline().addFirst("mental-void-outbound", new ChannelOutboundHandlerAdapter() {
+        channel.pipeline().addFirst("vexmotion-void-outbound", new ChannelOutboundHandlerAdapter() {
             @Override
             public void write(ChannelHandlerContext context, Object message, ChannelPromise promise) {
                 ReferenceCountUtil.release(message);

@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
-import me.vexmc.mental.v5.config.ReelInPolicy;
+import lat.vex.motion.core.config.ReelInPolicy;
 
 /**
  * The fishing-knockback feature's tunables, ported field-for-field (minus the

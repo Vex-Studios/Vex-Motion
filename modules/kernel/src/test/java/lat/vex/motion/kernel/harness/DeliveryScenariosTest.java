@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.harness;
+package lat.vex.motion.kernel.harness;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -6,14 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
-import me.vexmc.mental.kernel.delivery.Directive;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.math.MotionMath;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.TickStamp;
+import lat.vex.motion.kernel.delivery.Directive;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.math.MotionMath;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.TickStamp;
 import org.junit.jupiter.api.Test;
 
 /**

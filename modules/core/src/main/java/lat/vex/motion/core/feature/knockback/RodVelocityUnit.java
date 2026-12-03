@@ -1,16 +1,16 @@
-package me.vexmc.mental.v5.feature.knockback;
+package lat.vex.motion.core.feature.knockback;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.TaskHandle;
-import me.vexmc.mental.kernel.math.RodLaunchMath;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.v5.Vectors;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.TaskHandle;
+import lat.vex.motion.kernel.math.RodLaunchMath;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.core.Vectors;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.Location;
 import org.bukkit.entity.FishHook;
 import org.bukkit.event.EventHandler;

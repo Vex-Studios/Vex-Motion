@@ -1,9 +1,9 @@
-package me.vexmc.mental.kernel.wire;
+package lat.vex.motion.kernel.wire;
 
-import static me.vexmc.mental.kernel.wire.FeedbackPlan.Step.BUNDLE_CLOSE;
-import static me.vexmc.mental.kernel.wire.FeedbackPlan.Step.BUNDLE_OPEN;
-import static me.vexmc.mental.kernel.wire.FeedbackPlan.Step.HURT;
-import static me.vexmc.mental.kernel.wire.FeedbackPlan.Step.VELOCITY;
+import static lat.vex.motion.kernel.wire.FeedbackPlan.Step.BUNDLE_CLOSE;
+import static lat.vex.motion.kernel.wire.FeedbackPlan.Step.BUNDLE_OPEN;
+import static lat.vex.motion.kernel.wire.FeedbackPlan.Step.HURT;
+import static lat.vex.motion.kernel.wire.FeedbackPlan.Step.VELOCITY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

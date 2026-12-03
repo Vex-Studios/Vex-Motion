@@ -1,4 +1,4 @@
-package me.vexmc.mental.tester.fake;
+package lat.vex.motion.tester.fake;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;

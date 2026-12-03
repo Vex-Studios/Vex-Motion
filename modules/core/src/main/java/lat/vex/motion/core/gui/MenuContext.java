@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.manage.Management;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.manage.Management;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
  * sections), never the human YAML.</p>
  */
 public record MenuContext(
-        @NotNull MentalPluginV5 plugin, @NotNull Management management, @NotNull ChatPrompt chatPrompt) {
+        @NotNull VexMotionPlugin plugin, @NotNull Management management, @NotNull ChatPrompt chatPrompt) {
 
     /** The region-correct scheduling surface menus dispatch their inventory work on. */
     public @NotNull Scheduling scheduling() {

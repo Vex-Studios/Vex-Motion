@@ -1,7 +1,7 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
 import java.util.function.DoubleSupplier;
-import me.vexmc.mental.kernel.math.Ct8cRegenMath;
+import lat.vex.motion.kernel.math.Ct8cRegenMath;
 import org.jetbrains.annotations.NotNull;
 
 /**

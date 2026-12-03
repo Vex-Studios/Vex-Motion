@@ -1,12 +1,12 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import me.vexmc.mental.kernel.math.Ct8cTables;
-import me.vexmc.mental.kernel.math.Ct8cTables.Tier;
-import me.vexmc.mental.kernel.math.Ct8cTables.WeaponClass;
-import me.vexmc.mental.v5.config.settings.WeaponSpeedSettings;
-import me.vexmc.mental.v5.feature.cadence.Ct8cWeapons.Kind;
+import lat.vex.motion.kernel.math.Ct8cTables;
+import lat.vex.motion.kernel.math.Ct8cTables.Tier;
+import lat.vex.motion.kernel.math.Ct8cTables.WeaponClass;
+import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
+import lat.vex.motion.core.feature.cadence.Ct8cWeapons.Kind;
 import org.junit.jupiter.api.Test;
 
 /**

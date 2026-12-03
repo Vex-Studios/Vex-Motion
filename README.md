@@ -283,7 +283,7 @@ players' motion; gameplay is unaffected.
 Modules: `api` (public surface) · `kernel` (pure-JDK combat model) · `platform` (Bukkit seam)
 · `core` (the plugin) · `compat-folia` · `tester` (live-server harness).
 
-The **public API**, `dev.battleclient:battlemotion-api` (generation 3), covers combo lifecycle events, an
+The **public API**, `lat.vex:vexmotion-api` (package `lat.vex.motion.api`), covers combo lifecycle events, an
 authoritative combat-state query service, capability discovery, knockback outcome control,
 and temporary per-(victim, attacker) hit-timing overrides, which let a companion plugin
 re-price a victim's hurt window for one attacker inside VexMotion's own timing (see
@@ -308,8 +308,8 @@ VexMotion is a fork of **[Mental](https://github.com/owengregson/Mental)** by
 knockback engine and hit-registration work are Owen's; his copyright and license are
 kept in [`LICENSE`](LICENSE). Third-party components are listed in
 [`project/THIRD-PARTY-NOTICES.md`](project/THIRD-PARTY-NOTICES.md) and the fork notice in
-[`NOTICE`](NOTICE). Plugin package names (`me.vexmc.mental…`) are kept as upstream's so
-upstream fixes stay easy to merge.
+[`NOTICE`](NOTICE). The code lives under `lat.vex.motion` (upstream Mental used
+`me.vexmc.mental`).
 
 Licensed [MIT](LICENSE) · third-party notices [here](project/THIRD-PARTY-NOTICES.md) · anonymous
 no usage metrics are sent (the bStats hook is disabled until VexMotion registers its own id).

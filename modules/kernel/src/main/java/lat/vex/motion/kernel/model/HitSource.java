@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 /**
  * Typed provenance minted at a hit's origin — B6's answer to "what caused

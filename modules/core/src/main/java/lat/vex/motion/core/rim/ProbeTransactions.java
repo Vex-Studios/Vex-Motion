@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
-import me.vexmc.mental.kernel.wire.LatencyModel;
+import lat.vex.motion.kernel.wire.LatencyModel;
 
 /**
  * The window-confirmation probe's action-number namespace and its mapping to the

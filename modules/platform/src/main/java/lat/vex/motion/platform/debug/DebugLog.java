@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform.debug;
+package lat.vex.motion.platform.debug;
 
 import java.util.EnumSet;
 import java.util.List;

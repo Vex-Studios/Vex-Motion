@@ -1,17 +1,17 @@
-package me.vexmc.mental.kernel.delivery;
+package lat.vex.motion.kernel.delivery;
 
 import java.util.ArrayDeque;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
-import me.vexmc.mental.kernel.delivery.HitTransaction.State;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitId;
-import me.vexmc.mental.kernel.model.JournalEntry;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.delivery.HitTransaction.State;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitId;
+import lat.vex.motion.kernel.model.JournalEntry;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * One victim's delivery decisions (spec §3.4–§3.6). Single-writer (the victim's
@@ -141,7 +141,7 @@ public final class DeliveryDesk {
     }
 
     /** The pending decision's compute-once context (attacker, hit id, source), or null. */
-    public me.vexmc.mental.kernel.model.HitContext pendingContext() {
+    public lat.vex.motion.kernel.model.HitContext pendingContext() {
         return pending == null ? null : pending.context();
     }
 
@@ -257,7 +257,7 @@ public final class DeliveryDesk {
      * Session-tick sweep. A still-awaiting (LIVE) transaction is DROPPED only once
      * it is at least TWO ticks older than {@code now}: the one-tick margin absorbs
      * Folia's counter/region phase skew of ±1 (F6). The sweep and the deferred
-     * damage task read the same {@link me.vexmc.mental.kernel.port.TickClock}, but a
+     * damage task read the same {@link lat.vex.motion.kernel.port.TickClock}, but a
      * region-vs-global counter can be a tick apart, so an age-1 drop could race the
      * velocity event and ship vanilla's vector plus a doubled wire. An
      * already-RESOLVED-but-unrecorded pending (e.g. retracted by the retire path)

@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import org.bukkit.GameRule;
 import org.bukkit.World;

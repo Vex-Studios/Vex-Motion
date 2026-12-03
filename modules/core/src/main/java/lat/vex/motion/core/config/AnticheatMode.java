@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 /**
  * How Mental coexists with movement-prediction anticheats (frozen from the

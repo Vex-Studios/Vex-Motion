@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5.config.settings;
+package lat.vex.motion.core.config.settings;
 
-import me.vexmc.mental.kernel.combo.ComboRules;
-import me.vexmc.mental.kernel.math.PocketServoConfig;
-import me.vexmc.mental.kernel.math.TargetMode;
+import lat.vex.motion.kernel.combo.ComboRules;
+import lat.vex.motion.kernel.math.PocketServoConfig;
+import lat.vex.motion.kernel.math.TargetMode;
 
 /**
  * The combo-hold module's tunables (combo-hold §4/§3.2b; the 2.4.5 answer-denial

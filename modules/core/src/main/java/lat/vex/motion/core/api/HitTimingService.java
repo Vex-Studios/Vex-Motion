@@ -1,15 +1,15 @@
-package me.vexmc.mental.v5.api;
+package lat.vex.motion.core.api;
 
 import java.util.UUID;
 import java.util.function.Supplier;
-import me.vexmc.mental.api.timing.HitTimingOverrides;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.timing.OverrideTable;
-import me.vexmc.mental.kernel.timing.WindowPricing;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.damage.IframeWindowGuard;
+import lat.vex.motion.api.timing.HitTimingOverrides;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.timing.OverrideTable;
+import lat.vex.motion.kernel.timing.WindowPricing;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.damage.IframeWindowGuard;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

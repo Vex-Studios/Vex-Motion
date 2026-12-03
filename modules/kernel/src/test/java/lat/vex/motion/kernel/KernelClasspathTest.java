@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel;
+package lat.vex.motion.kernel;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;

@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.rim;
+package lat.vex.motion.core.rim;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.wire.GroundFsm;
-import me.vexmc.mental.kernel.wire.InputLedger;
-import me.vexmc.mental.kernel.wire.ResetModelWire;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.wire.GroundFsm;
+import lat.vex.motion.kernel.wire.InputLedger;
+import lat.vex.motion.kernel.wire.ResetModelWire;
 
 /**
  * The D1 connection domain (spec §2): per-player {@link InputLedger} +

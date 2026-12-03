@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.text;
+package lat.vex.motion.core.text;
 
 import java.lang.reflect.Method;
 import org.bukkit.Bukkit;

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.v5.feature.Registrar;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.platform.WeaponTooltipAdapter;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.core.feature.Registrar;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.platform.WeaponTooltipAdapter;
 import org.junit.jupiter.api.Test;
 
 /**

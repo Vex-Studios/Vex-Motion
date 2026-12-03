@@ -365,7 +365,7 @@ every file; a default pointing at a profile that vanished falls back to
 ### API
 
 ```java
-MentalApi mental = Mental.get();
+VexMotionApi mental = VexMotion.get();
 mental.setKnockbackProfile("kohi");            // server-wide; validated, returns false if unknown
 String active = mental.knockbackProfile();      // the server-wide default
 Set<String> available = mental.knockbackProfiles();

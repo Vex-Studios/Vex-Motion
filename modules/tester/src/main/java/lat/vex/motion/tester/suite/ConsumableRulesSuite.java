@@ -1,15 +1,15 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.platform.Cooldowns;
-import me.vexmc.mental.platform.PotionEffects;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
+import lat.vex.motion.platform.Cooldowns;
+import lat.vex.motion.platform.PotionEffects;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
  * The four standalone "old rules" consumable modules — {@code old-golden-apples},
  * {@code disable-enderpearl-cooldown}, {@code old-potion-durations}, and
  * {@code old-player-regen} — restore pre-1.9 item/regen behaviour with nothing
- * but the Bukkit API plus {@link me.vexmc.mental.platform.Scheduling}.
+ * but the Bukkit API plus {@link lat.vex.motion.platform.Scheduling}.
  * Each scenario enables exactly one module through the real command path,
  * exercises it on a live server, asserts the decompile-cited era value, and
  * always toggles the module back off + cleans up its actors.
@@ -59,7 +59,7 @@ public final class ConsumableRulesSuite {
     private ConsumableRulesSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("rules: old-golden-apples applies the 1.8 notch-apple effects", context ->
                         runGoldenApples(mental, tester, context)),
@@ -76,7 +76,7 @@ public final class ConsumableRulesSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runGoldenApples(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer eater = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -174,7 +174,7 @@ public final class ConsumableRulesSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runEnderPearlCooldown(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         // The item-cooldown API (getCooldown/setCooldown) floors at 1.11.2: vanilla <=1.10 has no
         // ender-pearl throw cooldown at all, so there is nothing for the module to clear and the era state
         // it restores is already native. Skip loudly rather than call an absent accessor (the module itself
@@ -265,7 +265,7 @@ public final class ConsumableRulesSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runPotionDurations(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer drinker = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -345,7 +345,7 @@ public final class ConsumableRulesSuite {
     /* ------------------------------------------------------------------ */
 
     private static void runPlayerRegen(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer hurt = new FakePlayer(tester, mental.scheduling());
 
         try {
@@ -512,12 +512,12 @@ public final class ConsumableRulesSuite {
     private static void toggleModule(TestContext context, String id, boolean enabled) throws Exception {
         Feature feature = Feature.byModuleId(id)
                 .orElseThrow(() -> new AssertionError("unknown module id '" + id + "'"));
-        context.syncRun(() -> ((MentalPluginV5) Bukkit.getPluginManager().getPlugin("VexMotion"))
+        context.syncRun(() -> ((VexMotionPlugin) Bukkit.getPluginManager().getPlugin("VexMotion"))
                 .management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }
 
-    private static boolean moduleActive(MentalPluginV5 mental, String id) {
+    private static boolean moduleActive(VexMotionPlugin mental, String id) {
         return Feature.byModuleId(id).map(mental::featureActive).orElse(false);
     }
 }

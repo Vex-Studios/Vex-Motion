@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.io.IOException;
 import java.nio.file.FileVisitResult;

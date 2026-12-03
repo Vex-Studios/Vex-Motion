@@ -1,27 +1,27 @@
-package me.vexmc.mental.v5.api;
+package lat.vex.motion.core.api;
 
 import java.util.UUID;
-import me.vexmc.mental.api.ComboView;
-import me.vexmc.mental.api.MentalCombat;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.v5.feature.combo.ComboViewBook;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.api.ComboView;
+import lat.vex.motion.api.VexMotionCombat;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.core.feature.combo.ComboViewBook;
+import lat.vex.motion.core.session.SessionService;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * The gen-3 {@link MentalCombat} implementation. Held handles degrade to the
+ * The gen-3 {@link VexMotionCombat} implementation. Held handles degrade to the
  * NONE/false shapes the moment combo detection stops (module toggle-off or
  * plugin disable) — never an exception, never stale ACTIVE state (§4).
  */
-public final class MentalCombatService implements MentalCombat {
+public final class VexMotionCombatService implements VexMotionCombat {
 
     private final SessionService sessions;
     private final ComboViewBook views;
     private final TickClock clock;
 
-    public MentalCombatService(SessionService sessions, ComboViewBook views, TickClock clock) {
+    public VexMotionCombatService(SessionService sessions, ComboViewBook views, TickClock clock) {
         this.sessions = sessions;
         this.views = views;
         this.clock = clock;

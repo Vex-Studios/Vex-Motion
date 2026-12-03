@@ -1,8 +1,8 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
 
 /**
  * One player's frozen per-tick snapshot — the ONLY thing netty-realm code may
@@ -33,7 +33,7 @@ public record PlayerView(UUID id, int entityId, TickStamp at,
      * enchant freeze, with NO measured vertical velocity — {@code measuredVy}
      * defaults to {@link Double#NaN}, the "no fresh measurement" sentinel the
      * measured-reality clamp reads as a strict no-op ({@link
-     * me.vexmc.mental.kernel.math.MeasuredReality#clampVy}). The published field is
+     * lat.vex.motion.kernel.math.MeasuredReality#clampVy}). The published field is
      * the victim's per-tick position Δy, frozen at the SAME publish as the ledger
      * residual and the measuredVx/Vz drift signal, so the capture seams bound the
      * ledger's runaway free-fall by the real hover. A view built without it (every

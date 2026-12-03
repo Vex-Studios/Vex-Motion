@@ -1,9 +1,9 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.profile.PaceScaling;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.profile.PaceScaling;
 import org.junit.jupiter.api.Test;
 
 /**

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 /**
  * What reeling in a hooked entity does (frozen from the retired

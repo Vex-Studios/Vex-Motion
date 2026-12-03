@@ -1,16 +1,16 @@
-package me.vexmc.mental.kernel.math;
+package lat.vex.motion.kernel.math;
 
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.profile.ModernKnockback;
-import me.vexmc.mental.kernel.profile.PaceScaling;
-import me.vexmc.mental.kernel.profile.ResistancePolicy;
-import me.vexmc.mental.kernel.profile.VerticalMode;
-import me.vexmc.mental.kernel.profile.VerticalShape;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.ModernKnockback;
+import lat.vex.motion.kernel.profile.PaceScaling;
+import lat.vex.motion.kernel.profile.ResistancePolicy;
+import lat.vex.motion.kernel.profile.VerticalMode;
+import lat.vex.motion.kernel.profile.VerticalShape;
 
 /**
  * Pure knockback math, parameterized by a {@link KnockbackProfile}. With the

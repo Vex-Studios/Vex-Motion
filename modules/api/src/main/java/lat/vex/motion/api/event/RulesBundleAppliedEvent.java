@@ -1,4 +1,4 @@
-package me.vexmc.mental.api.event;
+package lat.vex.motion.api.event;
 
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;

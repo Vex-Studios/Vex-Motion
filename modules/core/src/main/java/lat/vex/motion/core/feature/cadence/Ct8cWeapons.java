@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.feature.cadence;
+package lat.vex.motion.core.feature.cadence;
 
-import me.vexmc.mental.kernel.math.Ct8cTables;
-import me.vexmc.mental.kernel.math.Ct8cTables.Tier;
-import me.vexmc.mental.kernel.math.Ct8cTables.WeaponClass;
-import me.vexmc.mental.v5.config.settings.WeaponSpeedSettings;
+import lat.vex.motion.kernel.math.Ct8cTables;
+import lat.vex.motion.kernel.math.Ct8cTables.Tier;
+import lat.vex.motion.kernel.math.Ct8cTables.WeaponClass;
+import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
 
 /**
  * Pure classification of a held Bukkit item — by its {@code Material} NAME, so

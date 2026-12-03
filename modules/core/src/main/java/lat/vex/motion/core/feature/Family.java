@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 /**
  * The dashboard grouping a feature belongs to — the navigation axis the GUI

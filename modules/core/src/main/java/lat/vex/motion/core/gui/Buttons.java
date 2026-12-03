@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.platform.MenuMaterials;
-import me.vexmc.mental.v5.preset.PresetCatalog;
-import me.vexmc.mental.v5.text.Brand;
+import lat.vex.motion.platform.MenuMaterials;
+import lat.vex.motion.core.preset.PresetCatalog;
+import lat.vex.motion.core.text.Brand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;

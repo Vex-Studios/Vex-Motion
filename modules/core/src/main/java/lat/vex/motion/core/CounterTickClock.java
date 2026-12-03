@@ -1,8 +1,8 @@
-package me.vexmc.mental.v5;
+package lat.vex.motion.core;
 
 import java.util.concurrent.atomic.AtomicInteger;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
 
 /**
  * The Folia {@link TickClock}: a counter a global-region 1-tick task advances

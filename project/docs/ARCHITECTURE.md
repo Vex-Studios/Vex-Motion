@@ -3,7 +3,7 @@
 Latency-compensated 1.7.10 combat for Paper 1.9.4 → 26.x (+ Folia).
 
 VexMotion is a fork of [Mental](https://github.com/owengregson/Mental) by Owen
-Gregson (MIT). Java package names (`me.vexmc.mental…`) and relocation prefixes are
+Gregson (MIT). Java package names (`lat.vex.motion…`) and relocation prefixes are
 intentionally kept as in upstream so upstream fixes stay easy to merge.
 
 ## Modules
@@ -40,7 +40,7 @@ Classloading down to Java 8 is an **artifact-level** fork (no source touched):
 `core` and `tester` each ship ONE **Multi-Release mega-jar** — `shadowJar` →
 jvmdg `DowngradeJar` (class-v52 base + `multiReleaseOriginal` original v61 under
 `META-INF/versions/17`) → `ShadeJar` (distinct per-plugin runtime prefixes,
-`me/vexmc/mental/lib/jvmdg` vs `…/tester/lib/jvmdg`) → the canonical jar
+`lat/vex/motion/lib/jvmdg` vs `…/tester/lib/jvmdg`) → the canonical jar
 (`VexMotion-<version>.jar`).
 
 Four gates run in `check`: `verifyDowngrade`, `verifyJdk8Api`,
@@ -77,7 +77,7 @@ The `DeliveryDesk` (kernel) is the sole `PlayerVelocityEvent` writer, the sole
 did we actually ship" seam the tester asserts against. The quantized **valve**
 consumes exactly one duplicate ENTITY_VELOCITY per pre-sent knock. The netty
 realm's only Bukkit-adjacent code is the packet parse **rim**
-(`me.vexmc.mental.v5.rim`), pinned by an architecture test.
+(`lat.vex.motion.core.rim`), pinned by an architecture test.
 
 ## Invariants
 

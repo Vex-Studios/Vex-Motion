@@ -1,14 +1,14 @@
-package me.vexmc.mental.v5.feature.damage;
+package lat.vex.motion.core.feature.damage;
 
-import me.vexmc.mental.kernel.math.Ct8cTables;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.timing.OverrideTable;
-import me.vexmc.mental.kernel.timing.WindowPricing;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.kernel.math.Ct8cTables;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.timing.OverrideTable;
+import lat.vex.motion.kernel.timing.WindowPricing;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

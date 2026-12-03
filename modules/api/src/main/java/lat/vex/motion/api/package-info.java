@@ -10,7 +10,7 @@
  * <p>Vanilla periodic damage (fire tick, poison, wither, drowning…) interacts
  * with combos exactly as 1.8 vanilla — it CAN break them, and Mental will never
  * defer or suppress it. Custom plugin damage is the plugin's own responsibility,
- * using the combo events, the {@link me.vexmc.mental.api.MentalCombat} queries,
+ * using the combo events, the {@link lat.vex.motion.api.VexMotionCombat} queries,
  * and the ordering contract below.</p>
  *
  * <h2>2. Foreign-window behaviour</h2>
@@ -49,4 +49,4 @@
  * on ACTIVE would starve its developing-window bank into the end-release path.
  * Only NONE, or a different attacker, is not fold-eligible.</p>
  */
-package me.vexmc.mental.api;
+package lat.vex.motion.api;

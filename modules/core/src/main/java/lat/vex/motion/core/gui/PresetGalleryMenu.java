@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.preset.PresetCatalog;
-import me.vexmc.mental.v5.preset.PresetInfo;
-import me.vexmc.mental.v5.preset.PresetKind;
-import me.vexmc.mental.v5.text.Brand;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.preset.PresetCatalog;
+import lat.vex.motion.core.preset.PresetInfo;
+import lat.vex.motion.core.preset.PresetKind;
+import lat.vex.motion.core.text.Brand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;

@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.platform;
+package lat.vex.motion.core.platform;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.function.Consumer;
-import me.vexmc.mental.platform.ServerEnvironment;
-import me.vexmc.mental.kernel.math.EraReach;
+import lat.vex.motion.platform.ServerEnvironment;
+import lat.vex.motion.kernel.math.EraReach;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;

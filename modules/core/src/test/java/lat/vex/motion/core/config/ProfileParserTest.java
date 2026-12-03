@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -8,9 +8,9 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.TreeMap;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.profile.PaceScaling;
-import me.vexmc.mental.kernel.profile.Presets;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.PaceScaling;
+import lat.vex.motion.kernel.profile.Presets;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
@@ -161,7 +161,7 @@ class ProfileParserTest {
                 knockbackReader(file, "ct8c"));
         assertEquals(Presets.CT8C, parsed);
         assertTrue(parsed.modern().enabled());
-        assertEquals(me.vexmc.mental.kernel.profile.VerticalShape.CT8C_SPLIT,
+        assertEquals(lat.vex.motion.kernel.profile.VerticalShape.CT8C_SPLIT,
                 parsed.modern().verticalShape());
         assertEquals(0.75, parsed.modern().groundedVerticalFactor());
         assertEquals(0.5, parsed.modern().airborneVerticalFactor());

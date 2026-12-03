@@ -1,15 +1,15 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.preset.PresetCatalog;
-import me.vexmc.mental.v5.preset.PresetInfo;
-import me.vexmc.mental.v5.preset.PresetKind;
-import me.vexmc.mental.v5.text.Brand;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.preset.PresetCatalog;
+import lat.vex.motion.core.preset.PresetInfo;
+import lat.vex.motion.core.preset.PresetKind;
+import lat.vex.motion.core.text.Brand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
  * One dashboard {@link Family} as a wall of module cards — the single metaphor
  * for all ten families. Each card is one non-infrastructure {@link Feature} in
  * the family (from {@link DashboardModel#entries(Family)}): a left-click toggles
- * the module through {@link me.vexmc.mental.v5.manage.Management#setModuleEnabled}
+ * the module through {@link lat.vex.motion.core.manage.Management#setModuleEnabled}
  * and repaints; a right-click, when the feature has a destination, opens its
  * {@link SettingsMenu} — or, for the {@link Feature#KNOCKBACK} feature, the
  * knockback {@link PresetGalleryMenu}.

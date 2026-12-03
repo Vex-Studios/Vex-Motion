@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
@@ -13,51 +13,51 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
-import me.vexmc.mental.api.event.AsyncHitRegisterEvent;
-import me.vexmc.mental.platform.SpawnInvulnerability;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.platform.debug.DebugLog;
-import me.vexmc.mental.kernel.delivery.HitTransaction;
-import me.vexmc.mental.kernel.math.HurtYaw;
-import me.vexmc.mental.kernel.math.KnockbackEngine;
-import me.vexmc.mental.kernel.math.MeasuredReality;
-import me.vexmc.mental.kernel.math.PocketServo;
-import me.vexmc.mental.kernel.math.PocketServoConfig;
-import me.vexmc.mental.kernel.math.PredictorInputs;
-import me.vexmc.mental.kernel.model.EntityState;
-import me.vexmc.mental.kernel.model.HitContext;
-import me.vexmc.mental.kernel.model.HitGeometry;
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.kernel.model.ResetModel;
-import me.vexmc.mental.kernel.model.SprintVerdict;
-import me.vexmc.mental.kernel.model.TickStamp;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.kernel.profile.ResistancePolicy;
-import me.vexmc.mental.kernel.wire.CompensationQuery;
-import me.vexmc.mental.kernel.wire.CpsLimiter;
-import me.vexmc.mental.kernel.wire.LatencyModel;
-import me.vexmc.mental.kernel.wire.PositionRing;
-import me.vexmc.mental.v5.CombatSession;
-import me.vexmc.mental.v5.coexist.AnticheatPolicy;
-import me.vexmc.mental.v5.feature.cadence.Ct8cChargeView;
-import me.vexmc.mental.v5.feature.combo.ComboPredictor;
-import me.vexmc.mental.v5.feature.combo.ComboReachHandicap;
-import me.vexmc.mental.v5.config.settings.ChargedAttackSettings;
-import me.vexmc.mental.v5.config.settings.ComboSettings;
-import me.vexmc.mental.v5.config.settings.CompensationSettings;
-import me.vexmc.mental.v5.config.settings.HitRegSettings;
-import me.vexmc.mental.v5.config.settings.ReachHandicapSettings;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
-import me.vexmc.mental.v5.rim.BurstSender;
-import me.vexmc.mental.v5.rim.ConnectionDomains;
-import me.vexmc.mental.v5.session.SessionService;
+import lat.vex.motion.api.event.AsyncHitRegisterEvent;
+import lat.vex.motion.platform.SpawnInvulnerability;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.platform.debug.DebugLog;
+import lat.vex.motion.kernel.delivery.HitTransaction;
+import lat.vex.motion.kernel.math.HurtYaw;
+import lat.vex.motion.kernel.math.KnockbackEngine;
+import lat.vex.motion.kernel.math.MeasuredReality;
+import lat.vex.motion.kernel.math.PocketServo;
+import lat.vex.motion.kernel.math.PocketServoConfig;
+import lat.vex.motion.kernel.math.PredictorInputs;
+import lat.vex.motion.kernel.model.EntityState;
+import lat.vex.motion.kernel.model.HitContext;
+import lat.vex.motion.kernel.model.HitGeometry;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.kernel.model.ResetModel;
+import lat.vex.motion.kernel.model.SprintVerdict;
+import lat.vex.motion.kernel.model.TickStamp;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.profile.ResistancePolicy;
+import lat.vex.motion.kernel.wire.CompensationQuery;
+import lat.vex.motion.kernel.wire.CpsLimiter;
+import lat.vex.motion.kernel.wire.LatencyModel;
+import lat.vex.motion.kernel.wire.PositionRing;
+import lat.vex.motion.core.CombatSession;
+import lat.vex.motion.core.coexist.AnticheatPolicy;
+import lat.vex.motion.core.feature.cadence.Ct8cChargeView;
+import lat.vex.motion.core.feature.combo.ComboPredictor;
+import lat.vex.motion.core.feature.combo.ComboReachHandicap;
+import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.config.settings.ComboSettings;
+import lat.vex.motion.core.config.settings.CompensationSettings;
+import lat.vex.motion.core.config.settings.HitRegSettings;
+import lat.vex.motion.core.config.settings.ReachHandicapSettings;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
+import lat.vex.motion.core.rim.BurstSender;
+import lat.vex.motion.core.rim.ConnectionDomains;
+import lat.vex.motion.core.session.SessionService;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Damageable;
@@ -103,10 +103,10 @@ public final class HitRegistrationUnit implements FeatureUnit {
     private final Scheduling scheduling;
     private final boolean folia;
     private final boolean modernProtocol;
-    private final me.vexmc.mental.v5.delivery.HitIds ids;
-    private final me.vexmc.mental.v5.VelocityValve valve;
-    private final me.vexmc.mental.v5.feature.damage.DamageShaper shaper;
-    private final me.vexmc.mental.v5.feature.damage.ToolWear toolWear;
+    private final lat.vex.motion.core.delivery.HitIds ids;
+    private final lat.vex.motion.core.VelocityValve valve;
+    private final lat.vex.motion.core.feature.damage.DamageShaper shaper;
+    private final lat.vex.motion.core.feature.damage.ToolWear toolWear;
     private final DebugLog.Scoped debug;
 
     private final CpsLimiter cps = new CpsLimiter();
@@ -116,9 +116,9 @@ public final class HitRegistrationUnit implements FeatureUnit {
             SessionService sessions, ConnectionDomains domains, LatencyModel latency,
             AnticheatPolicy anticheat, AtomicBoolean wtapConsultWire, TickClock clock,
             Supplier<Snapshot> snapshot, Scheduling scheduling,
-            me.vexmc.mental.v5.VelocityValve valve, me.vexmc.mental.v5.delivery.HitIds ids,
-            me.vexmc.mental.v5.feature.damage.DamageShaper shaper,
-            me.vexmc.mental.v5.feature.damage.ToolWear toolWear,
+            lat.vex.motion.core.VelocityValve valve, lat.vex.motion.core.delivery.HitIds ids,
+            lat.vex.motion.core.feature.damage.DamageShaper shaper,
+            lat.vex.motion.core.feature.damage.ToolWear toolWear,
             boolean folia, boolean modernProtocol, DebugLog.Scoped debug) {
         this.sessions = sessions;
         this.domains = domains;
@@ -174,7 +174,7 @@ public final class HitRegistrationUnit implements FeatureUnit {
     @SuppressWarnings("unchecked")
     private HitRegSettings settings() {
         return snapshot.get().settings(
-                (me.vexmc.mental.v5.feature.SettingsKey<HitRegSettings>) Feature.HIT_REGISTRATION.settingsKey());
+                (lat.vex.motion.core.feature.SettingsKey<HitRegSettings>) Feature.HIT_REGISTRATION.settingsKey());
     }
 
     /** The CT8c charged-attack settings off {@code current} (netty-safe — atomic snapshot). */
@@ -202,7 +202,7 @@ public final class HitRegistrationUnit implements FeatureUnit {
             return PocketServoConfig.INACTIVE;
         }
         ComboSettings settings = snapshot.get().settings(
-                (me.vexmc.mental.v5.feature.SettingsKey<ComboSettings>) Feature.COMBO_HOLD.settingsKey());
+                (lat.vex.motion.core.feature.SettingsKey<ComboSettings>) Feature.COMBO_HOLD.settingsKey());
         return settings.servo(effectiveVictimReach(settings));
     }
 
@@ -994,7 +994,7 @@ public final class HitRegistrationUnit implements FeatureUnit {
     }
 
     /**
-     * The fast-path damage amount (spec §4.6): the {@link me.vexmc.mental.v5.feature.damage.DamageShaper}
+     * The fast-path damage amount (spec §4.6): the {@link lat.vex.motion.core.feature.damage.DamageShaper}
      * legacy composition — weapon base → era/CT8c Strength/Weakness → crit ×1.5 →
      * Sharpness — off the attacker's live state. {@code simulateCrits}/{@code
      * legacyToolDamage} come from the hit-reg settings; {@code old-potion-values}

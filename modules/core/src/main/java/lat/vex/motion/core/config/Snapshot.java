@@ -1,13 +1,13 @@
-package me.vexmc.mental.v5.config;
+package lat.vex.motion.core.config;
 
 import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
-import me.vexmc.mental.v5.config.settings.AnticheatSettings;
-import me.vexmc.mental.v5.config.settings.DebugSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.core.config.settings.AnticheatSettings;
+import lat.vex.motion.core.config.settings.DebugSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.SettingsKey;
 
 /**
  * The immutable configuration snapshot (spec §10): built whole by the

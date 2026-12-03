@@ -1,12 +1,12 @@
-package me.vexmc.mental.kernel.model;
+package lat.vex.motion.kernel.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
-import me.vexmc.mental.kernel.math.Decay;
-import me.vexmc.mental.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.math.Decay;
+import lat.vex.motion.kernel.profile.KnockbackProfile;
 import org.junit.jupiter.api.Test;
 
 /**

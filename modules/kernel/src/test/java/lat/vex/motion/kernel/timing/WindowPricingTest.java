@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.timing;
+package lat.vex.motion.kernel.timing;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

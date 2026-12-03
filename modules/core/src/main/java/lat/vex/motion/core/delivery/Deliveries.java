@@ -1,9 +1,9 @@
-package me.vexmc.mental.v5.delivery;
+package lat.vex.motion.core.delivery;
 
-import me.vexmc.mental.kernel.model.HitSource;
-import me.vexmc.mental.kernel.model.KnockbackVector;
-import me.vexmc.mental.kernel.model.PlayerView;
-import me.vexmc.mental.v5.CombatSession;
+import lat.vex.motion.kernel.model.HitSource;
+import lat.vex.motion.kernel.model.KnockbackVector;
+import lat.vex.motion.kernel.model.PlayerView;
+import lat.vex.motion.core.CombatSession;
 
 /**
  * Shared delivery-side ledger recording (spec §3.5 step 3). Both the velocity

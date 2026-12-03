@@ -1,4 +1,4 @@
-package me.vexmc.mental.platform;
+package lat.vex.motion.platform;
 
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -54,7 +54,7 @@ public final class EffectiveMaterial {
      * <p>The contract floors at 1.14 (the PersistentDataContainer API). On servers without it the marker
      * cannot be read, so every item resolves to its own type — the display-swap contract simply does not
      * apply below 1.14 (documented in {@code docs/effective-material-contract.md}). A one-time boot log
-     * announces the fallback from {@code MentalPluginV5}, so the degradation is never silent.</p>
+     * announces the fallback from {@code VexMotionPlugin}, so the degradation is never silent.</p>
      */
     public static @NotNull Material of(@Nullable ItemStack item) {
         if (item == null) {

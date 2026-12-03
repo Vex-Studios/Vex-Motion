@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.text;
+package lat.vex.motion.core.text;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
  * and on legacy servers the sinks never reference a class that isn't there.</p>
  *
  * <p>Adventure is shaded into the plugin jar (relocated to {@code
- * me.vexmc.mental.lib.adventure}), so {@link LegacyComponentSerializer} is present
+ * lat.vex.motion.lib.adventure}), so {@link LegacyComponentSerializer} is present
  * and self-contained on every supported version; {@link #legacy(Component)} is the
  * pure, unit-pinned conversion the sinks are built on.</p>
  */

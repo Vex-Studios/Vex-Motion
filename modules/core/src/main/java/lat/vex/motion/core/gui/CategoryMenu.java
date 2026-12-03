@@ -1,10 +1,10 @@
-package me.vexmc.mental.v5.gui;
+package lat.vex.motion.core.gui;
 
 import java.util.ArrayList;
 import java.util.List;
-import me.vexmc.mental.v5.feature.Family;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.text.Brand;
+import lat.vex.motion.core.feature.Family;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.text.Brand;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;

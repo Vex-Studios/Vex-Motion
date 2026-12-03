@@ -1,15 +1,15 @@
-package me.vexmc.mental.v5.feature.pots;
+package lat.vex.motion.core.feature.pots;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import me.vexmc.mental.platform.CommandMaps;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.config.settings.PotFillSettings;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
-import me.vexmc.mental.v5.feature.SettingsKey;
+import lat.vex.motion.platform.CommandMaps;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.config.settings.PotFillSettings;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
+import lat.vex.motion.core.feature.SettingsKey;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 

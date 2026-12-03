@@ -1,4 +1,4 @@
-package me.vexmc.mental.kernel.combo;
+package lat.vex.motion.kernel.combo;
 
 /**
  * Why a DEVELOPING (pre-activation) chain died without ever activating.

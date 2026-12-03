@@ -1,4 +1,4 @@
-package me.vexmc.mental.api;
+package lat.vex.motion.api;
 
 import java.util.UUID;
 import org.jetbrains.annotations.NotNull;
@@ -6,7 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * An immutable snapshot of one victim's combo machine, returned by
- * {@link MentalCombat#comboOn(UUID)}. The three {@link State}s mirror the
+ * {@link VexMotionCombat#comboOn(UUID)}. The three {@link State}s mirror the
  * published lifecycle {@code NONE → DEVELOPING → ACTIVE → NONE}: NONE is no
  * chain at all, DEVELOPING is a chain that has opened but not yet reached
  * {@code min-hits}, ACTIVE is a promoted combo. Never null, never torn.
@@ -29,21 +29,21 @@ public interface ComboView {
 
     /**
      * The tick of the most recent qualifying knock, or
-     * {@link MentalCombat#NO_TICK} iff {@link #state()} is NONE. In this
-     * surface's clock frame (see {@link MentalCombat}).
+     * {@link VexMotionCombat#NO_TICK} iff {@link #state()} is NONE. In this
+     * surface's clock frame (see {@link VexMotionCombat}).
      */
     long lastKnockTick();
 
     /**
      * The tick by which the next qualifying knock must ship or the chain dies,
-     * or {@link MentalCombat#NO_TICK} iff {@link #state()} is NONE. Compute
-     * "ticks remaining" only as a delta against {@link MentalCombat#currentTick()}.
+     * or {@link VexMotionCombat#NO_TICK} iff {@link #state()} is NONE. Compute
+     * "ticks remaining" only as a delta against {@link VexMotionCombat#currentTick()}.
      */
     long gapDeadlineTick();
 
     /** The published combo lifecycle states. */
     enum State {
-        /** No chain. {@code attackerId()} null; both ticks {@link MentalCombat#NO_TICK}. */
+        /** No chain. {@code attackerId()} null; both ticks {@link VexMotionCombat#NO_TICK}. */
         NONE,
         /** A chain below {@code min-hits}: attacker set, not yet promoted. */
         DEVELOPING,

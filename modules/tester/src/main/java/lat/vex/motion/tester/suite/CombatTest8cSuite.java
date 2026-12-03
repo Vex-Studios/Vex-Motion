@@ -1,29 +1,29 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-import me.vexmc.mental.kernel.math.DamageTables;
-import me.vexmc.mental.platform.Attributes;
-import me.vexmc.mental.platform.CleavingHandle;
-import me.vexmc.mental.platform.CleavingRegistrar;
-import me.vexmc.mental.platform.Cooldowns;
-import me.vexmc.mental.platform.MenuMaterials;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.Captors;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.cadence.Ct8cChargeLedger;
-import me.vexmc.mental.v5.feature.cadence.Ct8cChargeView;
-import me.vexmc.mental.v5.feature.damage.Ct8cIframesUnit;
-import me.vexmc.mental.v5.feature.damage.DamageShaper;
-import me.vexmc.mental.v5.feature.loadout.Ct8cReachTable;
+import lat.vex.motion.kernel.math.DamageTables;
+import lat.vex.motion.platform.Attributes;
+import lat.vex.motion.platform.CleavingHandle;
+import lat.vex.motion.platform.CleavingRegistrar;
+import lat.vex.motion.platform.Cooldowns;
+import lat.vex.motion.platform.MenuMaterials;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.Captors;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.cadence.Ct8cChargeLedger;
+import lat.vex.motion.core.feature.cadence.Ct8cChargeView;
+import lat.vex.motion.core.feature.damage.Ct8cIframesUnit;
+import lat.vex.motion.core.feature.damage.DamageShaper;
+import lat.vex.motion.core.feature.loadout.Ct8cReachTable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -71,7 +71,7 @@ public final class CombatTest8cSuite {
     private CombatTest8cSuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("ct8c: charged-attacks denies a sub-charge follow-up hit", context ->
                         runChargeGate(mental, tester, context)),
@@ -115,7 +115,7 @@ public final class CombatTest8cSuite {
      * a fresh ledger is driven here to keep that lane visible in the live log.
      */
     private static void runChargeGate(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         AtomicInteger landed = new AtomicInteger();
@@ -237,7 +237,7 @@ public final class CombatTest8cSuite {
      * range (the floor is 1.9.4) — netherite is 1.16+ and would NoSuchFieldError there.
      */
     private static void runDamageTable(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -306,7 +306,7 @@ public final class CombatTest8cSuite {
      * value × the kernel crit multiplier: diamond sword 6 → 9.
      */
     private static void runCritComposition(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -384,7 +384,7 @@ public final class CombatTest8cSuite {
      * the vanilla 20 once drained.
      */
     private static void runIframeScaling(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -477,7 +477,7 @@ public final class CombatTest8cSuite {
      * because only a genuine CT8c re-hit — never a hazard tick — defers it.</p>
      */
     private static void runIframeEnvironmentalCadence(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -559,7 +559,7 @@ public final class CombatTest8cSuite {
      * never enters the reading.</p>
      */
     private static void runIframeFullWindowDiffDamage(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -651,7 +651,7 @@ public final class CombatTest8cSuite {
      * false on the 1.9/1.10 NMS (project memory), so the case skips below 1.11.
      */
     private static void runShields(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         if (!mental.environment().isAtLeast(1, 11, 0)) {
             context.note("skipped: a clientless fake reads isOnGround()=false on the 1.9/1.10 NMS, so the "
                     + "CT8c crouch-to-shield posture (onGround-gated) cannot be staged on "
@@ -790,7 +790,7 @@ public final class CombatTest8cSuite {
      * heal lands within a 40-tick window.
      */
     private static void runRegen(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         // Ct8cRegenUnit's per-tick heal reads the naturalRegeneration gamerule
         // through the platform NaturalRegen seam: the typed org.bukkit.GameRule API
         // on 1.13+, the deprecated String overload below (the typed constant is
@@ -848,7 +848,7 @@ public final class CombatTest8cSuite {
      * ProjectileSuite, the 0-tick projectile routing in the i-frames unit).
      */
     private static void runProjectiles(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Captors captors = Captors.register(tester);
         FakePlayer shooter = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -952,7 +952,7 @@ public final class CombatTest8cSuite {
      * netty reach validation, fast-path-only), asserted like {@link HitboxSuite}.
      */
     private static void runReach(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         Attribute reach = Attributes.entityInteractionRange();
         FakePlayer subject = new FakePlayer(tester, mental.scheduling());
 
@@ -1017,7 +1017,7 @@ public final class CombatTest8cSuite {
      * degrading to a note. Where installed, {@link CleavingHandle#levelOf} must
      * read an enchanted axe (and 0 off a plain one).
      */
-    private static void runCleaving(MentalPluginV5 mental, TestContext context) throws Exception {
+    private static void runCleaving(VexMotionPlugin mental, TestContext context) throws Exception {
         try {
             setFeature(mental, context, Feature.CLEAVING, true);
             context.expect(mental.featureActive(Feature.CLEAVING), "cleaving did not converge active");
@@ -1048,7 +1048,7 @@ public final class CombatTest8cSuite {
                     "a plain axe must read Cleaving level 0");
             Enchantment cleaving = resolveCleaving();
             context.expect(cleaving != null,
-                    "the mental:cleaving Bukkit enchant must resolve via getByKey once the handle is installed — "
+                    "the vexmotion:cleaving Bukkit enchant must resolve via getByKey once the handle is installed — "
                             + "install() itself resolved it that way (" + CleavingRegistrar.describe() + ")");
             if (cleaving == null) {
                 return; // the expect above already recorded the failure
@@ -1066,11 +1066,11 @@ public final class CombatTest8cSuite {
         }
     }
 
-    /** The injected {@code mental:cleaving} Bukkit enchant, or {@code null} if it does not resolve here. */
+    /** The injected {@code vexmotion:cleaving} Bukkit enchant, or {@code null} if it does not resolve here. */
     @SuppressWarnings("deprecation") // getByKey + the (namespace,key) ctor are the cross-version key accessors
     private static Enchantment resolveCleaving() {
         try {
-            return Enchantment.getByKey(new NamespacedKey("mental", "cleaving"));
+            return Enchantment.getByKey(new NamespacedKey("vexmotion", "cleaving"));
         } catch (RuntimeException | LinkageError absent) {
             return null;
         }
@@ -1082,7 +1082,7 @@ public final class CombatTest8cSuite {
 
     /** Toggles a feature through the management write-back seam and waits one tick for convergence. */
     private static void setFeature(
-            MentalPluginV5 mental, TestContext context, Feature feature, boolean enabled) throws Exception {
+            VexMotionPlugin mental, TestContext context, Feature feature, boolean enabled) throws Exception {
         context.syncRun(() -> mental.management().setModuleEnabled(feature, enabled));
         context.awaitTicks(1);
     }

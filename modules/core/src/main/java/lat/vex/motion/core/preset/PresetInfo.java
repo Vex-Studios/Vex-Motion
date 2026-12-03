@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.preset;
+package lat.vex.motion.core.preset;
 
 import java.util.List;
 

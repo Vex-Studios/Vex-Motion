@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.feature.sustain;
+package lat.vex.motion.core.feature.sustain;
 
-import me.vexmc.mental.kernel.math.Ct8cPotionMath;
+import lat.vex.motion.kernel.math.Ct8cPotionMath;
 
 /**
  * Recovers the Instant Health amplifier from a vanilla heal amount and returns

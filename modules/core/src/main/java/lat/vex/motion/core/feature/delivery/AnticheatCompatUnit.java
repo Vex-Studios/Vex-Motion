@@ -1,16 +1,16 @@
-package me.vexmc.mental.v5.feature.delivery;
+package lat.vex.motion.core.feature.delivery;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import me.vexmc.mental.v5.coexist.AnticheatPolicy;
-import me.vexmc.mental.v5.config.AnticheatMode;
-import me.vexmc.mental.v5.config.settings.AnticheatSettings;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.core.coexist.AnticheatPolicy;
+import lat.vex.motion.core.config.AnticheatMode;
+import lat.vex.motion.core.config.settings.AnticheatSettings;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

@@ -1,4 +1,4 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
 /**
  * A feature's per-surface declaration (B5): for each of the four combat

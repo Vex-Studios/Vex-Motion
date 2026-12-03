@@ -1,6 +1,6 @@
-package me.vexmc.mental.v5.feature;
+package lat.vex.motion.core.feature;
 
-import me.vexmc.mental.v5.config.Snapshot;
+import lat.vex.motion.core.config.Snapshot;
 
 /**
  * What a Phase 4 feature implements: its {@link Feature} descriptor, and an

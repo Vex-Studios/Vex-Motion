@@ -1,18 +1,18 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
-import me.vexmc.mental.kernel.port.TickClock;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.tester.Arena;
-import me.vexmc.mental.tester.MentalTesterPlugin;
-import me.vexmc.mental.tester.TestCase;
-import me.vexmc.mental.tester.TestContext;
-import me.vexmc.mental.tester.fake.FakePlayer;
+import lat.vex.motion.kernel.port.TickClock;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.tester.Arena;
+import lat.vex.motion.tester.VexMotionTesterPlugin;
+import lat.vex.motion.tester.TestCase;
+import lat.vex.motion.tester.TestContext;
+import lat.vex.motion.tester.fake.FakePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.FishHook;
@@ -85,7 +85,7 @@ public final class EraParitySuite {
     private EraParitySuite() {}
 
     public static @NotNull List<TestCase> tests(
-            @NotNull MentalPluginV5 mental, @NotNull MentalTesterPlugin tester) {
+            @NotNull VexMotionPlugin mental, @NotNull VexMotionTesterPlugin tester) {
         return List.of(
                 new TestCase("era: plain hit lands where the 1.7.10 and 1.8.9 models say", context -> {
                     Outcome legacy17 = melee(mental, tester, context, "legacy-1.7", new MeleeShape());
@@ -258,7 +258,7 @@ public final class EraParitySuite {
     }
 
     private static Outcome melee(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context,
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context,
             String profile, MeleeShape shape) throws Exception {
         FakePlayer attacker = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
@@ -361,7 +361,7 @@ public final class EraParitySuite {
     /* ------------------------------------------------------------------ */
 
     private static void rod(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer rodder = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ClientEmulator client = new ClientEmulator(victim, mental.scheduling(), mental.clock());
@@ -407,7 +407,7 @@ public final class EraParitySuite {
     }
 
     private static void snowball(
-            MentalPluginV5 mental, MentalTesterPlugin tester, TestContext context) throws Exception {
+            VexMotionPlugin mental, VexMotionTesterPlugin tester, TestContext context) throws Exception {
         FakePlayer shooter = new FakePlayer(tester, mental.scheduling());
         FakePlayer victim = new FakePlayer(tester, mental.scheduling());
         ClientEmulator client = new ClientEmulator(victim, mental.scheduling(), mental.clock());

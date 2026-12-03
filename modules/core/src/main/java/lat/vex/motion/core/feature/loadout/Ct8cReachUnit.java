@@ -1,11 +1,11 @@
-package me.vexmc.mental.v5.feature.loadout;
+package lat.vex.motion.core.feature.loadout;
 
-import me.vexmc.mental.platform.Scheduling;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.config.Snapshot;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.v5.feature.FeatureUnit;
-import me.vexmc.mental.v5.feature.Scope;
+import lat.vex.motion.platform.Scheduling;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.config.Snapshot;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.core.feature.FeatureUnit;
+import lat.vex.motion.core.feature.Scope;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -67,7 +67,7 @@ public final class Ct8cReachUnit implements FeatureUnit, Listener {
 
     @Override
     public void assemble(Scope scope, Snapshot snapshot) {
-        MentalPluginV5 plugin = JavaPlugin.getPlugin(MentalPluginV5.class);
+        VexMotionPlugin plugin = JavaPlugin.getPlugin(VexMotionPlugin.class);
         this.scheduling = plugin.scheduling();
         this.attribute = new Ct8cReachAttribute(scheduling);
 

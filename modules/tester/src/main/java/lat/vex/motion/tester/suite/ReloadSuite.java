@@ -1,9 +1,9 @@
-package me.vexmc.mental.tester.suite;
+package lat.vex.motion.tester.suite;
 
 import java.util.List;
-import me.vexmc.mental.v5.MentalPluginV5;
-import me.vexmc.mental.v5.feature.Feature;
-import me.vexmc.mental.tester.TestCase;
+import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.feature.Feature;
+import lat.vex.motion.tester.TestCase;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,7 +12,7 @@ public final class ReloadSuite {
 
     private ReloadSuite() {}
 
-    public static @NotNull List<TestCase> tests(@NotNull MentalPluginV5 mental) {
+    public static @NotNull List<TestCase> tests(@NotNull VexMotionPlugin mental) {
         return List.of(new TestCase("reload: ten consecutive reloads stay converged", context -> {
             for (int i = 0; i < 10; i++) {
                 List<String> warnings = context.sync(mental::reloadAll);
