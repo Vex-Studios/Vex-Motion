@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — Combat Effects selection
+#  VexMotion — Combat Effects selection
 #
 #  The Combat Effects TUNE lives in effects/presets/<name>.yml — one file
 #  per preset, carrying all three module sections (hit-feedback,
@@ -13,7 +13,7 @@
 effects:
   # The Combat Effects preset applied server-wide. Must match a file name in
   # effects/presets/ (without .yml). Shipped presets:
-  #   signature   the default — Mental's own tune: the lodestone-break +
+  #   signature   the default — VexMotion's own tune: the lodestone-break +
   #               generic-hurt + breeze-deflect hit chord over a redstone-block
   #               burst, a glow-squid low-health chirp (also played to the
   #               victim), the shipped indicator feel plus a green healing

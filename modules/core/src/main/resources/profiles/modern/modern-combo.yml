@@ -1,7 +1,7 @@
 # ──────────────────────────────────────────────────────────────────────────
 #  modern-combo — the modern formula with 1.7-style residual compounding
 #
-#  Mental's OWN tuning of the Paper 26.1.2 melee formula: the same two-stage
+#  An original tuning (from upstream Mental) of the Paper 26.1.2 melee formula: the same two-stage
 #  math (a positional base knock then a yaw-directed sprint/enchant extra, each
 #  halving the surviving motion and scaling its added strength by
 #  (1 - knockback-resistance)), no mid-air slam (`downward-knockback: false`),
@@ -16,7 +16,7 @@
 #  For the modern formula in full, see modern-vanilla.yml.
 # ──────────────────────────────────────────────────────────────────────────
 display-name: Modern (Combo)
-description: "Mental's own — the modern 26.1.2 math with 1.7-style residual compounding (combos on, tracker wire)."
+description: "VexMotion's own — the modern 26.1.2 math with 1.7-style residual compounding (combos on, tracker wire)."
 
 knockback:
   formula: modern

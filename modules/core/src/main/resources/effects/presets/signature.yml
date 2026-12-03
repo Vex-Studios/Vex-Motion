@@ -1,7 +1,7 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — Combat Effects preset: signature  (the shipped default)
+#  VexMotion — Combat Effects preset: signature  (the shipped default)
 #
-#  Mental's own tune. Hits play a lodestone-break + generic-hurt +
+#  VexMotion's own tune. Hits play a lodestone-break + generic-hurt +
 #  breeze-deflect chord over a redstone-block burst, with a glow-squid
 #  chirp layered onto low-health hits; indicators keep the shipped feel and
 #  add a green healing number; a death ships the full strike — the cosmetic
@@ -23,7 +23,7 @@
 # ──────────────────────────────────────────────────────────────────────────
 
 display-name: Signature
-description: Mental's own tune — the layered hit chord, the low-health chirp, and the full death strike.
+description: VexMotion's own tune — the layered hit chord, the low-health chirp, and the full death strike.
 
 # ── hit-feedback ────────────────────────────────────────────────────────────
 # Replaces the vanilla melee hurt-sound broadcast with the sounds below and
@@ -154,7 +154,7 @@ damage-indicators:
 #   firework:
 #     colors:   the blast colors as RRGGBB hex strings (a leading # is
 #               tolerated). Vanilla's firework PARTICLE carries no color on
-#               the wire, so Mental does what vanilla itself does: the colors
+#               the wire, so VexMotion does what vanilla itself does: the colors
 #               ride a packet-only rocket's item data and the client renders
 #               the colored explosion when it detonates (entity status 17).
 #               An EMPTY list launches no firework at all. One inherent side
@@ -189,7 +189,7 @@ death-effects:
   # kill-title: the big title + subtitle flashed to the KILLER at the moment
   # they kill an ENEMY player — PvP only, never a mob/environmental death and
   # never a self-kill. Both lines translate '&' colour codes and, when
-  # PlaceholderAPI is installed, its %placeholders%. Mental's own tokens are
+  # PlaceholderAPI is installed, its %placeholders%. VexMotion's own tokens are
   # substituted first:
   #   {NAME} / {VICTIM}   the player you just killed
   #   {KILLER}            you (the killer)

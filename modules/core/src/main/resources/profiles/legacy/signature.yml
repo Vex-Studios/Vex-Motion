@@ -1,7 +1,7 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  signature — Mental's signature knockback
+#  signature — VexMotion's signature knockback
 #
-#  An ORIGINAL Mental tuning (not a ported fork config) derived from the
+#  An ORIGINAL tuning from upstream Mental (not a ported fork config) derived from the
 #  archived `velt` shape, then refined by playtesting. It keeps velt's late-era
 #  "dead consistent" feel — near-total residual wipe (friction 0.1, nothing
 #  stacks) and the full 0.5 sprint horizontal so w-tapping still decides
@@ -34,7 +34,7 @@
 #  This preset is regenerated when the file is missing; your edits stay.
 # ──────────────────────────────────────────────────────────────────────────
 display-name: Signature
-description: "Mental's signature feel — velt's residual wipe and full sprint horizontal, tuned to hold the combo reach pocket (airborne hits trimmed h x0.92 / v x0.98, base vertical 0.365)."
+description: "VexMotion's signature feel — velt's residual wipe and full sprint horizontal, tuned to hold the combo reach pocket (airborne hits trimmed h x0.92 / v x0.98, base vertical 0.365)."
 
 knockback:
   base:
@@ -102,13 +102,13 @@ knockback:
   # it does NOT scale with the Speed attribute) and the attacker's ground
   # CHASE and victim's ground FLEE (both x1.6 at Speed III). At base speed
   # they balance ("buttery"); Speed III scales chase+flee but not flight, so
-  # nobody can combo anyone. This scales the horizontal knock Mental delivers
+  # nobody can combo anyone. This scales the horizontal knock VexMotion delivers
   # by the attacker's movement speed over its stance baseline, so every LENGTH
   # scales together while every TIME (flight, cadence, immunity) stays fixed —
   # a spatially-zoomed replica with identical rhythm. VERTICAL is never scaled
   # (that would stretch flight TIME and desync the rhythm).
   #   mode      off | attacker.  off = the era stamp ships byte-identical
-  #             (every archived-server preset). Signature — Mental's own
+  #             (every archived-server preset). Signature — VexMotion's own
   #             preset — opts in.
   #   exponent  s = (attr / baseline)^exponent. 1.0 = fully conformal; lower
   #             tempers the effect. Signature ships 0.95 (the owner's Speed-III

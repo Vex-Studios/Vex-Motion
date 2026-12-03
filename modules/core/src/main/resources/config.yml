@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — latency-compensated 1.7.10 combat
+#  VexMotion — latency-compensated 1.7.10 combat
 #
 #  This file is the control panel: module switches and plugin-wide policy.
 #  The mechanics themselves live next door —
@@ -17,11 +17,11 @@
 #    profiles/                one file per knockback profile; presets are
 #                             regenerated when missing, edits are yours
 #
-#  Everything here is managed in-game through the Mental menu — run /mental
+#  Everything here is managed in-game through the VexMotion menu — run /vexmotion
 #  (op only): module switches, the server-wide knockback profile, anticheat
 #  posture, and debug. Changes apply atomically — no hit is ever
 #  processed against a half-applied config. The console can still reload with
-#  /mental reload. Editing files by hand still works; reload to apply.
+#  /vexmotion reload. Editing files by hand still works; reload to apply.
 # ──────────────────────────────────────────────────────────────────────────
 config-version: 2
 
@@ -54,7 +54,7 @@ modules:
   # the outbound UPDATE_ATTRIBUTES attack_speed to 1024.0 (client delay rounds to
   # zero); (2) the SERVER attack_speed base is raised to 1024.0 too, so vanilla
   # Player#attack deals full-charge damage on every swing. Half (2) is what makes
-  # spam-clicking deal full damage on hits Mental's fast path does NOT own — a mob
+  # spam-clicking deal full damage on hits VexMotion's fast path does NOT own — a mob
   # on Folia, or any hit while fast-path is off — which were otherwise scaled to
   # ~20% per the 1.9 cooldown ramp. The server base is captured and restored on
   # quit/disable (zero-touch). Folia-safe (per-player writes run on the owning
@@ -170,16 +170,16 @@ modules:
   # gates: cooldown > 0.9 AND not sprinting. This module fires x1.5 on BASE damage
   # when the era rule triggers but those 1.9 gates would have blocked it (i.e. the
   # attacker was sprinting or the cooldown bar was not full). SCOPE: fast-path-OFF
-  # player melee only — when Mental's fast path is ON, DamageCalculator already
+  # player melee only — when VexMotion's fast path is ON, DamageCalculator already
   # applies the era crit with the correct ordering (weapon base before Sharpness);
   # this module is a no-op when the fast path is ON. Fast-path-off is a minority
-  # case: most PvP hits on a Mental server go through the fast path.
+  # case: most PvP hits on a VexMotion server go through the fast path.
   # Default OFF (era-exact no-op when disabled).
   old-critical-hits: false
-  # Restores weapon durability loss on Mental's fast-path melee hits, which the
+  # Restores weapon durability loss on VexMotion's fast-path melee hits, which the
   # fast path otherwise OMITS by design: the fast path applies damage via a direct
   # damage(amount) call, which (unlike vanilla's Player#attack) never runs the
-  # attack-time durability step, so a weapon never wears on a Mental-registered
+  # attack-time durability step, so a weapon never wears on a VexMotion-registered
   # hit. With this on, the attacker's main-hand weapon loses 1 durability per
   # accepted hit (the era 1.7->modern attack case; block-break is 2, the ATTACK
   # case is 1), modified by the standard tool/weapon Unbreaking skip — a hit
@@ -222,7 +222,7 @@ modules:
   #   client asset that cannot be reproduced server-side on these versions).
   #
   # Era truth (all paths): a blocked hit still knocks the victim FULL — only the
-  # DAMAGE is reduced. Mental owns knockback; a block never cancels or zeroes
+  # DAMAGE is reduced. VexMotion owns knockback; a block never cancels or zeroes
   # velocity. The block ends and the component is stripped / the shield restored
   # on release / hotbar / swap / drop / death / world change / quit and on
   # disable, so neither a stray component nor a stuck shield is ever left behind.
@@ -273,7 +273,7 @@ modules:
   # hit-delay, and it does nothing to any pair not in an active combo. Works under
   # whichever knockback profile is active. Tune it in combo.yml.
   #
-  # This is Mental's own novel mechanic (no community precedent), so it is strictly
+  # An original mechanic from upstream Mental (no community precedent), so it is strictly
   # server-opt-in: it defaults OFF, and the only shipped thing that turns it on is
   # the "signature" rules bundle — an explicit operator-applied macro, never a
   # default. Field-judge the feel before trusting it in production. Default OFF
@@ -305,7 +305,7 @@ modules:
   pot-fill: false
   # fast-pots: the classic "fast pot" self-heal, made reliable. When you throw a
   # splash potion while looking down more steeply than fast-pots.angle-degrees,
-  # Mental re-aims it just in front of your own feet (predicting where they will be
+  # VexMotion re-aims it just in front of your own feet (predicting where they will be
   # by the time it lands, and leading slightly so you run INTO the cloud), within a
   # bounded speed band, so the splash lands on you reliably. Throws shallower than
   # the angle are left completely untouched, and LINGERING potions are never
@@ -406,10 +406,10 @@ modules:
   ct8c-potions: false
   # ct8c-reach: base reach 2.5 / sword 3.0 / hoe + trident 3.5 (plus the charged
   # bonus from charged-attacks) via the 1.20.5+ interaction-range attribute and
-  # item components; below that floor, reach <= 3.0 is enforced by Mental's own
+  # item components; below that floor, reach <= 3.0 is enforced by VexMotion's own
   # reach validation and 3.5 is impossible (loud degrade). Also carries the CT8c
   # targeting assists — the 0.9-block hitbox inflation and through-non-solid
-  # acceptance, inside Mental's rewound reach validation (never mutating entities).
+  # acceptance, inside VexMotion's rewound reach validation (never mutating entities).
   # Default OFF (era-exact no-op).
   ct8c-reach: false
   # ct8c-projectiles: snowballs and eggs deal 0 damage but full 0.4 knockback to
@@ -472,8 +472,8 @@ charged-attacks:
 
 # Coexistence with movement-prediction anticheats.
 #   auto       — when a listed plugin is installed, suppress the risky
-#                behaviors (pre-sent velocity packets, Mental's own reach
-#                validation); everything else in Mental is
+#                behaviors (pre-sent velocity packets, VexMotion's own reach
+#                validation); everything else in VexMotion is
 #                server-authoritative and needs no adjustment.
 #   force-safe — always behave as if an anticheat were installed.
 #   off        — never adjust.
@@ -485,13 +485,13 @@ anticheat:
 
 # Anonymous usage statistics via bStats (https://bstats.org/plugin/bukkit, id
 # 31788). No player data is collected — only aggregate counts (server software,
-# Mental's anticheat mode, latency probe strategy, and scheduling backend). Set
+# VexMotion's anticheat mode, latency probe strategy, and scheduling backend). Set
 # to false to opt out entirely.
 metrics:
   enabled: true
 
 # Verbose logging. Enable globally, then pick categories. Admins can also
-# subscribe to live in-game output from the Debug screen of the /mental menu.
+# subscribe to live in-game output from the Debug screen of the /vexmotion menu.
 debug:
   enabled: false
   categories:

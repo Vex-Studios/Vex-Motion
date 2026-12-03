@@ -257,9 +257,9 @@ public final class ConfigStore {
      * {@code bundles/}, each on the extracted-only-when-missing contract with the
      * {@link SupersededBundles} pristine upgrade — the exact profiles/effects
      * shape, minus the formula folder (bundles are one flat directory) and the
-     * delivery-section back-fill (bundles have no such legacy). The archive is
-     * empty at 2.8.x, so no bundle upgrades yet; the wiring is in place for the
-     * first corrected revision.
+     * delivery-section back-fill (bundles have no such legacy). The archive holds
+     * the 1.0.0-beta.1 (Battle Motion) texts, so an untouched copy of one of those
+     * upgrades in place to the current bundle.
      */
     private void ensureBundleLibrary() {
         for (String bundle : BUNDLED_BUNDLES) {

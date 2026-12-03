@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — the Loot Protection family (drop-protection)
+#  VexMotion — the Loot Protection family (drop-protection)
 #
 #  Settings only: the on/off switch lives in config.yml under modules:
 #  (modules.drop-protection — default OFF). When enabled, a player killed by
@@ -12,7 +12,7 @@
 #  The block below is optional and shown at its defaults — an absent block (or
 #  an absent key) means exactly these values, so uncomment only what you change.
 #  These same values are also editable in-game from the Loot Protection screen
-#  of the /mental menu (which writes the machine overlay, never this file).
+#  of the /vexmotion menu (which writes the machine overlay, never this file).
 #  Deleting this file regenerates the pristine bundle.
 # ──────────────────────────────────────────────────────────────────────────
 
@@ -23,6 +23,6 @@ drop-protection:
 
   # glow-color: the colour of the glow the KILLER (and only the killer) sees on
   # the protected items. The client draws the glow in a named team colour, so
-  # only the 16 chat colours are possible — Mental offers the two nearest the
+  # only the 16 chat colours are possible — VexMotion offers the two nearest the
   # requested gold: GOLD (&6) or YELLOW (&e).
   glow-color: GOLD

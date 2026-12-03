@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — asynchronous hit registration
+#  VexMotion — asynchronous hit registration
 #
 #  Attack packets are validated on the netty thread and damage is
 #  dispatched straight to the victim's owning thread, skipping the vanilla
@@ -16,7 +16,7 @@ hit-registration:
   # entity-interpolation delay — and dropped at the packet layer when it
   # misses by more than max-reach + leniency at every candidate instant.
   # A sanity gate against blatant reach, deliberately lenient; while a
-  # known anticheat is detected (anticheat.mode in config.yml) Mental
+  # known anticheat is detected (anticheat.mode in config.yml) VexMotion
   # defers to it and this check idles. Off by default — enable it on
   # servers that run no anticheat. Creative attackers are exempt, and the
   # 1.20.5+ entity-interaction-range attribute is honored when raised.
@@ -32,7 +32,7 @@ hit-registration:
     # Hard cap on the total rewind window.
     rewind-cap-ms: 500
   fast-path:
-    # Cancel the vanilla attack packet and run Mental's pipeline instead.
+    # Cancel the vanilla attack packet and run VexMotion's pipeline instead.
     # Disable if a plugin needs the vanilla packet flow untouched.
     enabled: true
     # Ship knockback velocity + hurt feedback to clients directly from the
@@ -61,7 +61,7 @@ hit-registration:
     # legacy 1.25/level on this path.
     #
     # Note: the 1.9 attack-cooldown METER is separate from this path —
-    # Mental never scales damage by charge, so the meter has no effect on
-    # Mental-registered hits; removing it outright is the job of Mental's own
+    # VexMotion never scales damage by charge, so the meter has no effect on
+    # VexMotion-registered hits; removing it outright is the job of VexMotion's own
     # attack-cooldown module.
     legacy-tool-damage: true

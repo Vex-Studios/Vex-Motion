@@ -17,23 +17,29 @@ import java.util.Set;
  * bundle. A file that differs in ANYTHING — a value, a comment, whitespace — is an
  * owner edit and is never touched.
  *
- * <p>The archive is <b>empty at 2.8.x</b>: the {@code ct8c}/{@code signature}/
- * {@code vanilla} bundles ship for the first time here, so no revision has yet
- * been superseded. The mechanism is wired end-to-end anyway so the FIRST time a
- * shipped bundle's module map is corrected, a pristine install upgrades in place
- * on its next boot — the operator gains the fix, an edited bundle keeps its edits.
- * A new archived hash is added here (with a provenance comment) the same round the
- * bundle changes, exactly as the effects twin gained its first entry in 2.5.5.</p>
+ * <p>The archive was empty at 2.8.x, when the {@code ct8c}/{@code signature}/
+ * {@code vanilla} bundles first shipped. Its first entries arrived with the rename
+ * to VexMotion: a pristine install upgrades in place on its next boot, an edited
+ * bundle keeps its edits. A new archived hash is added here (with a provenance
+ * comment) the same round the bundle changes.</p>
  */
 public final class SupersededBundles {
 
     /**
      * SHA-256 hex of every superseded bundled revision's newline-normalized text,
-     * keyed by bundle stem. Empty until a round corrects a shipped bundle — add
-     * the old revision's hash here the same round the {@code bundles/*.yml}
-     * resource changes.
+     * keyed by bundle stem — add the old revision's hash here the same round the
+     * {@code bundles/*.yml} resource changes. The first entries are the
+     * 1.0.0-beta.1 bundles, shipped under the earlier name Battle Motion: same
+     * module maps, but their comments and descriptions still named Mental. The
+     * verbatim texts live under the {@code superseded-rules-bundles/} test resources.
      */
-    private static final Map<String, Set<String>> ARCHIVED_HASHES = Map.of();
+    private static final Map<String, Set<String>> ARCHIVED_HASHES = Map.of(
+            "ct8c", Set.of(
+                    "d8e0770af6880c5acd06a4f6d8d6b8d4a452b04aeda8abbbab72d1461b8dbfa6"), // ct8c@1.0.0-beta.1
+            "signature", Set.of(
+                    "5aafb2bc8a66119b0fc42d29ce4d6bb21337153bc30798111a001676d028bdad"), // signature@1.0.0-beta.1
+            "vanilla", Set.of(
+                    "ed19fe1dfaac36593090c5c33de2c35dfe4b5be35cb397e010f9ff9458f24ec5")); // vanilla@1.0.0-beta.1
 
     private SupersededBundles() {}
 
@@ -48,6 +54,15 @@ public final class SupersededBundles {
         }
         String normalized = fileText.replace("\r\n", "\n").replace('\r', '\n');
         return hashes.contains(sha256Hex(normalized));
+    }
+
+    /**
+     * The archived hash set for {@code bundle} (empty when none) — test seam for the
+     * completeness guard, which asserts these exactly equal the recomputed hashes of
+     * the texts under {@code superseded-rules-bundles/}.
+     */
+    static Set<String> archivedHashes(String bundle) {
+        return ARCHIVED_HASHES.getOrDefault(bundle, Set.of());
     }
 
     private static String sha256Hex(String text) {

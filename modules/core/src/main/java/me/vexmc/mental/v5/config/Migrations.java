@@ -545,7 +545,7 @@ public final class Migrations {
         yaml.set("death-effects.sounds", soundMaps(death.sounds()));
         yaml.set("death-effects.particles", particleMaps(death.particles()));
         String header = """
-                # Mental — Combat Effects preset: custom (imported)
+                # VexMotion — Combat Effects preset: custom (imported)
                 #
                 # Written once by the 2.5.3 migration from your 2.5.2 per-module effects
                 # configuration (backed up in config-backup-v3/effects/): the old preset

@@ -19,7 +19,7 @@
 #  copy). NOTE `limits.vertical-min: -3.9` is REQUIRED here — it is the packet
 #  floor, and floored any higher the downward knock could never ship.
 #
-#  These are Mental's OWN example presets of the modern formula; the numbers
+#  These are the original example presets (from upstream Mental) of the modern formula; the numbers
 #  are the real 26.1.2 constants, but only `modern-vanilla` claims the vanilla
 #  feel. The legacy knobs (base/extra/friction/wtap-extra/range-reduction/
 #  speed-scaling) are INERT while `formula: modern` — the `modern:` block is the
