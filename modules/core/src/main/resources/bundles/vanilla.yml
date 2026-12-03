@@ -3,19 +3,19 @@
 # ─────────────────────────────────────────────────────────────────────────────
 #
 #  A rules bundle is a MACRO, not a mode. Applying it writes every toggle below
-#  into Mental's machine overlay in one atomic reload; editing this file changes
+#  into VexMotion's machine overlay in one atomic reload; editing this file changes
 #  what a FUTURE apply does, not the running server.
 #
 #  This bundle turns EVERYTHING off — all 44 toggleable modules, including the
 #  delivery engine — and selects the `modern-vanilla` knockback profile (vanilla's
-#  own two-stage formula, no Mental shaping). By the zero-touch invariant a
-#  disabled feature does NOTHING to the game, so applying this makes Mental
-#  effectively transparent: the server plays as if Mental were not installed
+#  own two-stage formula, no VexMotion shaping). By the zero-touch invariant a
+#  disabled feature does NOTHING to the game, so applying this makes VexMotion
+#  effectively transparent: the server plays as if VexMotion were not installed
 #  (bar the always-on management surface). Use it as a clean baseline before
 #  layering a ruleset back on, or to hand the server back to vanilla combat.
 
 display-name: "Vanilla"
-description: "Everything off — Mental effectively transparent, vanilla combat restored (modern-vanilla knockback)."
+description: "Everything off — VexMotion effectively transparent, vanilla combat restored (modern-vanilla knockback)."
 
 # Vanilla's own knockback (the modern two-stage formula, unshaped).
 knockback-profile: modern-vanilla
@@ -66,7 +66,7 @@ modules:
 
   # ── The 7 delivery ENGINE features — all OFF ──────────────────────────────
   # Unlike every other bundle, vanilla turns the delivery pipeline off too — the
-  # point is a server that plays exactly like no-Mental.
+  # point is a server that plays exactly like no-VexMotion.
   hit-registration: false
   wtap-registration: false
   knockback: false

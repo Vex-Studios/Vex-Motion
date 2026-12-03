@@ -9,6 +9,7 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import me.vexmc.mental.kernel.profile.SupersededPresets;
 import org.junit.jupiter.api.Test;
@@ -16,7 +17,8 @@ import org.junit.jupiter.api.Test;
 /**
  * Pins the byte-identity archive behind the pristine preset upgrade
  * ({@link SupersededPresets#isSupersededBundleText}). Every historical bundled
- * revision is stored verbatim under {@code superseded-bundles/}; this test
+ * revision (the 1.0.0-beta.1 Battle Motion files included) is stored verbatim
+ * under {@code superseded-bundles/}; this test
  * recomputes each hash by asking the kernel to recognise the text (both LF and
  * CRLF), proves NO archived revision collides with a current bundle (the
  * self-upgrade-loop guard), and rejects garbage and unknown presets. Because the
@@ -32,7 +34,7 @@ class SupersededBundleHashTest {
     private static final String[] CURRENT_PRESETS = {
             "legacy-1.7", "legacy-1.8", "kohi", "minehq", "badlion", "velt",
             "mmc", "lunar", "signature",
-            "modern-vanilla", "modern-uplift", "modern-combo", "custom"
+            "modern-vanilla", "modern-uplift", "modern-combo", "ct8c", "custom"
     };
 
     private static Map<String, String> archive() {
@@ -66,6 +68,11 @@ class SupersededBundleHashTest {
         map.put("custom@1.5.0.yml", "custom");
         map.put("custom@2.4.0.yml", "custom");
         map.put("custom@2.4.8.yml", "custom");
+        // The 1.0.0-beta.1 files, shipped under the earlier name Battle Motion.
+        for (String preset : List.of("badlion", "custom", "kohi", "legacy-1.7", "minehq", "mmc", "signature",
+                "velt", "ct8c", "modern-combo", "modern-uplift", "modern-vanilla")) {
+            map.put(preset + "@1.0.0-beta.1.yml", preset);
+        }
         return map;
     }
 
@@ -119,11 +126,11 @@ class SupersededBundleHashTest {
                 "arbitrary text must never match");
         assertFalse(SupersededPresets.isSupersededBundleText("kohi", null),
                 "null text must never match");
-        // velt has no superseded revision (combos moot at 0.1 survival) — any text is
-        // an owner edit; an unknown preset name likewise.
+        // velt's only archived revision is the 1.0.0-beta.1 file — the CURRENT velt
+        // bundle must never match; an unknown preset name likewise.
         assertFalse(SupersededPresets.isSupersededBundleText("velt",
                         read("profiles/" + ConfigStore.bundledFolder("velt") + "/velt.yml")),
-                "velt carries no superseded revision");
+                "the current velt bundle must not be a superseded revision");
         assertFalse(SupersededPresets.isSupersededBundleText("nope", "anything\n"),
                 "an unknown preset must never match");
     }

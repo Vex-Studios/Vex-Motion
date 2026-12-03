@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Pins the byte-identity archive behind the pristine Combat Effects preset
- * upgrade — the effects twin of {@link SupersededBundleHashTest}. The four
+ * upgrade — the effects twin of {@link SupersededBundleHashTest}. The five
  * historical signature.yml revisions are stored verbatim under
  * {@code superseded-effects-bundles/} (extracted from the shipped tags); the
  * hashes in {@link SupersededEffectsPresets} were hand-computed when each round
@@ -38,6 +38,7 @@ class SupersededEffectsBundleHashTest {
         map.put("signature@2.5.5.yml", "signature");
         map.put("signature@2.6.2.yml", "signature");
         map.put("signature@2.7.0.yml", "signature");
+        map.put("signature@1.0.0-beta.1.yml", "signature");
         return map;
     }
 

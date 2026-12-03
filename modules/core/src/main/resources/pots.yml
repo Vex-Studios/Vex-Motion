@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — the POTS family (/potfill + fast pots)
+#  VexMotion — the POTS family (/potfill + fast pots)
 #
 #  Settings only: the on/off switches live in config.yml under modules:
 #  (modules.pot-fill and modules.fast-pots — both default OFF). These are
@@ -19,9 +19,9 @@
 #                  it as the default op-gated node, or point it at a rank node
 #                  (e.g. "server.kit.pots") to grant it to a group. A player
 #                  without it is refused with a message; the default is
-#                  "mental.pots.fill".
+#                  "vexmotion.pots.fill".
 # cost-per-potion: the price charged PER potion filled, through Vault (a soft,
-#                  optional dependency — Mental never hard-depends on it).
+#                  optional dependency — VexMotion never hard-depends on it).
 #                    0    → free; no economy plugin is needed at all (the
 #                           default).
 #                    > 0  → each filled potion costs this much. The fill is a
@@ -31,12 +31,12 @@
 #                           refuses honestly (it never fills for free) and one
 #                           line is logged at enable.
 #pot-fill:
-#  permission: "mental.pots.fill"
+#  permission: "vexmotion.pots.fill"
 #  cost-per-potion: 0.0
 
 # Fast pots, active when modules.fast-pots is true (config.yml). Redirects a
 # steeply-thrown splash potion just in front of your own feet within a bounded
-# speed band — the classic "fast pot" self-heal, made reliable. Mental re-aims
+# speed band — the classic "fast pot" self-heal, made reliable. VexMotion re-aims
 # the potion at where your feet WILL be by the time it lands (leading slightly
 # so you run INTO the cloud). Throws shallower than the angle are left
 # completely untouched, and LINGERING potions are never redirected (this aids

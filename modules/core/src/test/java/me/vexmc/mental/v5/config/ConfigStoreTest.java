@@ -171,6 +171,47 @@ class ConfigStoreTest {
     }
 
     @Test
+    void untouchedBattleMotionFilesPickUpTheVexMotionWording() throws Exception {
+        ConfigStore store = store();
+        store.ensureDefaultFiles();
+        // An install made with 1.0.0-beta.1 (shipped as Battle Motion) still carries the
+        // Mental wording in its untouched preset files. Each one must upgrade in place.
+        Path bundle = dataFolder.resolve(ConfigStore.BUNDLES_DIR).resolve("vanilla.yml");
+        Files.writeString(profile("signature"), archived("signature@1.0.0-beta.1.yml"), StandardCharsets.UTF_8);
+        Files.writeString(profile("modern-uplift"), archived("modern-uplift@1.0.0-beta.1.yml"),
+                StandardCharsets.UTF_8);
+        Files.writeString(effectsPreset("signature"),
+                resource("superseded-effects-bundles/signature@1.0.0-beta.1.yml"), StandardCharsets.UTF_8);
+        Files.writeString(bundle, resource("superseded-rules-bundles/vanilla@1.0.0-beta.1.yml"),
+                StandardCharsets.UTF_8);
+
+        store.ensureDefaultFiles();
+
+        assertEquals(currentBundle("signature"), Files.readString(profile("signature"), StandardCharsets.UTF_8));
+        assertEquals(currentBundle("modern-uplift"),
+                Files.readString(profile("modern-uplift"), StandardCharsets.UTF_8));
+        assertEquals(resource("effects/presets/signature.yml"),
+                Files.readString(effectsPreset("signature"), StandardCharsets.UTF_8));
+        assertEquals(resource("bundles/vanilla.yml"), Files.readString(bundle, StandardCharsets.UTF_8));
+        assertFalse(Files.readString(bundle, StandardCharsets.UTF_8).contains("Mental"),
+                "the upgraded bundle must carry the VexMotion wording");
+    }
+
+    @Test
+    void anEditedBattleMotionFileIsNeverTouched() throws Exception {
+        ConfigStore store = store();
+        store.ensureDefaultFiles();
+        Path bundle = dataFolder.resolve(ConfigStore.BUNDLES_DIR).resolve("signature.yml");
+        String edited = resource("superseded-rules-bundles/signature@1.0.0-beta.1.yml") + "# my note\n";
+        Files.writeString(bundle, edited, StandardCharsets.UTF_8);
+
+        store.ensureDefaultFiles();
+
+        assertEquals(edited, Files.readString(bundle, StandardCharsets.UTF_8),
+                "an owner-edited bundle keeps its bytes, old wording included");
+    }
+
+    @Test
     void unTunedSignaturePresetUpgradesToTheVerticalTuning() throws Exception {
         ConfigStore store = store();
         Files.createDirectories(profile("signature").getParent());

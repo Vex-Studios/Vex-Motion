@@ -19,7 +19,7 @@
 #      vz = old.z/2 − dir.z·strength
 #
 #  That is the `vertical-shape: ct8c-split` below. The horizontal is the modern
-#  two-stage knock Mental already ships: a positional BASE knock away from the
+#  two-stage knock VexMotion already ships: a positional BASE knock away from the
 #  attacker, then (while sprinting / with Knockback) a yaw-directed EXTRA knock
 #  — each a full application of the CT8c knockback function, so the sprint push
 #  re-stamps the grounded vertical exactly as the decompiled code does.

@@ -4,7 +4,7 @@
 #  The most-shared knockback preset in the legacy ecosystem, confirmed
 #  across three independent sources and matching the archived kohi2016
 #  values byte-for-byte (sprytex/Knockback-Values, verified 2026-06-12).
-#  Kohi published these as a friction DIVISOR of 2.0 — Mental's friction is
+#  Kohi published these as a friction DIVISOR of 2.0 — VexMotion's friction is
 #  the SURVIVING FRACTION, so 2.0 ÷ becomes 0.5 here.
 #
 #  Original knobs:  friction 2.0 ÷ · horizontal 0.35 · vertical 0.35 ·
@@ -46,7 +46,7 @@ knockback:
   limits:
     vertical: 0.4
     # 0.0 since 2.4.7: a knock never points DOWN. The archived config carried
-    # no vertical floor knob (-3.9 was Mental's schema filler); the ADD
+    # no vertical floor knob (-3.9 was VexMotion's schema filler); the ADD
     # vertical (vy x friction.y + base.vertical) went negative once a falling
     # victim's residual vy passed -0.87 (sprint) — a downward combo hit the
     # real server's flat play never produced. Restore -3.9 to unfloor.

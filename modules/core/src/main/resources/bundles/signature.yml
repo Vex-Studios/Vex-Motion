@@ -3,10 +3,10 @@
 # ─────────────────────────────────────────────────────────────────────────────
 #
 #  A rules bundle is a MACRO, not a mode. Applying it writes every toggle below
-#  into Mental's machine overlay in one atomic reload; editing this file changes
+#  into VexMotion's machine overlay in one atomic reload; editing this file changes
 #  what a FUTURE apply does, not the running server.
 #
-#  This is Mental's own headline configuration: the full classic 1.7/1.8 combat
+#  This is VexMotion's own headline configuration: the full classic 1.7/1.8 combat
 #  rule set turned ON, the delivery ENGINE turned ON (stated explicitly, so the
 #  bundle lands the server in a fully-known state regardless of what preceded it),
 #  and every Combat Test 8c feature turned OFF. It selects the `signature`
@@ -18,7 +18,7 @@
 #  is left exactly as configured.
 
 display-name: "Signature"
-description: "Mental's classic 1.7/1.8 combat feel — every era rule on, the full delivery engine on, CT8c off."
+description: "VexMotion's classic 1.7/1.8 combat feel — every era rule on, the full delivery engine on, CT8c off."
 
 # The knockback feel and cosmetic tune the classic experience ships with.
 knockback-profile: signature

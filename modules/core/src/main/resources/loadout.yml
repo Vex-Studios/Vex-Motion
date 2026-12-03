@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — the Loadout family (off-hand + crafting restrictions)
+#  VexMotion — the Loadout family (off-hand + crafting restrictions)
 #
 #  Settings only: the on/off switches live in config.yml under modules:
 #  (modules.disable-offhand and modules.disable-crafting — both default

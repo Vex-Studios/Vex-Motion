@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — knockback selection and the knockback-family mechanics
+#  VexMotion — knockback selection and the knockback-family mechanics
 #
 #  The melee knockback FEEL lives in profiles/<name>.yml — one file per
 #  profile, presets regenerated when missing. This file decides which
@@ -18,7 +18,7 @@ knockback:
   #   velt         VeltPvP's archived values — the residual-wipe shape
   #   mmc          Minemen Club's archived dev123 (2017) values
   #   lunar        Lunar Network's archived Season 5 values
-  #   signature    Mental's own — velt's wipe feel, airborne combo hits
+  #   signature    VexMotion's own — velt's wipe feel, airborne combo hits
   #                trimmed 8% to hold the reach pocket
   #   modern-vanilla  the byte-exact Paper 26.1.2 melee formula (the modern feel)
   #   modern-uplift   the modern formula without the mid-air slam
@@ -32,7 +32,7 @@ knockback:
   profile: legacy-1.7
 
   # Per-world overrides: world name -> profile name. Worlds not listed use
-  # the default profile. A per-player override (the API or /mental kb set)
+  # the default profile. A per-player override (the API or /vexmotion kb set)
   # beats both.
   per-world: {}
   #  example_world: kohi

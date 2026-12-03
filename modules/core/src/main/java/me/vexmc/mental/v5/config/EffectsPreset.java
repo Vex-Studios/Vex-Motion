@@ -48,7 +48,7 @@ public record EffectsPreset(
      */
     static final EffectsPreset FALLBACK = new EffectsPreset(
             DEFAULT_NAME, "Signature",
-            "Mental's own tune — the layered hit chord, the low-health chirp, and the full death strike.",
+            "VexMotion's own tune — the layered hit chord, the low-health chirp, and the full death strike.",
             HitFeedbackSettings.DEFAULTS,
             DamageIndicatorsSettings.DEFAULTS,
             DeathEffectsSettings.DEFAULTS);

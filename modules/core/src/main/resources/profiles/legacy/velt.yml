@@ -2,7 +2,7 @@
 #  velt — VeltPvP's archived HCF knockback
 #
 #  Archived values from VeltPvP (sprytex/Knockback-Values, fetched and
-#  verified 2026-06-12). Published as a friction DIVISOR of 10.0 — Mental's
+#  verified 2026-06-12). Published as a friction DIVISOR of 10.0 — VexMotion's
 #  friction is the SURVIVING FRACTION, so 10.0 ÷ becomes 0.1 here: the
 #  victim's residual motion is essentially WIPED on every hit.
 #

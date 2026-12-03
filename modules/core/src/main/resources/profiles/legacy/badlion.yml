@@ -4,7 +4,7 @@
 #  Archived values from Badlion's PotPvP ladder, cross-confirmed
 #  byte-identical in two independent archives (threeamnewacc/Server-Archive
 #  PotPvP.txt and sprytex/Knockback-Values badlions12 nodebuff, fetched and
-#  verified 2026-06-12). Published as a friction DIVISOR of 2.0 — Mental's
+#  verified 2026-06-12). Published as a friction DIVISOR of 2.0 — VexMotion's
 #  friction is the SURVIVING FRACTION, so 2.0 ÷ becomes 0.5 here.
 #
 #  Original knobs:  friction 2.0 ÷ · horizontal 0.34 · vertical 0.34 ·

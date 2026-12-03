@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — the Combo Solver family (combo-hold + combo-reach-handicap)
+#  VexMotion — the Combo Solver family (combo-hold + combo-reach-handicap)
 #
 #  Settings only: the on/off switches live in config.yml under modules:
 #  (modules.combo-hold and modules.combo-reach-handicap — both default OFF).

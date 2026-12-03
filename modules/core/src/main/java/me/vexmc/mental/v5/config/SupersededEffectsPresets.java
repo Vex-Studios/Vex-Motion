@@ -52,7 +52,12 @@ public final class SupersededEffectsPresets {
                     // absolute crit-threshold-hearts with crit-threshold-percent
                     // (of the victim's max health); a pristine install upgrades in
                     // place to the percent margin.
-                    "808396ddabc6d91047ceda223cbe04c8a9a31a092fa63442f3327957cce973db"));
+                    "808396ddabc6d91047ceda223cbe04c8a9a31a092fa63442f3327957cce973db",
+                    // The 1.0.0-beta.1 signature.yml, shipped under the earlier name
+                    // Battle Motion — same values, but its header and description
+                    // still named Mental; a pristine install upgrades in place to
+                    // the VexMotion wording.
+                    "b54323229c3a1d80b00555170e4737172939458ee40af41a582f0c639a527efa"));
 
     private SupersededEffectsPresets() {}
 
