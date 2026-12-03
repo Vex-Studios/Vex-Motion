@@ -17,27 +17,65 @@ class LegacyDataMigrationTest {
     Path plugins;
 
     @Test
-    void copiesTheMentalFolderOnFirstBoot() throws Exception {
-        Path legacy = plugins.resolve("Mental");
+    void copiesTheBattleMotionFolderOnFirstBoot() throws Exception {
+        Path legacy = plugins.resolve("BattleMotion");
         Files.createDirectories(legacy.resolve("profiles"));
-        Files.writeString(legacy.resolve("config.yml"), "config-version: 3\n");
+        Files.writeString(legacy.resolve("config.yml"), "config-version: 4\n");
         Files.writeString(legacy.resolve("profiles/mine.yml"), "name: mine\n");
-        Path data = plugins.resolve("BattleMotion");
+        Path data = plugins.resolve("VexMotion");
 
         List<String> log = new ArrayList<>();
         assertTrue(LegacyDataMigration.run(data, log::add));
 
-        assertEquals("config-version: 3\n", Files.readString(data.resolve("config.yml")));
+        assertEquals("config-version: 4\n", Files.readString(data.resolve("config.yml")));
         assertEquals("name: mine\n", Files.readString(data.resolve("profiles/mine.yml")));
-        assertTrue(Files.exists(legacy.resolve("config.yml")), "the old folder must stay untouched");
+        assertEquals("config-version: 4\n", Files.readString(legacy.resolve("config.yml")),
+                "the old folder must stay untouched as a backup");
+        assertTrue(Files.exists(legacy.resolve("profiles/mine.yml")));
         assertEquals(1, log.size());
+        assertTrue(log.get(0).contains("BattleMotion/"), log.get(0));
     }
 
     @Test
-    void neverOverwritesAnExistingBattleMotionConfig() throws Exception {
+    void prefersBattleMotionOverMental() throws Exception {
         Files.createDirectories(plugins.resolve("Mental"));
-        Files.writeString(plugins.resolve("Mental/config.yml"), "old\n");
-        Path data = plugins.resolve("BattleMotion");
+        Files.writeString(plugins.resolve("Mental/config.yml"), "from-mental\n");
+        Files.createDirectories(plugins.resolve("BattleMotion"));
+        Files.writeString(plugins.resolve("BattleMotion/config.yml"), "from-battlemotion\n");
+        Path data = plugins.resolve("VexMotion");
+
+        assertTrue(LegacyDataMigration.run(data, m -> {}));
+        assertEquals("from-battlemotion\n", Files.readString(data.resolve("config.yml")));
+    }
+
+    @Test
+    void fallsBackToTheMentalFolder() throws Exception {
+        Path legacy = plugins.resolve("Mental");
+        Files.createDirectories(legacy);
+        Files.writeString(legacy.resolve("config.yml"), "config-version: 3\n");
+        Path data = plugins.resolve("VexMotion");
+
+        assertTrue(LegacyDataMigration.run(data, m -> {}));
+        assertEquals("config-version: 3\n", Files.readString(data.resolve("config.yml")));
+        assertTrue(Files.exists(legacy.resolve("config.yml")), "the old folder must stay untouched");
+    }
+
+    @Test
+    void aFolderWithAConfigWinsOverAnEmptyNewerOne() throws Exception {
+        Files.createDirectories(plugins.resolve("BattleMotion"));
+        Files.createDirectories(plugins.resolve("Mental"));
+        Files.writeString(plugins.resolve("Mental/config.yml"), "from-mental\n");
+        Path data = plugins.resolve("VexMotion");
+
+        assertTrue(LegacyDataMigration.run(data, m -> {}));
+        assertEquals("from-mental\n", Files.readString(data.resolve("config.yml")));
+    }
+
+    @Test
+    void neverOverwritesAnExistingVexMotionConfig() throws Exception {
+        Files.createDirectories(plugins.resolve("BattleMotion"));
+        Files.writeString(plugins.resolve("BattleMotion/config.yml"), "old\n");
+        Path data = plugins.resolve("VexMotion");
         Files.createDirectories(data);
         Files.writeString(data.resolve("config.yml"), "new\n");
 
@@ -46,8 +84,23 @@ class LegacyDataMigrationTest {
     }
 
     @Test
+    void neverOverwritesFilesAlreadyInTheNewFolder() throws Exception {
+        Path legacy = plugins.resolve("BattleMotion");
+        Files.createDirectories(legacy);
+        Files.writeString(legacy.resolve("config.yml"), "old-config\n");
+        Files.writeString(legacy.resolve("pots.yml"), "old-pots\n");
+        Path data = plugins.resolve("VexMotion");
+        Files.createDirectories(data);
+        Files.writeString(data.resolve("pots.yml"), "new-pots\n");
+
+        assertTrue(LegacyDataMigration.run(data, m -> {}));
+        assertEquals("old-config\n", Files.readString(data.resolve("config.yml")));
+        assertEquals("new-pots\n", Files.readString(data.resolve("pots.yml")));
+    }
+
+    @Test
     void doesNothingWithoutALegacyFolder() {
-        assertFalse(LegacyDataMigration.run(plugins.resolve("BattleMotion"), m -> {}));
-        assertFalse(Files.exists(plugins.resolve("BattleMotion")));
+        assertFalse(LegacyDataMigration.run(plugins.resolve("VexMotion"), m -> {}));
+        assertFalse(Files.exists(plugins.resolve("VexMotion")));
     }
 }

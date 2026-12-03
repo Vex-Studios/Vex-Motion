@@ -1,8 +1,8 @@
-name: BattleMotionTester
+name: VexMotionTester
 version: '${version}'
 main: me.vexmc.mental.tester.MentalTesterPlugin
 api-version: '${apiVersion}'
 folia-supported: true
-description: In-server integration test driver for Battle Motion.
-authors: [BattleClient, owengregson]
-depend: [BattleMotion]
+description: In-server integration test driver for VexMotion.
+authors: [Vex Studios, owengregson]
+depend: [VexMotion]

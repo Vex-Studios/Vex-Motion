@@ -63,7 +63,7 @@ public final class DebugMenu extends Menu {
 
     @Override
     protected @NotNull Component title() {
-        return Component.text("Battle Motion", Brand.PRIMARY, TextDecoration.BOLD)
+        return Component.text("VexMotion", Brand.PRIMARY, TextDecoration.BOLD)
                 .append(Component.text(" · ", Brand.MUTED))
                 .append(Component.text("Debug", Palette.system().accent()));
     }

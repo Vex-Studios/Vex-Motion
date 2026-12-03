@@ -1,71 +1,116 @@
-name: BattleMotion
+name: VexMotion
 version: '${version}'
 main: me.vexmc.mental.v5.MentalPluginV5
 api-version: '${apiVersion}'
 folia-supported: true
-description: Battle Motion — classic 1.7/1.8 combat for modern servers — era knockback and hit registration, latency compensation, and an optional full 1.8 ruleset.
-authors: [BattleClient, owengregson]
-website: https://github.com/BattleClientt/battlemotion
+description: VexMotion — classic 1.7/1.8 combat for modern servers — era knockback and hit registration, latency compensation, and an optional full 1.8 ruleset.
+authors: [Vex Studios, owengregson]
+website: https://github.com/Vex-Studios/Vex-Motion
+# The plugin's earlier names, so other plugins that depend on or look up
+# "BattleMotion" (or upstream "Mental") keep finding it. Servers too old to know
+# the key simply ignore it. Remove the old BattleMotion jar when installing this one.
+provides: [BattleMotion, Mental]
 # Optional — the kill-title death effect and GUI text render %placeholders%
-# through PlaceholderAPI when it is present. Battle Motion never build-depends on it;
+# through PlaceholderAPI when it is present. VexMotion never build-depends on it;
 # absent, the raw text is shown untouched (zero-touch). Soft-depend so PAPI
-# loads first when installed, and Battle Motion still loads fine when it is not.
+# loads first when installed, and VexMotion still loads fine when it is not.
 softdepend: [PlaceholderAPI]
 
 commands:
-  battlemotion:
-    description: Open the Battle Motion management menu in-game; reload the config from the console; /battlemotion debug subscribe streams debug output to your chat.
-    # `mental` and `mtl` are kept as aliases so existing muscle memory, scripts
-    # and docs from the upstream Mental plugin keep working.
-    aliases: [mental, mtl]
-    permission: battlemotion.command.use
+  vexmotion:
+    description: Open the VexMotion management menu in-game; reload the config from the console; /vexmotion debug subscribe streams debug output to your chat.
+    # The earlier command names stay as aliases so existing muscle memory,
+    # scripts and docs keep working.
+    aliases: [battlemotion, mental, mtl]
+    permission: vexmotion.command.use
 
 permissions:
-  battlemotion.*:
-    description: Grants every Battle Motion permission.
+  vexmotion.*:
+    description: Grants every VexMotion permission.
     default: op
     children:
+      vexmotion.command.use: true
+      vexmotion.command.reload: true
+      vexmotion.command.debug: true
+      vexmotion.pots.fill: true
+  vexmotion.command.use:
+    # Opens the in-game management menu — every setting (modules, the global
+    # knockback profile, compatibility, debug) is administered there.
+    description: Open the VexMotion management menu.
+    default: op
+  vexmotion.command.reload:
+    description: Reload the configuration (console fallback — the menu has a reload button).
+    default: op
+  vexmotion.command.debug:
+    # Streams verbose debug lines to the admin's own chat (/vexmotion debug
+    # subscribe, or the Debug menu tile) — the player-facing half of the debug
+    # sink model. Cleared on quit.
+    description: Subscribe your chat to VexMotion's verbose debug output.
+    default: op
+  vexmotion.pots.fill:
+    # The default node /potfill checks (pots.yml can point it at another node).
+    description: Use /potfill to fill empty slots with splash healing potions.
+    default: op
+
+  # Legacy nodes from the plugin's earlier names — Battle Motion (battlemotion.*)
+  # and upstream Mental (mental.*). Kept so servers that already granted them
+  # through a permissions plugin keep working: each one implies its vexmotion.*
+  # counterpart, and the commands also check the legacy node directly.
+  battlemotion.*:
+    description: Legacy alias — grants every VexMotion permission.
+    default: false
+    children:
+      vexmotion.*: true
       battlemotion.command.use: true
       battlemotion.command.reload: true
       battlemotion.command.debug: true
+      battlemotion.pots.fill: true
   battlemotion.command.use:
-    # Opens the in-game management menu — every setting (modules, the global
-    # knockback profile, compatibility, debug) is administered there.
-    description: Open the Battle Motion management menu.
-    default: op
-  battlemotion.command.reload:
-    description: Reload the configuration (console fallback — the menu has a reload button).
-    default: op
-  battlemotion.command.debug:
-    # Streams verbose debug lines to the admin's own chat (/battlemotion debug
-    # subscribe, or the Debug menu tile) — the player-facing half of the debug
-    # sink model. Cleared on quit.
-    description: Subscribe your chat to Battle Motion's verbose debug output.
-    default: op
-
-  # Legacy upstream (Mental) nodes. Kept so servers that already granted
-  # mental.* through a permissions plugin keep working: the command checks the
-  # new node OR the legacy one, and the legacy wildcard implies the new nodes.
-  mental.*:
-    description: Legacy alias — grants every Battle Motion permission.
+    description: Legacy alias of vexmotion.command.use.
     default: false
     children:
-      battlemotion.*: true
+      vexmotion.command.use: true
+  battlemotion.command.reload:
+    description: Legacy alias of vexmotion.command.reload.
+    default: false
+    children:
+      vexmotion.command.reload: true
+  battlemotion.command.debug:
+    description: Legacy alias of vexmotion.command.debug.
+    default: false
+    children:
+      vexmotion.command.debug: true
+  battlemotion.pots.fill:
+    description: Legacy alias of vexmotion.pots.fill.
+    default: false
+    children:
+      vexmotion.pots.fill: true
+  mental.*:
+    description: Legacy alias — grants every VexMotion permission.
+    default: false
+    children:
+      vexmotion.*: true
       mental.command.use: true
       mental.command.reload: true
       mental.command.debug: true
+      mental.pots.fill: true
   mental.command.use:
-    description: Legacy alias of battlemotion.command.use.
+    description: Legacy alias of vexmotion.command.use.
     default: false
     children:
-      battlemotion.command.use: true
+      vexmotion.command.use: true
   mental.command.reload:
-    description: Legacy alias of battlemotion.command.reload.
+    description: Legacy alias of vexmotion.command.reload.
     default: false
     children:
-      battlemotion.command.reload: true
+      vexmotion.command.reload: true
   mental.command.debug:
-    description: Legacy alias of battlemotion.command.debug.
+    description: Legacy alias of vexmotion.command.debug.
     default: false
     children:
-      battlemotion.command.debug: true
+      vexmotion.command.debug: true
+  mental.pots.fill:
+    description: Legacy alias of vexmotion.pots.fill.
+    default: false
+    children:
+      vexmotion.pots.fill: true

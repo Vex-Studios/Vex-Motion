@@ -1,15 +1,15 @@
 # The Gradle dependency graph, submitted explicitly — and filtered to what
-# Battle Motion actually ships.
+# VexMotion actually ships.
 #
 # This workflow replaces GitHub's "automatic dependency submission" repo
 # setting (now disabled). That resolver walked EVERY resolvable configuration,
 # so the graph was dominated by dependencies that never reach a server:
 # paper-api is compileOnly, and its transitives (netty 4.1.x, snakeyaml 1.28,
 # guava 21.0, gson 2.8.8, commons-lang 2.6) are the SERVER's own libraries —
-# Battle Motion compiles against them and shares the live server's copies at runtime,
+# VexMotion compiles against them and shares the live server's copies at runtime,
 # never bundles them (the relocation/verifyJdk8Api gates assert exactly that).
 # Every CVE published against those server-owned versions opened a Dependabot
-# alert Battle Motion can do nothing about (61 of them at cleanup time), drowning the
+# alert VexMotion can do nothing about (61 of them at cleanup time), drowning the
 # signal for dependencies we DO ship.
 #
 # DEPENDENCY_GRAPH_INCLUDE_CONFIGURATIONS=runtimeClasspath keeps the graph to
@@ -17,7 +17,7 @@
 # project modules, per subproject. compileOnly (paper-api and friends),
 # test configurations, and buildscript/plugin internals (plexus, junit 4)
 # stay out — so Dependabot alerts from here on mean "a library inside
-# BattleMotion-<version>.jar is vulnerable", which is precisely the alert worth
+# VexMotion-<version>.jar is vulnerable", which is precisely the alert worth
 # waking up for.
 name: dependency-submission
 

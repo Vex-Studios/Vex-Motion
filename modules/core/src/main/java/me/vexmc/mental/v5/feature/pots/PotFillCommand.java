@@ -3,6 +3,7 @@ package me.vexmc.mental.v5.feature.pots;
 import java.util.List;
 import java.util.function.Supplier;
 import me.vexmc.mental.platform.Scheduling;
+import me.vexmc.mental.v5.command.MentalCommand;
 import me.vexmc.mental.v5.config.settings.PotFillSettings;
 import me.vexmc.mental.v5.text.TextPort;
 import net.kyori.adventure.text.Component;
@@ -10,6 +11,7 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permissible;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -48,6 +50,18 @@ public final class PotFillCommand extends Command {
         this.scheduling = scheduling;
     }
 
+    /**
+     * The configured node; when it is still the default {@code vexmotion.pots.fill}, the
+     * same node under the earlier {@code battlemotion.} and {@code mental.} roots passes
+     * too, so grants made before the rename keep working.
+     */
+    static boolean permitted(@NotNull Permissible player, @NotNull String node) {
+        if (PotFillSettings.DEFAULT_PERMISSION.equals(node)) {
+            return MentalCommand.allowed(player, node);
+        }
+        return player.hasPermission(node);
+    }
+
     @Override
     public boolean execute(@NotNull CommandSender sender, @NotNull String label, @NotNull String[] args) {
         PotFillSettings config = settings.get();
@@ -55,7 +69,7 @@ public final class PotFillCommand extends Command {
             send(sender, "&cOnly a player can fill their own inventory.");
             return true;
         }
-        if (!player.hasPermission(config.permission())) {
+        if (!permitted(player, config.permission())) {
             send(sender, "&cYou do not have permission to fill potions (" + config.permission() + ").");
             return true;
         }
