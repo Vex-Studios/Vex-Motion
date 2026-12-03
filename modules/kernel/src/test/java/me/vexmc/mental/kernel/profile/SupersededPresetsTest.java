@@ -17,11 +17,19 @@ import org.junit.jupiter.api.Test;
  */
 class SupersededPresetsTest {
 
+    /**
+     * The signature description as it shipped in those revisions (before the rename to
+     * VexMotion); the archived revisions carry it verbatim.
+     */
+    private static final String SHIPPED_DESCRIPTION = "Mental's signature feel — velt's residual wipe and full sprint"
+            + " horizontal, tuned to hold the combo reach pocket (airborne"
+            + " hits trimmed h x0.92 / v x0.98, base vertical 0.365).";
+
     /** The signature as shipped 2.2.1 → 2.3.1: current values, pace scaling absent (OFF). */
     private static KnockbackProfile prePaceSignature() {
         KnockbackProfile s = Presets.SIGNATURE;
         return new KnockbackProfile(
-                s.name(), s.displayName(), s.description(), s.base(), s.verticalMode(), s.extra(),
+                s.name(), s.displayName(), SHIPPED_DESCRIPTION, s.base(), s.verticalMode(), s.extra(),
                 s.wtapExtra(), s.friction(), s.limits(), s.air(), s.add(), s.rangeReduction(),
                 s.sprintFactor(), s.combos(), s.meleeDelivery(), s.projectileDelivery(),
                 s.resistance(), s.shieldBlockingCancels()); // 17-arg ⇒ PaceScaling.OFF
@@ -57,7 +65,7 @@ class SupersededPresetsTest {
     private static KnockbackProfile pristine240Signature() {
         KnockbackProfile s = Presets.SIGNATURE;
         return new KnockbackProfile(
-                s.name(), s.displayName(), s.description(), s.base(), s.verticalMode(), s.extra(),
+                s.name(), s.displayName(), SHIPPED_DESCRIPTION, s.base(), s.verticalMode(), s.extra(),
                 s.wtapExtra(), s.friction(), s.limits(), s.air(), s.add(), s.rangeReduction(),
                 s.sprintFactor(), s.combos(), s.meleeDelivery(), s.projectileDelivery(),
                 s.resistance(), s.shieldBlockingCancels(),

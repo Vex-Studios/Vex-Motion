@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — ping-aware knockback compensation
+#  VexMotion — ping-aware knockback compensation
 #
 #  Predicts whether the victim is already on the ground on their own screen
 #  and corrects the server's stale view before knockback is computed. The

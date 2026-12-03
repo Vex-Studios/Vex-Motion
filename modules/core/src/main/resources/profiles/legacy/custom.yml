@@ -3,7 +3,7 @@
 #
 #  The full schema, every knob explained, starting from legacy-1.7 values.
 #  Select it in knockback.yml (profile: custom), per world, or per player
-#  (/mental kb set custom <player>). Copy this file under any name to make
+#  (/vexmotion kb set custom <player>). Copy this file under any name to make
 #  more profiles — every profiles/*.yml is loaded.
 #
 #  ⚠ THE #1 PORTING HAZARD when importing configs from 1.8 forks:
@@ -123,7 +123,7 @@ knockback:
     # pool), legacy (probabilistic all-or-nothing, the era's rule), or
     # scaling (deterministic 1 - resistance).
     armor-resistance: none
-    # Skip Mental knockback when a shield absorbed the hit.
+    # Skip VexMotion knockback when a shield absorbed the hit.
     shield-blocking-cancels: true
 
   # ── speed-scaling ──────────────────────────────────────────────────────
@@ -157,7 +157,7 @@ knockback:
   # surface INSTEAD of the legacy knobs (base/extra/friction/wtap-extra/
   # range-reduction/speed-scaling all go inert while modern is selected). See
   # profiles/modern-vanilla.yml for the vanilla feel, modern-uplift and
-  # modern-combo for Mental's own example tunings.
+  # modern-combo for VexMotion's own example tunings.
   formula: legacy
 
   # ── modern ───────────────────────────────────────────────────────────────

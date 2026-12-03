@@ -1,10 +1,10 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  Mental — Combat Effects preset: custom
+#  VexMotion — Combat Effects preset: custom
 #
 #  YOURS. This preset exists to be edited: it starts as an exact copy of
 #  signature's VALUES so you tune from a complete, working feel rather
 #  than from silence. Select it in effects.yml (effects.preset: custom)
-#  or through the in-game GUI, then change anything below — Mental never
+#  or through the in-game GUI, then change anything below — VexMotion never
 #  overwrites this file (it is extracted once, only when missing), and
 #  deleting it regenerates this pristine signature-valued copy.
 #
@@ -148,7 +148,7 @@ damage-indicators:
 #   firework:
 #     colors:   the blast colors as RRGGBB hex strings (a leading # is
 #               tolerated). Vanilla's firework PARTICLE carries no color on
-#               the wire, so Mental does what vanilla itself does: the colors
+#               the wire, so VexMotion does what vanilla itself does: the colors
 #               ride a packet-only rocket's item data and the client renders
 #               the colored explosion when it detonates (entity status 17).
 #               An EMPTY list launches no firework at all. One inherent side
@@ -183,7 +183,7 @@ death-effects:
   # kill-title: the big title + subtitle flashed to the KILLER at the moment
   # they kill an ENEMY player — PvP only, never a mob/environmental death and
   # never a self-kill. Both lines translate '&' colour codes and, when
-  # PlaceholderAPI is installed, its %placeholders%. Mental's own tokens are
+  # PlaceholderAPI is installed, its %placeholders%. VexMotion's own tokens are
   # substituted first:
   #   {NAME} / {VICTIM}   the player you just killed
   #   {KILLER}            you (the killer)

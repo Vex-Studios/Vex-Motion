@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 #
 #  A rules bundle is a MACRO, not a mode. Applying it (the Combat Presets screen
-#  in /mental, or the API) writes every toggle below into Mental's machine overlay
+#  in /vexmotion, or the API) writes every toggle below into VexMotion's machine overlay
 #  in one atomic reload — nothing here runs on its own, and there is no live
 #  "active bundle" afterward. Editing this file changes what a FUTURE apply does;
 #  it does not change the running server until you apply the bundle again.
@@ -12,7 +12,7 @@
 #  1.16_combat-6 experimental snapshot) and turns OFF every classic 1.7/1.8 rule,
 #  so the two never fight. The delivery ENGINE (hit registration, w-tap reads,
 #  the knockback pipeline, latency compensation, the rod/projectile knocks) is
-#  deliberately NOT listed — that machinery is why Mental is installed, and a
+#  deliberately NOT listed — that machinery is why VexMotion is installed, and a
 #  bundle never reaches in to disable it. The CT8c defaults ARE the CT8c values,
 #  so there are no `settings:` overrides to carry.
 #

@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────
-#  legacy-1.7 — the 1.7.10 combat model (Mental's default)
+#  legacy-1.7 — the 1.7.10 combat model (VexMotion's default)
 #
 #  Vanilla-era knockback values with 1.7.10 DELIVERY: the server never
 #  reverted a victim's motion after knockback, so quick successive hits

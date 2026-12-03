@@ -219,7 +219,7 @@ public final class Presets {
     public static final KnockbackProfile SIGNATURE = new KnockbackProfile(
             "signature",
             "Signature",
-            "Mental's signature feel — velt's residual wipe and full sprint"
+            "VexMotion's signature feel — velt's residual wipe and full sprint"
                     + " horizontal, tuned to hold the combo reach pocket (airborne"
                     + " hits trimmed h x0.92 / v x0.98, base vertical 0.365).",
             new Push(0.325, 0.365),
@@ -294,7 +294,7 @@ public final class Presets {
     public static final KnockbackProfile MODERN_UPLIFT = new KnockbackProfile(
             "modern-uplift",
             "Modern (Uplift)",
-            "Mental's own — the modern 26.1.2 math without the mid-air slam,"
+            "VexMotion's own — the modern 26.1.2 math without the mid-air slam,"
                     + " vertical floored at 0.0.",
             new Push(0.4, 0.4),
             VerticalMode.ADD,
@@ -324,7 +324,7 @@ public final class Presets {
     public static final KnockbackProfile MODERN_COMBO = new KnockbackProfile(
             "modern-combo",
             "Modern (Combo)",
-            "Mental's own — the modern 26.1.2 math with 1.7-style residual"
+            "VexMotion's own — the modern 26.1.2 math with 1.7-style residual"
                     + " compounding (combos on, tracker wire).",
             new Push(0.4, 0.4),
             VerticalMode.ADD,

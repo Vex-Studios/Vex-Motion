@@ -1,7 +1,7 @@
 # ──────────────────────────────────────────────────────────────────────────
 #  modern-uplift — the modern formula WITHOUT the mid-air slam
 #
-#  Mental's OWN tuning of the Paper 26.1.2 melee formula: the same two-stage
+#  An original tuning (from upstream Mental) of the Paper 26.1.2 melee formula: the same two-stage
 #  math (a positional base knock then a yaw-directed sprint/enchant extra, each
 #  halving the surviving motion and scaling its added strength by
 #  (1 - knockback-resistance)) but with the mid-air slam turned OFF
@@ -16,7 +16,7 @@
 #  For the modern formula in full, see modern-vanilla.yml.
 # ──────────────────────────────────────────────────────────────────────────
 display-name: Modern (Uplift)
-description: "Mental's own — the modern 26.1.2 math without the mid-air slam, vertical floored at 0.0."
+description: "VexMotion's own — the modern 26.1.2 math without the mid-air slam, vertical floored at 0.0."
 
 knockback:
   formula: modern
