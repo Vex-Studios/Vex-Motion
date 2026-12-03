@@ -15,8 +15,8 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class Brand {
 
-    /** Battle Client signature red (#FF2D55). Legacy (pre-1.16) clients get the nearest §-colour. */
-    public static final TextColor PRIMARY = TextColor.color(0xFF2D55);
+    /** Vex cobalt (#494FDF). Legacy (pre-1.16) clients get the nearest §-colour. */
+    public static final TextColor PRIMARY = TextColor.color(0x494FDF);
     public static final NamedTextColor SECONDARY = NamedTextColor.YELLOW;
     public static final NamedTextColor TEXT = NamedTextColor.WHITE;
     public static final NamedTextColor MUTED = NamedTextColor.GRAY;
@@ -25,7 +25,7 @@ public final class Brand {
     public static final NamedTextColor ACCENT = NamedTextColor.AQUA;
 
     private static final Component PREFIX =
-            Component.text("Battle Motion", PRIMARY, TextDecoration.BOLD);
+            Component.text("VexMotion", PRIMARY, TextDecoration.BOLD);
 
     private Brand() {}
 

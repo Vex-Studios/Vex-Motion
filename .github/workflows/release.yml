@@ -190,10 +190,10 @@ jobs:
 
   # The Folia gate — release-only (ci: "release" in project/support-matrix.json). Boots
   # a real Folia server (fetched from the Folia project on the PaperMC API by the
-  # RunServer's Folia downloads service) with Battle Motion + the tester, which
+  # RunServer's Folia downloads service) with VexMotion + the tester, which
   # runtime-detects Folia and runs the boot suite + the Folia combat smoke (a
   # same-region fake pair driven on their owning region threads, journal-asserted
-  # — the first live combat coverage Battle Motion has on Folia; Task 5.6). Release-only
+  # — the first live combat coverage VexMotion has on Folia; Task 5.6). Release-only
   # on purpose: an extra real server per PR is too costly, and Folia's own runtime
   # (26.x) requires JDK 25.
   folia:
@@ -273,7 +273,7 @@ jobs:
       - name: Locate jar
         id: jar
         run: |
-          jar=$(ls modules/core/build/libs/BattleMotion-*.jar | head -n1)
+          jar=$(ls modules/core/build/libs/VexMotion-*.jar | head -n1)
           echo "path=$jar" >> "$GITHUB_OUTPUT"
           echo "name=$(basename "$jar")" >> "$GITHUB_OUTPUT"
 
@@ -350,7 +350,7 @@ jobs:
         with:
           tag_name: ${{ needs.detect.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: Battle Motion ${{ needs.detect.outputs.tag }}
+          name: VexMotion ${{ needs.detect.outputs.tag }}
           body_path: release-notes.md
           files: |
             ${{ steps.jar.outputs.path }}

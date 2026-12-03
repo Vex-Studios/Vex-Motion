@@ -54,7 +54,7 @@ public final class FamilyMenu extends Menu {
 
     @Override
     protected @NotNull Component title() {
-        return Component.text("Battle Motion", Brand.PRIMARY, TextDecoration.BOLD)
+        return Component.text("VexMotion", Brand.PRIMARY, TextDecoration.BOLD)
                 .append(Component.text(" · ", Brand.MUTED))
                 .append(Component.text(family.displayName(), theme.accent()));
     }

@@ -1,8 +1,8 @@
-# Battle Motion — architecture
+# VexMotion — architecture
 
 Latency-compensated 1.7.10 combat for Paper 1.9.4 → 26.x (+ Folia).
 
-Battle Motion is a fork of [Mental](https://github.com/owengregson/Mental) by Owen
+VexMotion is a fork of [Mental](https://github.com/owengregson/Mental) by Owen
 Gregson (MIT). Java package names (`me.vexmc.mental…`) and relocation prefixes are
 intentionally kept as in upstream so upstream fixes stay easy to merge.
 
@@ -41,7 +41,7 @@ Classloading down to Java 8 is an **artifact-level** fork (no source touched):
 jvmdg `DowngradeJar` (class-v52 base + `multiReleaseOriginal` original v61 under
 `META-INF/versions/17`) → `ShadeJar` (distinct per-plugin runtime prefixes,
 `me/vexmc/mental/lib/jvmdg` vs `…/tester/lib/jvmdg`) → the canonical jar
-(`BattleMotion-<version>.jar`).
+(`VexMotion-<version>.jar`).
 
 Four gates run in `check`: `verifyDowngrade`, `verifyJdk8Api`,
 `verifyTesterIsolation`, `verifyRelocation`.
@@ -87,14 +87,14 @@ realm's only Bukkit-adjacent code is the packet parse **rim**
 - **Kernel is additive-only** and Bukkit-free (both build-time asserted).
 - **Never touch the client-side technique contract** (0.6 self-multiplier,
   w-tap, jump-resets).
-- Battle Motion owns knockback + hit delivery (the always-on `DELIVERY` +
+- VexMotion owns knockback + hit delivery (the always-on `DELIVERY` +
   `KNOCKBACK` `Feature` families), and can OPTIONALLY own combat rules via the
   default-OFF `DAMAGE` (armour strength/durability, tool durability, critical
   hits, sword blocking), `CADENCE` (cooldown, sweep, sounds), `SUSTAIN` (golden
   apples, ender-pearl cooldown, player regen, potion durations/values), and
   `LOADOUT` (offhand, crafting, era hitbox reach) families — 16 standalone rule
   `Feature`s (historically ported from OldCombatMechanics). All default OFF;
-  zero-touch and era-exact-no-op defaults hold. Battle Motion ALWAYS applies its
+  zero-touch and era-exact-no-op defaults hold. VexMotion ALWAYS applies its
   own mechanics — there is no OCM coexistence/yielding; the rule features are
   combat-rules-plugin-agnostic (enabling the same rule in two plugins
   double-applies — pick one per rule).

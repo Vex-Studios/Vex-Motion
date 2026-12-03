@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="project/assets/battlemotion-hero-dark.png">
-    <img src="project/assets/hero.svg" width="860" alt="Battle Motion — classic combat, engineered">
+    <img src="project/assets/hero.svg" width="860" alt="VexMotion — classic combat, engineered">
   </picture>
 </p>
 
@@ -29,7 +29,7 @@
 <img src="project/assets/icons/knockback.svg" width="40" alt=""><br>
 <b>Precision-tuned Knockback</b><br>
 Choose the legacy 1.7.10 formula or the modern one, with presets for both.
-<code>signature</code>, Battle Motion's own, feels close to <code>mmc</code> knockback and suits
+<code>signature</code>, VexMotion's own, feels close to <code>mmc</code> knockback and suits
 practice servers well.
 </td>
 <td width="50%" valign="top">
@@ -63,7 +63,7 @@ sword blocking, and more. <i>Everything here is off by default.</i>
 <td width="50%" valign="top">
 <img src="project/assets/icons/gui.svg" width="40" alt=""><br>
 <b>Run it from in-game</b><br>
-<code>/mental</code> opens a full management menu where you can flip modules and switch
+<code>/vexmotion</code> opens a full management menu where you can flip modules and switch
 presets live, without a restart. Everything is still plain, documented YAML.
 </td>
 </tr>
@@ -75,16 +75,16 @@ presets live, without a restart. Everything is still plain, documented YAML.
   <img src="project/assets/headers/getting-started.svg" height="54" alt="Getting started">
 </p>
 
-1. **Download** `BattleMotion-<version>.jar` from [the latest release](../../releases/latest).
+1. **Download** `VexMotion-<version>.jar` from [the latest release](../../releases/latest).
 2. **Drop it** into your server's `plugins/` folder.
 3. **Restart.** That's it. The defaults are the classic combat, so there is nothing to set up.
 
-Configuration is generated under `plugins/BattleMotion/` on first boot, and every option is
+Configuration is generated under `plugins/VexMotion/` on first boot, and every option is
 documented inside its own file. Upgrading from an old single-file config? It migrates
 automatically: your tuned values become `profiles/custom.yml` (and stay selected), and the
 original is kept as `config-v1-backup.yml`.
 
-> **No dependencies.** Battle Motion needs nothing else installed; PlaceholderAPI is supported,
+> **No dependencies.** VexMotion needs nothing else installed; PlaceholderAPI is supported,
 > but optional.
 
 <br>
@@ -93,7 +93,7 @@ original is kept as `config-v1-backup.yml`.
   <img src="project/assets/headers/modern-legacy.svg" height="54" alt="Modern or legacy knockback">
 </p>
 
-Battle Motion ships two complete knockback calculations. Pick the one your server should feel like:
+VexMotion ships two complete knockback calculations. Pick the one your server should feel like:
 
 - **Legacy** is the true 1.7.10 formula: sprint resets, residual stacking, era verticals.
   It comes with a full preset library in `profiles/legacy/`, and every knob is tunable.
@@ -114,7 +114,7 @@ The knockback profile is one server-wide setting; pick it in-game or in `knockba
 
 | Preset | The feel |
 |---|---|
-| `signature` | Battle Motion's own tuning, and the recommended default for competitive 1.8-style PvP. |
+| `signature` | VexMotion's own tuning, and the recommended default for competitive 1.8-style PvP. |
 | `lunar` | The archived Lunar Network values: a lighter, floatier trade. |
 | `badlion` | The classic Badlion feel, with firm horizontals and honest verticals. |
 | `velt` | A modern practice-server tuning, snappy and consistent. |
@@ -135,7 +135,7 @@ to what each knob does lives in [project/docs/knockback-profiles.md](project/doc
 for the next entity-tracker pulse. That is 10 to 50 ms of server-side dead time before the
 victim feels anything, on top of ping.
 
-Battle Motion removes both waits:
+VexMotion removes both waits:
 
 - Attacks are read the moment they arrive: intercepted on the netty thread and validated
   against per-tick snapshots, so the attack never waits on the main thread.
@@ -158,7 +158,7 @@ The full pipeline, edge cases included, is written up in
   <img src="project/assets/headers/ingame.svg" height="54" alt="In-game management">
 </p>
 
-`/battlemotion` (aliases `/mental` and `/mtl`) opens the management suite, restricted to operators by default. Each
+`/vexmotion` (aliases `/battlemotion`, `/mental` and `/mtl`) opens the management suite, restricted to operators by default. Each
 feature family gets its own colour-coded screen, on chrome that renders in full colour right
 down to 1.9.4:
 
@@ -171,8 +171,8 @@ down to 1.9.4:
 - The **Preset Gallery** is where you browse and apply knockback profiles (legacy and modern
   tabs) and combat-effects tunes, each with a live preview.
 - **Combat Presets** applies a whole ruleset at once: the Combat Test 8c snapshot, the
-  classic 1.7 feel, or Battle Motion-transparent vanilla.
-- Nothing needs a restart. Changes apply immediately, and `/battlemotion reload` re-reads the
+  classic 1.7 feel, or VexMotion-transparent vanilla.
+- Nothing needs a restart. Changes apply immediately, and `/vexmotion reload` re-reads the
   files from console.
 
 Your hand-edited YAML is never rewritten: in-game changes are stored as a separate overlay,
@@ -184,7 +184,7 @@ so comments and formatting in the files you maintain stay exactly as you left th
   <img src="project/assets/headers/configuration.svg" height="54" alt="Configuration">
 </p>
 
-Everything lives under `plugins/BattleMotion/`, split by topic, and each file documents every key
+Everything lives under `plugins/VexMotion/`, split by topic, and each file documents every key
 it holds:
 
 | File | What it controls |
@@ -207,7 +207,7 @@ it holds:
   <img src="project/assets/headers/ruleset.svg" height="54" alt="The 1.8 ruleset">
 </p>
 
-Battle Motion always owns hit delivery and knockback. Everything below is opt-in, off by default,
+VexMotion always owns hit delivery and knockback. Everything below is opt-in, off by default,
 and grouped by family, with each rule a one-line toggle:
 
 | Family | What turning it on does |
@@ -237,7 +237,7 @@ and grouped by family, with each rule a one-line toggle:
 
 **Does it work with anticheats?**
 Yes. Combat is server-authoritative, so movement-prediction anticheats verify it cleanly.
-When one is detected, Battle Motion stands down its packet-level fast path automatically and stays
+When one is detected, VexMotion stands down its packet-level fast path automatically and stays
 correct.
 
 **Do my players need a mod or a specific client?**
@@ -245,19 +245,19 @@ No. Everything is server-side; vanilla clients, Lunar, Badlion, and 1.7-animatio
 just work.
 
 **Can I keep modern 1.9+ combat and only fix knockback?**
-Yes, that's the default install. The 1.8 ruleset is entirely opt-in; out of the box, Battle Motion
+Yes, that's the default install. The 1.8 ruleset is entirely opt-in; out of the box, VexMotion
 changes knockback, hit registration, and latency fairness only.
 
 **Does it replace OldCombatMechanics?**
-It can. The optional ruleset covers the OCM rule set. Pick one plugin per rule and Battle Motion
+It can. The optional ruleset covers the OCM rule set. Pick one plugin per rule and VexMotion
 handles the rest natively, including the parts OCM can't touch (delivery and knockback).
 
 **Folia?**
 Supported. Every release is gated on a real Folia server before it ships.
 
 **Something feels off. How do I debug it?**
-`/battlemotion debug subscribe` streams what Battle Motion sees (hits, knocks, sprint reads) to your chat
-in real time. You can also open the **Debug** screen in `/battlemotion` and hit *Stream to my chat*.
+`/vexmotion debug subscribe` streams what VexMotion sees (hits, knocks, sprint reads) to your chat
+in real time. You can also open the **Debug** screen in `/vexmotion` and hit *Stream to my chat*.
 
 <br>
 
@@ -272,7 +272,7 @@ in real time. You can also open the **Debug** screen in `/battlemotion` and hit 
 | **Dependencies** | None (PlaceholderAPI optional) |
 | **Tested** | Every supported Paper version + Folia boots live in the release gate, every release |
 
-One jar covers the whole range: modern JVMs load Battle Motion's Java-17 code, and older JVMs load
+One jar covers the whole range: modern JVMs load VexMotion's Java-17 code, and older JVMs load
 a byte-equivalent Java-8 build packed into the same file. On 1.9.4 to 1.10.2 a handful of
 trajectory self-tests are skipped, because servers of that era don't simulate offline
 players' motion; gameplay is unaffected.
@@ -289,7 +289,7 @@ Modules: `api` (public surface) · `kernel` (pure-JDK combat model) · `platform
 The **public API**, `dev.battleclient:battlemotion-api` (generation 3), covers combo lifecycle events, an
 authoritative combat-state query service, capability discovery, knockback outcome control,
 and temporary per-(victim, attacker) hit-timing overrides, which let a companion plugin
-re-price a victim's hurt window for one attacker inside Battle Motion's own timing (see
+re-price a victim's hurt window for one attacker inside VexMotion's own timing (see
 [project/docs/api-timing-overrides.md](project/docs/api-timing-overrides.md)). The jar ships
 with every release; the contract lives in
 [project/docs/api-gen3-integration-surface.md](project/docs/api-gen3-integration-surface.md)
@@ -306,8 +306,8 @@ research ledger in [project/docs/research/](project/docs/research/).
 
 ## Credits
 
-Battle Motion is a fork of **[Mental](https://github.com/owengregson/Mental)** by
-**Owen Gregson** (MIT), adapted for the Battle Client ecosystem. The combat model,
+VexMotion is a fork of **[Mental](https://github.com/owengregson/Mental)** by
+**Owen Gregson** (MIT), adapted for the Vex Client ecosystem. The combat model,
 knockback engine and hit-registration work are Owen's; his copyright and license are
 kept in [`LICENSE`](LICENSE). Third-party components are listed in
 [`project/THIRD-PARTY-NOTICES.md`](project/THIRD-PARTY-NOTICES.md) and the fork notice in
@@ -315,7 +315,7 @@ kept in [`LICENSE`](LICENSE). Third-party components are listed in
 upstream fixes stay easy to merge.
 
 Licensed [MIT](LICENSE) · third-party notices [here](project/THIRD-PARTY-NOTICES.md) · anonymous
-no usage metrics are sent (the bStats hook is disabled until Battle Motion registers its own id).
+no usage metrics are sent (the bStats hook is disabled until VexMotion registers its own id).
 
 <br>
 
@@ -323,4 +323,4 @@ no usage metrics are sent (the bStats hook is disabled until Battle Motion regis
   <img src="project/assets/divider.svg" height="22" alt="">
 </p>
 
-<p align="center"><sub><b>Battle Motion</b> by <a href="https://github.com/BattleClientt">Battle Client</a></sub></p>
+<p align="center"><sub><b>VexMotion</b> by <a href="https://github.com/Vex-Studios">Vex Studios</a></sub></p>

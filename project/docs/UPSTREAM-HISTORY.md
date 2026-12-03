@@ -2,8 +2,9 @@
 
 This is the version-by-version history that used to live as comments in `gradle.properties`,
 moved here verbatim in substance from upstream **Mental** by Owen Gregson (MIT). It documents
-the Mental 2.x line that Battle Motion forked from (fork base: Mental 2.12.0-beta). It is kept
-for reference only; Battle Motion's own versions start at 1.0.0-beta.1.
+the Mental 2.x line that VexMotion forked from (fork base: Mental 2.12.0-beta). It is kept
+for reference only; VexMotion's own versions start at 1.0.0-beta.1 (released under the earlier
+name Battle Motion).
 
 ```
 THE version — the single source of truth. The root build reads it into every

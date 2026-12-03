@@ -7,26 +7,29 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permissible;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * The {@code /mental} executor (spec §13). {@code reload} re-reads the
- * configuration (permission {@code mental.command.reload}); {@code debug subscribe}
+ * The {@code /vexmotion} executor (spec §13). {@code reload} re-reads the
+ * configuration (permission {@code vexmotion.command.reload}); {@code debug subscribe}
  * toggles streaming verbose debug lines to the caller's chat (permission {@code
- * battlemotion.command.debug}); a bare {@code /mental} from a permitted player ({@code
- * mental.command.use}) opens the in-game management menu, and from the console
+ * vexmotion.command.debug}); a bare {@code /vexmotion} from a permitted player ({@code
+ * vexmotion.command.use}) opens the in-game management menu, and from the console
  * prints the reload hint. plugin.yml already declares the command and its
  * permissions; this only supplies the executor.
  */
 public final class MentalCommand implements CommandExecutor {
 
-    private static final String RELOAD_PERMISSION = "battlemotion.command.reload";
-    private static final String USE_PERMISSION = "battlemotion.command.use";
-    private static final String DEBUG_PERMISSION = "battlemotion.command.debug";
-    /** Legacy upstream (Mental) nodes — still honoured so existing permission grants keep working. */
-    private static final String LEGACY_RELOAD_PERMISSION = "mental.command.reload";
-    private static final String LEGACY_USE_PERMISSION = "mental.command.use";
-    private static final String LEGACY_DEBUG_PERMISSION = "mental.command.debug";
+    static final String RELOAD_PERMISSION = "vexmotion.command.reload";
+    static final String USE_PERMISSION = "vexmotion.command.use";
+    static final String DEBUG_PERMISSION = "vexmotion.command.debug";
+    /**
+     * Earlier permission roots — Battle Motion ({@code battlemotion.*}) and upstream
+     * Mental ({@code mental.*}). Still honoured so grants made before the rename keep
+     * working, even where a permissions plugin does not expand plugin.yml children.
+     */
+    static final List<String> LEGACY_ROOTS = List.of("battlemotion.", "mental.");
 
     private final MentalPluginV5 plugin;
     private final MenuManager menus;
@@ -36,9 +39,21 @@ public final class MentalCommand implements CommandExecutor {
         this.menus = menus;
     }
 
-    private static boolean allowed(
-            @NotNull CommandSender sender, @NotNull String node, @NotNull String legacyNode) {
-        return sender.hasPermission(node) || sender.hasPermission(legacyNode);
+    /**
+     * Whether {@code permissible} holds {@code node} (a {@code vexmotion.*} node) or the
+     * same node under one of the {@link #LEGACY_ROOTS}.
+     */
+    public static boolean allowed(@NotNull Permissible permissible, @NotNull String node) {
+        if (permissible.hasPermission(node)) {
+            return true;
+        }
+        String suffix = node.substring(node.indexOf('.') + 1);
+        for (String root : LEGACY_ROOTS) {
+            if (permissible.hasPermission(root + suffix)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -46,15 +61,15 @@ public final class MentalCommand implements CommandExecutor {
             @NotNull CommandSender sender, @NotNull Command command,
             @NotNull String label, @NotNull String[] args) {
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
-            if (!allowed(sender, RELOAD_PERMISSION, LEGACY_RELOAD_PERMISSION)) {
+            if (!allowed(sender, RELOAD_PERMISSION)) {
                 sender.sendMessage("§cYou lack the permission " + RELOAD_PERMISSION + ".");
                 return true;
             }
             List<String> issues = plugin.reloadAll();
             if (issues.isEmpty()) {
-                sender.sendMessage("§aBattle Motion configuration reloaded.");
+                sender.sendMessage("§aVexMotion configuration reloaded.");
             } else {
-                sender.sendMessage("§eBattle Motion configuration reloaded with "
+                sender.sendMessage("§eVexMotion configuration reloaded with "
                         + issues.size() + " warning(s):");
                 for (String issue : issues) {
                     sender.sendMessage("§7 - " + issue);
@@ -67,9 +82,9 @@ public final class MentalCommand implements CommandExecutor {
             return handleDebug(sender, args);
         }
 
-        // A bare /mental: a player opens the management menu; the console reloads.
+        // A bare /vexmotion: a player opens the management menu; the console gets the hint.
         if (sender instanceof Player player) {
-            if (!allowed(player, USE_PERMISSION, LEGACY_USE_PERMISSION)) {
+            if (!allowed(player, USE_PERMISSION)) {
                 player.sendMessage("§cYou lack the permission " + USE_PERMISSION + ".");
                 return true;
             }
@@ -77,40 +92,40 @@ public final class MentalCommand implements CommandExecutor {
             return true;
         }
 
-        sender.sendMessage("§7Battle Motion v" + plugin.getDescription().getVersion()
-                + " — the management menu is in-game only. Use §f/battlemotion reload§7 to reload the configuration.");
+        sender.sendMessage("§7VexMotion v" + plugin.getDescription().getVersion()
+                + " — the management menu is in-game only. Use §f/vexmotion reload§7 to reload the configuration.");
         return true;
     }
 
     /**
-     * {@code /mental debug subscribe} — toggles routing verbose debug lines to the
+     * {@code /vexmotion debug subscribe} — toggles routing verbose debug lines to the
      * caller's own chat (the player-facing sink). Player-only (the lines are chat
      * output) and permission-gated; the subscription also clears on quit.
      */
     private boolean handleDebug(@NotNull CommandSender sender, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("§7/battlemotion debug subscribe streams debug output to a player's chat — run it in-game.");
+            sender.sendMessage("§7/vexmotion debug subscribe streams debug output to a player's chat — run it in-game.");
             return true;
         }
-        if (!allowed(player, DEBUG_PERMISSION, LEGACY_DEBUG_PERMISSION)) {
+        if (!allowed(player, DEBUG_PERMISSION)) {
             player.sendMessage("§cYou lack the permission " + DEBUG_PERMISSION + ".");
             return true;
         }
         if (args.length < 2 || !args[1].equalsIgnoreCase("subscribe")) {
-            player.sendMessage("§7Usage: §f/battlemotion debug subscribe§7 — toggle streaming debug lines to your chat.");
+            player.sendMessage("§7Usage: §f/vexmotion debug subscribe§7 — toggle streaming debug lines to your chat.");
             return true;
         }
         boolean nowSubscribed = plugin.playerDebugSink().toggle(player);
         if (nowSubscribed) {
-            player.sendMessage("§aNow streaming Battle Motion debug output to your chat. "
+            player.sendMessage("§aNow streaming VexMotion debug output to your chat. "
                     + "Run it again to stop; it clears automatically when you quit.");
             // A subscription is silent until the master switch and at least one
             // channel are live — say so, so an admin is not left wondering.
             if (!plugin.snapshot().debug().enabled() || plugin.snapshot().debug().categories().isEmpty()) {
-                player.sendMessage("§7No debug channels are active yet — enable them in §f/battlemotion§7 › Debug.");
+                player.sendMessage("§7No debug channels are active yet — enable them in §f/vexmotion§7 › Debug.");
             }
         } else {
-            player.sendMessage("§eStopped streaming Battle Motion debug output to your chat.");
+            player.sendMessage("§eStopped streaming VexMotion debug output to your chat.");
         }
         return true;
     }

@@ -1,5 +1,5 @@
 <!--
-  Battle Motion release-notes template — read and auto-filled by
+  VexMotion release-notes template — read and auto-filled by
   .github/workflows/release.yml on every release. The workflow substitutes three
   per-release tokens and ships everything else below VERBATIM:
     {{VERSION}}     the release tag (e.g. v1.0.0-beta.1)
@@ -12,8 +12,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BattleClientt/battlemotion/main/project/assets/release/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/BattleClientt/battlemotion/main/project/assets/release/banner.svg" width="860" alt="Battle Motion {{VERSION}}">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/release/banner-dark.svg">
+    <img src="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/release/banner.svg" width="860" alt="VexMotion {{VERSION}}">
   </picture>
 </p>
 
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BattleClientt/battlemotion/main/project/assets/release/headers/changes.svg" height="42" alt="Changes">
+  <img src="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/release/headers/changes.svg" height="42" alt="Changes">
 </p>
 
 {{HIGHLIGHTS}}
@@ -39,7 +39,7 @@
 </details>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BattleClientt/battlemotion/main/project/assets/divider.svg" height="22" alt="">
+  <img src="https://raw.githubusercontent.com/Vex-Studios/Vex-Motion/main/project/assets/divider.svg" height="22" alt="">
 </p>
 
-<p align="center"><sub><b>Battle Motion</b> by <a href="https://github.com/BattleClientt">Battle Client</a> · fork of <a href="https://github.com/owengregson/Mental">Mental</a> by Owen Gregson (MIT)</sub></p>
+<p align="center"><sub><b>VexMotion</b> by <a href="https://github.com/Vex-Studios">Vex Studios</a> · fork of <a href="https://github.com/owengregson/Mental">Mental</a> by Owen Gregson (MIT)</sub></p>

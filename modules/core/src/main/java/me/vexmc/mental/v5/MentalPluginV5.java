@@ -162,10 +162,10 @@ public final class MentalPluginV5 extends JavaPlugin {
     static final int JOURNAL_CAPACITY = 16;
 
     /**
-     * bStats plugin id. Battle Motion has NOT registered its own bStats plugin yet,
+     * bStats plugin id. VexMotion has NOT registered its own bStats plugin yet,
      * and upstream Mental's id (31788) belongs to its author, so it must never be
-     * reused here: while this is {@code 0} nothing is ever sent. Set it to Battle
-     * Motion's own id once one is registered on bstats.org.
+     * reused here: while this is {@code 0} nothing is ever sent. Set it to
+     * VexMotion's own id once one is registered on bstats.org.
      */
     private static final int BSTATS_PLUGIN_ID = 0;
 
@@ -272,8 +272,9 @@ public final class MentalPluginV5 extends JavaPlugin {
         // (Phase 3 outcome): the bundle stamps config-version: 2, so migrate()
         // sees a v2 tree and carries it to v3 on first boot.
         Path dataDir = getDataFolder().toPath();
-        // Battle Motion's folder is plugins/BattleMotion/; a server coming from upstream
-        // Mental gets its plugins/Mental/ files COPIED over once (the old folder stays).
+        // VexMotion's folder is plugins/VexMotion/; a server coming from Battle Motion
+        // (plugins/BattleMotion/) or upstream Mental (plugins/Mental/) gets that folder
+        // COPIED over once — the old folder stays untouched as a backup.
         LegacyDataMigration.run(dataDir, message -> getLogger().info(message));
         this.configStore = new ConfigStore(dataDir, this::getResource, message -> getLogger().info(message));
         configStore.ensureDefaultFiles();
@@ -463,11 +464,11 @@ public final class MentalPluginV5 extends JavaPlugin {
         this.menuManager = new MenuManager(new MenuContext(this, management, chatPrompt));
         getServer().getPluginManager().registerEvents(menuManager, this);
         getServer().getPluginManager().registerEvents(chatPrompt, this);
-        PluginCommand command = getCommand("battlemotion");
+        PluginCommand command = getCommand("vexmotion");
         if (command != null) {
             command.setExecutor(new MentalCommand(this, menuManager));
         } else {
-            getLogger().warning("plugin.yml is missing the 'battlemotion' command — the menu and reload are unavailable.");
+            getLogger().warning("plugin.yml is missing the 'vexmotion' command — the menu and reload are unavailable.");
         }
 
         // bStats (spec §13; owner decision: KEEP). Config-gated on metrics.enabled
@@ -483,10 +484,10 @@ public final class MentalPluginV5 extends JavaPlugin {
             metrics.addCustomChart(new SimplePie("scheduling_backend",
                     () -> scheduling.describe()));
         } else {
-            getLogger().info("bStats metrics disabled (no Battle Motion bStats id registered, or metrics.enabled=false).");
+            getLogger().info("bStats metrics disabled (no VexMotion bStats id registered, or metrics.enabled=false).");
         }
 
-        getLogger().info(() -> "Battle Motion enabled (Mental v5 core) — server " + environment.describe()
+        getLogger().info(() -> "VexMotion enabled — server " + environment.describe()
                 + ", scheduling=" + scheduling.describe() + ", ping=" + Pings.describe()
                 + ", " + capabilities.describe());
         // The cross-version rule-feature resolvers (absorption/potion-effect/item-cooldown/crit-posture):
@@ -572,7 +573,7 @@ public final class MentalPluginV5 extends JavaPlugin {
                 PacketEvents.getAPI().terminate();
             }
         });
-        getLogger().info("Battle Motion disabled.");
+        getLogger().info("VexMotion disabled.");
     }
 
     /**
