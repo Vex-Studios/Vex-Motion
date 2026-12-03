@@ -2,8 +2,7 @@
 // VexMotion brand-asset generator — deterministic SVG output, zero dependencies (Node 18+).
 // All text is drawn as vector paths (no fonts). Run from the repo root.
 //
-//   node project/scripts/generate-brand-assets.mjs all        # hero, release banner, buttons, divider, every header
-//   node project/scripts/generate-brand-assets.mjs header <slug> "TEXT"          # project/assets/headers/<slug>.svg (54px)
+//   node project/scripts/generate-brand-assets.mjs all        # hero, release banner, buttons, divider, release headers
 //   node project/scripts/generate-brand-assets.mjs release-header <slug> "TEXT"  # project/assets/release/headers/<slug>.svg (42px)
 //   node project/scripts/generate-brand-assets.mjs button <slug> "TEXT" [filled] # project/assets/buttons/<slug>.svg (46px)
 //
@@ -102,11 +101,6 @@ export function banner(){
   b+=drawText(label,lx,lbase,lcap,T.muted,15,ltr);
   return SVG(w,h,b);
 }
-export function header(text){        // 54px README section header
-  const cap=20,tr=6.2,gap=14,h=54,vh=cap;
-  const tw=measure(text,cap,tr),vw=vWidth(vh),w=Math.ceil(1+vw+gap+tw+4),base=(h+cap)/2;
-  return SVG(w,h,vMark(1,base-vh,vh,ACC)+drawText(text,1+vw+gap,base,cap,ACC,15,tr));
-}
 export function releaseHeader(text){ // 42px release-notes header
   const cap=16,tr=5,gap=12,h=42,vh=cap;
   const tw=measure(text,cap,tr),vw=vWidth(vh),w=Math.ceil(1+vw+gap+tw+4),base=(h+cap)/2;
@@ -132,13 +126,7 @@ export function divider(){
   return SVG(w,h,`<line x1="0" y1="${cy}" x2="108" y2="${cy}" stroke="${GRAY}" stroke-width="1.6"/>`+vMark(130-vw/2,cy-vh/2,vh,ACC)+`<line x1="152" y1="${cy}" x2="260" y2="${cy}" stroke="${GRAY}" stroke-width="1.6"/>`);
 }
 
-/** Every README / release-notes header, slug → text (the README alt text, upper-cased). */
-export const HEADERS = {
-  'features':'FEATURES', 'getting-started':'GETTING STARTED', 'modern-legacy':'MODERN OR LEGACY KNOCKBACK',
-  'presets':'KNOCKBACK PRESETS', 'faster':'FASTER THAN VANILLA', 'ingame':'IN-GAME MANAGEMENT',
-  'configuration':'CONFIGURATION', 'ruleset':'THE 1.8 RULESET', 'faq':'FAQ', 'compatibility':'COMPATIBILITY',
-  'developers':'FOR DEVELOPERS', 'metrics':'METRICS',
-};
+/** Every release-notes header, slug → text. README sections use plain Markdown headings. */
 export const RELEASE_HEADERS = { 'changes':'CHANGES', 'fixes':'FIXES' };
 
 // ——— CLI ———
@@ -149,9 +137,7 @@ if (cmd==='all'){
   put('project/assets/release/banner.svg',banner());
   put('project/assets/buttons/download.svg',button('DOWNLOAD LATEST',true)); put('project/assets/buttons/releases.svg',button('ALL RELEASES',false));
   put('project/assets/divider.svg',divider());
-  for (const [slug,text] of Object.entries(HEADERS)) put(`project/assets/headers/${slug}.svg`, header(text));
   for (const [slug,text] of Object.entries(RELEASE_HEADERS)) put(`project/assets/release/headers/${slug}.svg`, releaseHeader(text));
-} else if (cmd==='header' && a && b) put(`project/assets/headers/${a}.svg`, header(b.toUpperCase()));
-else if (cmd==='release-header' && a && b) put(`project/assets/release/headers/${a}.svg`, releaseHeader(b.toUpperCase()));
+} else if (cmd==='release-header' && a && b) put(`project/assets/release/headers/${a}.svg`, releaseHeader(b.toUpperCase()));
 else if (cmd==='button' && a && b) put(`project/assets/buttons/${a}.svg`, button(b.toUpperCase(), c==='filled'));
-else { console.log('usage: all | header <slug> "TEXT" | release-header <slug> "TEXT" | button <slug> "TEXT" [filled]'); process.exit(1); }
+else { console.log('usage: all | release-header <slug> "TEXT" | button <slug> "TEXT" [filled]'); process.exit(1); }

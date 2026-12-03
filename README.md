@@ -4,315 +4,228 @@
 
 <p align="center">
   <a href="../../releases/latest"><img src="project/assets/buttons/download.svg" height="46" alt="Download latest"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;
   <a href="../../releases"><img src="project/assets/buttons/releases.svg" height="46" alt="All releases"></a>
 </p>
 
 <p align="center">
-  <b>Classic 1.7.10 combat for modern Paper &amp; Folia.</b><br>
-  The hits, knockback, and combos of golden-era PvP, latency-compensated, friendly to
-  anticheats, and tuned from the era's real game code rather than folklore.
+  <b>Classic 1.7.10 combat for modern Paper and Folia.</b><br>
+  Golden-era hits, knockback and combos, fair at any ping and friendly to anticheats.<br>
+  <sub>Paper 1.9.4 → 26.x · Folia · Java 8+ · no dependencies</sub>
 </p>
 
 <br>
 
-<p align="center">
-  <img src="project/assets/headers/features.svg" height="54" alt="Features">
-</p>
-
 <table>
 <tr>
-<td width="50%" valign="top">
-<img src="project/assets/icons/knockback.svg" width="40" alt=""><br>
-<b>Precision-tuned Knockback</b><br>
-Choose the legacy 1.7.10 formula or the modern one, with presets for both.
-<code>signature</code>, VexMotion's own, feels close to <code>mmc</code> knockback and suits
-practice servers well.
+<td width="33%" valign="top">
+<img src="project/assets/icons/knockback.svg" width="36" alt=""><br>
+<b>Precision-tuned knockback</b><br>
+The real 1.7.10 formula or the modern one, with presets for both.
 </td>
-<td width="50%" valign="top">
-<img src="project/assets/icons/hitreg.svg" width="40" alt=""><br>
-<b>Async Hit Registration &amp; Knockback</b><br>
-Attacks are intercepted on the netty thread and register sub-tick, in packet-arrival
-order. Combat runs faster than vanilla.
+<td width="33%" valign="top">
+<img src="project/assets/icons/hitreg.svg" width="36" alt=""><br>
+<b>Hits land sooner</b><br>
+Attacks register the moment they arrive, without waiting for the next tick.
+<a href="#faster-than-vanilla">How?</a>
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="project/assets/icons/latency.svg" width="40" alt=""><br>
+<td width="33%" valign="top">
+<img src="project/assets/icons/latency.svg" width="36" alt=""><br>
 <b>Fair at any ping</b><br>
-Latency compensation keeps knockback and combos identical at 5&nbsp;ms or 150&nbsp;ms.
-Everything is server-authoritative, so anticheats verify it cleanly.
-</td>
-<td width="50%" valign="top">
-<img src="project/assets/icons/jar.svg" width="40" alt=""><br>
-<b>One jar, every server</b><br>
-One download covers every Paper build from 1.9.4 to 26.x plus Folia, on Java 8 or newer
-with no flags. Every release passes a live test matrix across every supported server.
+The same knockback and combos at 5&nbsp;ms or 150&nbsp;ms, all server-authoritative.
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<img src="project/assets/icons/ruleset.svg" width="40" alt=""><br>
-<b>The full 1.8 ruleset (optional)</b><br>
-A library of switchable modules: old armour, no attack cooldown, 1.8 crits, golden apples,
-sword blocking, and more. <i>Everything here is off by default.</i>
+<td width="33%" valign="top">
+<img src="project/assets/icons/jar.svg" width="36" alt=""><br>
+<b>One jar, every server</b><br>
+Every Paper build from 1.9.4 to 26.x plus Folia, with no startup flags.
 </td>
-<td width="50%" valign="top">
-<img src="project/assets/icons/gui.svg" width="40" alt=""><br>
+<td width="33%" valign="top">
+<img src="project/assets/icons/ruleset.svg" width="36" alt=""><br>
+<b>The 1.8 ruleset, if you want it</b><br>
+Old armour, no attack cooldown, 1.8 crits, sword blocking and more. All off by default.
+</td>
+<td width="33%" valign="top">
+<img src="project/assets/icons/gui.svg" width="36" alt=""><br>
 <b>Run it from in-game</b><br>
-<code>/vexmotion</code> opens a full management menu where you can flip modules and switch
-presets live, without a restart. Everything is still plain, documented YAML.
+<code>/vexmotion</code> opens a menu to flip modules and switch presets live.
 </td>
 </tr>
 </table>
 
-<br>
+## Quick start
 
-<p align="center">
-  <img src="project/assets/headers/getting-started.svg" height="54" alt="Getting started">
-</p>
+1. Download `VexMotion-<version>.jar` from [the latest release](../../releases/latest).
+2. Put it in your server's `plugins/` folder.
+3. Restart. The defaults are the classic combat, so there is nothing to set up.
 
-1. **Download** `VexMotion-<version>.jar` from [the latest release](../../releases/latest).
-2. **Drop it** into your server's `plugins/` folder.
-3. **Restart.** That's it. The defaults are the classic combat, so there is nothing to set up.
+Settings are created in `plugins/VexMotion/`, one documented file per topic. Coming from
+Battle Motion or Mental? Your old folder is copied over on first boot and left untouched as a
+backup. An old single-file config is migrated too: your values become `profiles/custom.yml`
+and the original is kept as `config-v1-backup.yml`.
 
-Configuration is generated under `plugins/VexMotion/` on first boot, and every option is
-documented inside its own file. Upgrading from an old single-file config? It migrates
-automatically: your tuned values become `profiles/custom.yml` (and stay selected), and the
-original is kept as `config-v1-backup.yml`.
+## Knockback
 
-> **No dependencies.** VexMotion needs nothing else installed; PlaceholderAPI is supported,
-> but optional.
-
-<br>
-
-<p align="center">
-  <img src="project/assets/headers/modern-legacy.svg" height="54" alt="Modern or legacy knockback">
-</p>
-
-VexMotion ships two complete knockback calculations. Pick the one your server should feel like:
+VexMotion ships two complete knockback formulas, both fully tunable:
 
 - **Legacy** is the true 1.7.10 formula: sprint resets, residual stacking, era verticals.
-  It comes with a full preset library in `profiles/legacy/`, and every knob is tunable.
-- **Modern** is the current vanilla formula with the same customization surface. Its presets
-  live in `profiles/modern/`: `modern-vanilla`, `modern-uplift`, `modern-combo`, and `ct8c`
-  (Java Edition Combat Test 8c knockback).
+- **Modern** is the current vanilla formula, with the same set of knobs.
 
-Both sides expose the full knob set (pushes, friction, verticals, air multipliers, w-tap
-bonuses), so `custom` can start from either world.
-
-<br>
-
-<p align="center">
-  <img src="project/assets/headers/presets.svg" height="54" alt="Knockback presets">
-</p>
-
-The knockback profile is one server-wide setting; pick it in-game or in `knockback.yml`.
+The profile is one server-wide setting, picked in-game or in `knockback.yml`.
 
 | Preset | The feel |
 |---|---|
-| `signature` | VexMotion's own tuning, and the recommended default for competitive 1.8-style PvP. |
+| `signature` | VexMotion's own tuning, close to `mmc`. The recommended default for 1.8-style PvP. |
 | `lunar` | The archived Lunar Network values: a lighter, floatier trade. |
 | `badlion` | The classic Badlion feel, with firm horizontals and honest verticals. |
 | `velt` | A modern practice-server tuning, snappy and consistent. |
 
-More ship alongside: `kohi`, `minehq`, `mmc`, `legacy-1.7`, `legacy-1.8`, and `custom`
-(yours to edit) in `profiles/legacy/`, plus `modern-vanilla`, `modern-uplift`, `modern-combo`,
-and `ct8c` in `profiles/modern/` for servers on the modern knockback formula. The full guide
-to what each knob does lives in [project/docs/knockback-profiles.md](project/docs/knockback-profiles.md).
-
-<br>
+Also in `profiles/legacy/`: `kohi`, `minehq`, `mmc`, `legacy-1.7`, `legacy-1.8` and `custom`
+(yours to edit). In `profiles/modern/`: `modern-vanilla`, `modern-uplift`, `modern-combo` and
+`ct8c`. Every knob is explained in [knockback profiles](project/docs/knockback-profiles.md).
 
 <a id="faster-than-vanilla"></a>
-<p align="center">
-  <img src="project/assets/headers/faster.svg" height="54" alt="Faster than vanilla">
-</p>
+## Faster than vanilla
 
-**Vanilla waits twice.** An attack packet queues for the next tick, then the knockback waits
-for the next entity-tracker pulse. That is 10 to 50 ms of server-side dead time before the
-victim feels anything, on top of ping.
-
+Vanilla waits twice: the attack queues for the next tick, then the knockback waits for the next
+entity-tracker pulse. That is 10 to 50 ms before the victim feels anything, on top of ping.
 VexMotion removes both waits:
 
-- Attacks are read the moment they arrive: intercepted on the netty thread and validated
-  against per-tick snapshots, so the attack never waits on the main thread.
-- The victim's knockback and both players' hurt animations ship straight from the netty
-  thread, one round-trip leg earlier than vanilla.
-- On 1.19.4+ the velocity and hurt animation travel in one packet bundle, so the knock and
-  the flinch can never split across frames.
-- Registration runs async to the server core, so if TPS drops, hits still register at full
-  speed, exactly as they would on a server running at optimal performance.
-- Damage still runs on the main thread through the full vanilla event chain, and the
-  pre-send uses the same profile math, so the prediction and the authoritative result never
-  disagree.
+- Attacks are read on the network thread the moment they arrive and checked against per-tick
+  snapshots, so hits keep registering at full speed even when TPS drops.
+- The knockback and hurt animations are sent straight away, one leg earlier than vanilla. On
+  1.19.4+ they travel in one packet bundle, so the knock and the flinch never split.
+- Damage still runs on the main thread through the full vanilla event chain, with the same
+  math, so the early knockback and the real result always agree.
 
-The full pipeline, edge cases included, is written up in
-[project/docs/fast-path.md](project/docs/fast-path.md).
+The full pipeline is in [fast path](project/docs/fast-path.md).
 
-<br>
+## In-game menu
 
-<p align="center">
-  <img src="project/assets/headers/ingame.svg" height="54" alt="In-game management">
-</p>
+`/vexmotion` (also `/battlemotion`, `/mental`, `/mtl`) opens the management menu, for
+operators by default.
 
-`/vexmotion` (aliases `/battlemotion`, `/mental` and `/mtl`) opens the management suite, restricted to operators by default. Each
-feature family gets its own colour-coded screen, on chrome that renders in full colour right
-down to 1.9.4:
+- **Dashboard:** one tile per area (Combat Engine, Era Rules, Sustain & Potions, Effects &
+  Loot, Server & Diagnostics), each two clicks from any setting.
+- **Modules:** flip any module live; right-click one to tune its values.
+- **Preset Gallery:** browse and apply knockback profiles and combat-effects tunes.
+- **Combat Presets:** apply a whole ruleset at once: Combat Test 8c, classic 1.7, or vanilla.
 
-- The **Dashboard** is a five-tile home: Combat Engine, Era Rules, Sustain & Potions,
-  Effects & Loot, and Server & Diagnostics, flanked by Combat Presets and Close. Each tile
-  opens its category's sections, which keeps every family two clicks away without a wall of
-  buttons.
-- **Family screens** flip any module live. Right-click a module to open its settings screen
-  and tune it in-game (left/right steps a value, Q resets it to the file default).
-- The **Preset Gallery** is where you browse and apply knockback profiles (legacy and modern
-  tabs) and combat-effects tunes, each with a live preview.
-- **Combat Presets** applies a whole ruleset at once: the Combat Test 8c snapshot, the
-  classic 1.7 feel, or VexMotion-transparent vanilla.
-- Nothing needs a restart. Changes apply immediately, and `/vexmotion reload` re-reads the
-  files from console.
+Changes apply immediately, and `/vexmotion reload` re-reads the files. Your hand-edited YAML
+is never rewritten: in-game changes are kept in a separate overlay.
 
-Your hand-edited YAML is never rewritten: in-game changes are stored as a separate overlay,
-so comments and formatting in the files you maintain stay exactly as you left them.
-
-<br>
-
-<p align="center">
-  <img src="project/assets/headers/configuration.svg" height="54" alt="Configuration">
-</p>
-
-Everything lives under `plugins/VexMotion/`, split by topic, and each file documents every key
-it holds:
+## Configuration
 
 | File | What it controls |
 |---|---|
-| `config.yml` | Module toggles (incl. the 1.8 &amp; Combat Test 8c ruleset), metrics, debug, anticheat. |
+| `config.yml` | Module toggles (including the 1.8 and Combat Test 8c rules), debug, anticheat. |
 | `knockback.yml` | The selected knockback profile. |
 | `profiles/` | The preset library (`legacy/` and `modern/`); add your own here. |
-| `bundles/` | Rules bundles: apply a whole ruleset (`ct8c`, `signature`, `vanilla`) at once. |
-| `hit-registration.yml` | Hit registration, the fast path, and reach validation. |
+| `bundles/` | Rules bundles that apply a whole ruleset (`ct8c`, `signature`, `vanilla`). |
+| `hit-registration.yml` | Hit registration, the fast path and reach validation. |
 | `latency-compensation.yml` | Ping measurement and latency correction. |
-| `combo.yml` | The combo solver family. |
-| `loadout.yml` | Off-hand &amp; crafting restrictions, era hitboxes &amp; reach. |
+| `combo.yml` | The combo solver. |
+| `loadout.yml` | Off-hand and crafting restrictions, era hitboxes and reach. |
 | `effects.yml` + `effects/presets/` | Combat effects and their presets. |
 | `pots.yml` | Splash-potion utilities. |
 | `drop-protection.yml` | Loot protection. |
 
-<br>
+## The 1.8 ruleset
 
-<p align="center">
-  <img src="project/assets/headers/ruleset.svg" height="54" alt="The 1.8 ruleset">
-</p>
-
-VexMotion always owns hit delivery and knockback. Everything below is opt-in, off by default,
-and grouped by family, with each rule a one-line toggle:
+VexMotion always handles hit delivery and knockback. Everything below is opt-in and off by
+default:
 
 | Family | What turning it on does |
 |---|---|
-| **Damage** | 1.8 armour strength &amp; durability, old critical hits, old tool durability, sword blocking. |
-| **Combat Cadence** | Removes the 1.9 attack cooldown, sweep attacks, and swing sounds. |
-| **Sustain** | 1.8 golden apples, potion values &amp; durations, old regen, no ender-pearl cooldown. |
+| **Damage** | 1.8 armour strength and durability, old critical hits, old tool durability, sword blocking. |
+| **Combat Cadence** | Removes the 1.9 attack cooldown, sweep attacks and swing sounds. |
+| **Sustain** | 1.8 golden apples, potion values and durations, old regen, no ender-pearl cooldown. |
 | **Loadout** | Off-hand and crafting restrictions, era hitboxes and reach. |
-| **Combo Solver** | Holds the sweet-spot combo distance on the fresh knock; optional reach handicap. |
+| **Combo Solver** | Holds the sweet-spot combo distance on a fresh knock; optional reach handicap. |
 | **Potions** | `/potfill` and steep-throw instant pots. |
-| **Combat Effects** | Hit sounds and particles, pop-off damage indicators, death effects. |
-| **Loot Protection** | A slain player's drops reserved for their killer, gold-glowing until they expire. |
+| **Combat Effects** | Hit sounds and particles, damage indicators, death effects. |
+| **Loot Protection** | A slain player's drops are reserved for the killer until they expire. |
 
-> **Running another combat-rules plugin?** Enable each rule in exactly one plugin; the same
-> rule enabled twice applies twice.
+A port of Mojang's *Combat Test 8c* snapshot ships as more opt-in modules (reworked shields,
+charged attacks, per-weapon attack speeds and more), with a matching `ct8c` knockback profile.
 
-> **Combat Test 8c.** A port of Mojang's experimental *Combat Test 8c* snapshot ships as
-> thirteen more opt-in modules (reworked shields, charged attacks, per-weapon attack speeds,
-> the split-vertical knockback, and more), with a matching `ct8c` knockback profile. Apply
-> the whole set in one click from **Combat Presets**, or turn each module on by itself.
+> Running another combat-rules plugin? Turn each rule on in only one of them, or it applies twice.
 
-<br>
+## FAQ
 
-<p align="center">
-  <img src="project/assets/headers/faq.svg" height="54" alt="FAQ">
-</p>
+<details>
+<summary><b>Does it work with anticheats?</b></summary>
 
-**Does it work with anticheats?**
-Yes. Combat is server-authoritative, so movement-prediction anticheats verify it cleanly.
-When one is detected, VexMotion stands down its packet-level fast path automatically and stays
-correct.
+Yes. Combat is server-authoritative, so movement-prediction anticheats verify it cleanly. When
+one is detected, VexMotion turns off its packet-level fast path and stays correct.
+</details>
 
-**Do my players need a mod or a specific client?**
-No. Everything is server-side; vanilla clients, Lunar, Badlion, and 1.7-animation mods all
-just work.
+<details>
+<summary><b>Do players need a mod or a specific client?</b></summary>
 
-**Can I keep modern 1.9+ combat and only fix knockback?**
-Yes, that's the default install. The 1.8 ruleset is entirely opt-in; out of the box, VexMotion
-changes knockback, hit registration, and latency fairness only.
+No. Everything is server-side; vanilla clients, Lunar, Badlion and 1.7-animation mods all work.
+</details>
 
-**Does it replace OldCombatMechanics?**
-It can. The optional ruleset covers the OCM rule set. Pick one plugin per rule and VexMotion
-handles the rest natively, including the parts OCM can't touch (delivery and knockback).
+<details>
+<summary><b>Can I keep modern 1.9+ combat and only fix knockback?</b></summary>
 
-**Folia?**
-Supported. Every release is gated on a real Folia server before it ships.
+Yes, that is the default install. Out of the box VexMotion only changes knockback, hit
+registration and latency fairness.
+</details>
 
-**Something feels off. How do I debug it?**
-`/vexmotion debug subscribe` streams what VexMotion sees (hits, knocks, sprint reads) to your chat
-in real time. You can also open the **Debug** screen in `/vexmotion` and hit *Stream to my chat*.
+<details>
+<summary><b>Does it replace OldCombatMechanics?</b></summary>
 
-<br>
+It can. The optional ruleset covers the same rules, plus hit delivery and knockback, which OCM
+does not touch.
+</details>
 
-<p align="center">
-  <img src="project/assets/headers/compatibility.svg" height="54" alt="Compatibility">
-</p>
+<details>
+<summary><b>Something feels off. How do I debug it?</b></summary>
 
-| | |
-|---|---|
-| **Server** | Paper 1.9.4 → 26.x (every version) · Folia |
-| **Java** | 8 or newer, whatever your server already runs; no flags needed |
-| **Dependencies** | None (PlaceholderAPI optional) |
-| **Tested** | Every supported Paper version + Folia boots live in the release gate, every release |
+`/vexmotion debug subscribe` streams what VexMotion sees (hits, knocks, sprint reads) to your
+chat. The **Debug** screen in `/vexmotion` has the same thing under *Stream to my chat*.
+</details>
 
-One jar covers the whole range: modern JVMs load VexMotion's Java-17 code, and older JVMs load
-a byte-equivalent Java-8 build packed into the same file. On 1.9.4 to 1.10.2 a handful of
-trajectory self-tests are skipped, because servers of that era don't simulate offline
-players' motion; gameplay is unaffected.
+## Compatibility
 
-<br>
+- **Server:** Paper 1.9.4 → 26.x, and Folia
+- **Java:** 8 or newer, whatever your server already runs; no flags
+- **Dependencies:** none (PlaceholderAPI optional)
 
-<p align="center">
-  <img src="project/assets/headers/developers.svg" height="54" alt="For developers">
-</p>
+One jar covers the whole range: newer JVMs load the Java 17 build and older ones a Java 8 build
+packed into the same file. On 1.9.4 to 1.10.2 a few trajectory self-tests are skipped, because
+those servers do not simulate offline players' motion; gameplay is unaffected.
 
-Modules: `api` (public surface) · `kernel` (pure-JDK combat model) · `platform` (Bukkit seam)
-· `core` (the plugin) · `compat-folia` · `tester` (live-server harness).
+## For developers
 
-The **public API**, `lat.vex:vexmotion-api` (package `lat.vex.motion.api`), covers combo lifecycle events, an
-authoritative combat-state query service, capability discovery, knockback outcome control,
-and temporary per-(victim, attacker) hit-timing overrides, which let a companion plugin
-re-price a victim's hurt window for one attacker inside VexMotion's own timing (see
-[project/docs/api-timing-overrides.md](project/docs/api-timing-overrides.md)). The jar ships
-with every release; the contract lives in
-[project/docs/api-gen3-integration-surface.md](project/docs/api-gen3-integration-surface.md)
-with rulings in [project/docs/api-gen3-rulings.md](project/docs/api-gen3-rulings.md).
+The public API is `lat.vex:vexmotion-api` (package `lat.vex.motion.api`), attached to every
+release. It covers combo events, a combat-state query service, capability discovery, knockback
+outcome control and per-attacker hit-timing overrides. See the
+[integration surface](project/docs/api-gen3-integration-surface.md),
+[rulings](project/docs/api-gen3-rulings.md) and
+[timing overrides](project/docs/api-timing-overrides.md).
 
 ```bash
-./gradlew build                  # unit tests + compatibility gates
+./gradlew build                  # unit tests and compatibility gates
 ./gradlew integrationTestMatrix  # every supported server, live
 ```
 
-Deep dives: [fast path](project/docs/fast-path.md) · [knockback profiles](project/docs/knockback-profiles.md)
-· [combo hold](project/docs/combo-hold.md) · [legacy tier](project/docs/legacy-combat.md) · the combat
-research ledger in [project/docs/research/](project/docs/research/).
+Modules: `api` · `kernel` (pure-JDK combat model) · `platform` · `core` (the plugin) ·
+`compat-folia` · `tester` (live-server harness). More in [fast path](project/docs/fast-path.md),
+[combo hold](project/docs/combo-hold.md), [legacy tier](project/docs/legacy-combat.md) and
+[research](project/docs/research/).
 
-## Credits
+## Credits and license
 
-VexMotion is a fork of **[Mental](https://github.com/owengregson/Mental)** by
-**Owen Gregson** (MIT), adapted for the Vex Client ecosystem. The combat model,
-knockback engine and hit-registration work are Owen's; his copyright and license are
-kept in [`LICENSE`](LICENSE). Third-party components are listed in
-[`project/THIRD-PARTY-NOTICES.md`](project/THIRD-PARTY-NOTICES.md) and the fork notice in
-[`NOTICE`](NOTICE). The code lives under `lat.vex.motion` (upstream Mental used
-`me.vexmc.mental`).
+VexMotion is a fork of **[Mental](https://github.com/owengregson/Mental)** by **Owen Gregson**
+(MIT), adapted for the Vex Client ecosystem. The combat model, knockback engine and
+hit-registration work are his; his copyright is kept in [`LICENSE`](LICENSE), the fork notice
+in [`NOTICE`](NOTICE) and third-party components in
+[`THIRD-PARTY-NOTICES.md`](project/THIRD-PARTY-NOTICES.md).
 
-Licensed [MIT](LICENSE) · third-party notices [here](project/THIRD-PARTY-NOTICES.md) · anonymous
-no usage metrics are sent (the bStats hook is disabled until VexMotion registers its own id).
+Licensed under [MIT](LICENSE). No usage statistics are sent.
 
 <br>
 
