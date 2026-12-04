@@ -15,9 +15,9 @@ import org.jetbrains.annotations.NotNull;
  * this surface exposes — {@link #currentTick()}, {@link ComboView#lastKnockTick()},
  * {@link ComboView#gapDeadlineTick()}, and every event {@code getTick()} /
  * {@code getStartedTick()} / {@code getEndedTick()} / {@code getGapDeadlineTick()}
- * — is in Mental's own session clock frame. On Paper that frame is
+ * — is in VexMotion's own session clock frame. On Paper that frame is
  * {@link org.bukkit.Bukkit#getCurrentTick()}; on Folia and the legacy tier it is
- * Mental's own global-region counter. The frame is monotonic and shared across
+ * VexMotion's own global-region counter. The frame is monotonic and shared across
  * all victims on the server, but it is NOT comparable to the server tick on
  * Folia/legacy, nor to any foreign plugin's counter. The only sanctioned
  * comparisons are deltas against other values drawn from this surface — most
@@ -32,7 +32,7 @@ public interface VexMotionCombat {
     /**
      * Snapshot of the combo machine for {@code victim}. Never null and never
      * throws — state NONE (attackerId null, ticks {@link #NO_TICK}) for a
-     * victim with no chain, an offline victim, or a UUID Mental has never
+     * victim with no chain, an offline victim, or a UUID VexMotion has never
      * seen. Callable from ANY thread: the implementation publishes an
      * immutable view at each transition (write on the victim's session
      * thread, read anywhere). An on-thread call (the victim's owning region
@@ -45,13 +45,13 @@ public interface VexMotionCombat {
      * The pinned hurt-window admit test for {@code victim}:
      * {@code victim.getNoDamageTicks() <= victim.getMaximumNoDamageTicks() / 2}
      * (integer division — the vanilla admit gate). PINNED AS THE CONTRACT:
-     * this deliberately does NOT track Mental's internal "+1 staleness"
+     * this deliberately does NOT track VexMotion's internal "+1 staleness"
      * variant or any other fast-path read — integrators get ONE stable,
      * tested expression for "would a fresh hurt ship cleanly rather than be
-     * window-swallowed". If Mental ever retunes its own boundary family,
+     * window-swallowed". If VexMotion ever retunes its own boundary family,
      * this expression only changes with a Capability bump. Victim's owning
      * region thread only (it reads the live entity). Never re-derive this
-     * for the Mental-integration decision; your own Mental-agnostic
+     * for the VexMotion-integration decision; your own VexMotion-agnostic
      * vanilla-window reads are unaffected.
      */
     boolean hurtWindowClear(@NotNull Player victim);

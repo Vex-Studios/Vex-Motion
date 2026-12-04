@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Fired on the victim's owning thread immediately before Mental applies a
+ * Fired on the victim's owning thread immediately before VexMotion applies a
  * computed knockback vector. Mutate {@link #velocity(Vector)} to adjust the
  * knockback, {@link #suppress()} to ship zero velocity, or cancel to stand down
  * and let vanilla's own velocity apply.
@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
  *       this").</li>
  *   <li>{@code suppress()} → outcome {@link Outcome#SUPPRESSED} (zero velocity
  *       ships; clears a prior cancel).</li>
- *   <li>{@code setCancelled(true)} → outcome {@link Outcome#YIELDED} — Mental
+ *   <li>{@code setCancelled(true)} → outcome {@link Outcome#YIELDED} — VexMotion
  *       stands down and vanilla's own velocity applies (it does NOT mean "no
  *       knockback"); {@code setCancelled(false)} restores SHIP with the last
  *       written (or desk-computed) vector.</li>
@@ -33,12 +33,12 @@ import org.jetbrains.annotations.Nullable;
  *       time; it is final only when read at MONITOR.</li>
  * </ul>
  *
- * <p>{@link Outcome#YIELDED} knocks do not advance combo chains (Mental did not
+ * <p>{@link Outcome#YIELDED} knocks do not advance combo chains (VexMotion did not
  * ship them); {@link Outcome#SUPPRESSED} knocks do (a zero-velocity melee still
  * shipped).</p>
  *
  * <p><b>Known limitation (3.0.0).</b> {@link Outcome#YIELDED}
- * ({@code setCancelled(true)}) is honored on EVERY delivery path — Mental always
+ * ({@code setCancelled(true)}) is honored on EVERY delivery path — VexMotion always
  * stands down and lets vanilla's velocity apply. The SHIP-vector override
  * ({@link #velocity(Vector)}) and {@link Outcome#SUPPRESSED} ({@link #suppress()}),
  * however, are only guaranteed to be applied on the wire fast path — the
@@ -123,7 +123,7 @@ public final class KnockbackApplyEvent extends Event implements Cancellable {
 
     @Override
     public void setCancelled(boolean cancel) {
-        // true → YIELDED: Mental stands down and vanilla's own velocity applies
+        // true → YIELDED: VexMotion stands down and vanilla's own velocity applies
         // (NOT "no knockback"); false → restore SHIP with the last written vector.
         this.outcome = cancel ? Outcome.YIELDED : Outcome.SHIP;
     }

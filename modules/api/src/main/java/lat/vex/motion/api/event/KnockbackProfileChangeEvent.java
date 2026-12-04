@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Fired after the server-wide knockback profile changes — through the
- * management GUI or {@code VexMotionApi.setKnockbackProfile}. Knockback in Mental
+ * management GUI or {@code VexMotionApi.setKnockbackProfile}. Knockback in VexMotion
  * is global: one profile governs every player (subject only to the optional
  * per-world map in knockback.yml). Practice cores listen here to mirror the
  * active feel.

@@ -54,13 +54,13 @@ public final class ComboHitEvent extends Event {
         return hits;
     }
 
-    /** The Mental-clock tick (see {@link VexMotionCombat}) this knock shipped on. */
+    /** The VexMotion-clock tick (see {@link VexMotionCombat}) this knock shipped on. */
     public long getTick() {
         return tick;
     }
 
     /**
-     * The Mental-clock tick by which the next qualifying knock must ship or the
+     * The VexMotion-clock tick by which the next qualifying knock must ship or the
      * combo ends. Compute "ticks remaining" only as a delta against
      * {@link VexMotionCombat#currentTick()}.
      */
