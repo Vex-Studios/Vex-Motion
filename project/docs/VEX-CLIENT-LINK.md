@@ -81,7 +81,7 @@ Limites (os do client), conferidos pelo plugin antes de interpretar ou enviar:
 | texto | 256 caracteres | `hello` com texto maior é descartado; texto da API é cortado em 256 |
 | lista | 64 itens | `hello` com mais é descartado; `match` com mais linhas é recusado pela API |
 | `server_id` | 1 a 64 caracteres | config vazia ou longa cai no padrão `vexmotion`, com aviso no reload |
-| frequência | 20 mensagens/s por canal | a API recusa (devolve `false`) a 21ª no mesmo segundo, para o client não silenciar o canal |
+| frequência | 20 mensagens/s por canal | a API envia no máximo 10 por segundo (janela móvel) por canal e jogador e devolve `false` acima disso: o segundo do client não é o do servidor e a rede pode juntar mensagens, então metade do limite garante que o client nunca silencia o canal |
 | duração do `notify` | até 600 ticks | a API limita a 600 |
 
 Texto que vai para o HUD não pode ter `§` nem caracteres de controle (o client remove; o plugin já remove antes
@@ -149,7 +149,7 @@ VexClient.clearMatch(player);
 |---|---|
 | `VexClient.isVexClient(Player)` | o jogador completou o handshake nesta conexão |
 | `VexClient.info(Player)` | `Optional<VexClientInfo>`: versão do client, protocolo, capacidades concedidas |
-| `VexClient.notify(...)` / `match(...)` / `clearMatch(...)` | envia; `false` se não é Vex Client, se a capacidade não foi concedida, se o canal ainda não foi registrado ou se passou do limite por segundo |
+| `VexClient.notify(...)` / `match(...)` / `clearMatch(...)` | envia; `false` se não é Vex Client, se a capacidade não foi concedida, se o canal ainda não foi registrado, se passou de 10 por segundo, se não sobrou texto para mostrar (`notify`) ou se a mensagem passaria de 32 KiB (`match`) |
 | `VexClient.available()` | o VexMotion está ligado e com a conexão ativa na config |
 | `VexClientReadyEvent` | disparado na thread do jogador logo depois do `welcome` |
 | `VexClientCapability` | `RULES`, `NOTIFY`, `MATCH` |
@@ -188,9 +188,10 @@ negociado até sair (o client não aceita um segundo `welcome`).
 
 ## 11. Testes
 
-- **Feito:** testes de unidade do formato (vetores da seção 4, limites, corte e corrupção de cada byte sem
-  exceção), da negociação (versão, capacidades, `screen` nunca), do limite por segundo e da permissão do
-  comando. `./gradlew build` completo.
+- **Feito:** testes de unidade do formato (`LinkProtocolTest`: os vetores da seção 4, os limites, cada corte e
+  cada troca de um byte do `hello` sem exceção escapando), da negociação (versão, capacidades, `screen` nunca),
+  do limite por segundo (`SendThrottleTest`), da leitura da config (`SnapshotTest`) e da permissão do comando
+  (`CommandPermissionTest`). `./gradlew build` completo passou, com o `apiCompat` mostrando só acréscimos.
 - **Não feito:** teste com o Vex Client de verdade num servidor. Para fazer: subir um Paper 26.3 com o
   VexMotion, entrar com o client, rodar `/vexmotion clients` e mandar um `notify` por outro plugin.
 

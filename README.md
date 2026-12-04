@@ -119,7 +119,7 @@ is never rewritten: in-game changes are kept in a separate overlay.
 
 | File | What it controls |
 |---|---|
-| `config.yml` | Module toggles (including the 1.8 and Combat Test 8c rules), debug, anticheat. |
+| `config.yml` | Module toggles (including the 1.8 and Combat Test 8c rules), the Vex Client link, debug, anticheat. |
 | `knockback.yml` | The selected knockback profile. |
 | `profiles/` | The preset library (`legacy/` and `modern/`); add your own here. |
 | `bundles/` | Rules bundles that apply a whole ruleset (`ct8c`, `signature`, `vanilla`). |
@@ -165,6 +165,8 @@ one is detected, VexMotion turns off its packet-level fast path and stays correc
 <summary><b>Do players need a mod or a specific client?</b></summary>
 
 No. Everything is server-side; vanilla clients, Lunar, Badlion and 1.7-animation mods all work.
+Players on the Vex Client also get a few extras on their HUD, such as notifications and match
+data from your other plugins; `/vexmotion clients` lists who is on it.
 </details>
 
 <details>
@@ -206,6 +208,10 @@ outcome control and per-attacker hit-timing overrides. See the
 [integration surface](project/docs/api-gen3-integration-surface.md),
 [rulings](project/docs/api-gen3-rulings.md) and
 [timing overrides](project/docs/api-timing-overrides.md).
+
+The `VexClient` class (package `lat.vex.motion.api.client`) tells which players joined with the
+Vex Client and sends notifications and match data to their HUD. The protocol, its limits and
+what it never does are in [Vex Client link](project/docs/VEX-CLIENT-LINK.md).
 
 ```bash
 ./gradlew build                  # unit tests and compatibility gates

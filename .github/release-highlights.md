@@ -13,7 +13,11 @@
   release notes.
 - No usage statistics are sent: the bStats hook stays off until VexMotion has its own
   bStats id.
-- For plugin developers: the API moved to `lat.vex:vexmotion-api` 4.0.0 (package
-  `lat.vex.motion.api`, entry point `VexMotion.get()`). Plugins built against the old
-  `me.vexmc.mental` API need a recompile.
+- Players on the Vex Client are recognised when they join: their client is told whether
+  classic combat is in force, and other plugins can show them notifications and match data.
+  `/vexmotion clients` lists who is linked; `client-link` in `config.yml` turns it off. Other
+  clients are not affected and combat does not change.
+- For plugin developers: the API moved to `lat.vex:vexmotion-api` 4.1.0 (package
+  `lat.vex.motion.api`, entry point `VexMotion.get()`), with the new `VexClient` class for
+  the Vex Client link. Plugins built against the old `me.vexmc.mental` API need a recompile.
 - Paper 26.2 and 26.3 are recognised and supported.
