@@ -29,7 +29,7 @@ public final class SupersededBundles {
      * SHA-256 hex of every superseded bundled revision's newline-normalized text,
      * keyed by bundle stem — add the old revision's hash here the same round the
      * {@code bundles/*.yml} resource changes. The first entries are the
-     * 1.0.0-beta.1 bundles, shipped under the earlier name Battle Motion: same
+     * 1.0.0-beta.1 bundles (the fork's first release): same
      * module maps, but their comments and descriptions still named Mental. The
      * verbatim texts live under the {@code superseded-rules-bundles/} test resources.
      */

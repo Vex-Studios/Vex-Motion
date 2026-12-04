@@ -275,9 +275,8 @@ public final class VexMotionPlugin extends JavaPlugin {
         // (Phase 3 outcome): the bundle stamps config-version: 2, so migrate()
         // sees a v2 tree and carries it to v3 on first boot.
         Path dataDir = getDataFolder().toPath();
-        // VexMotion's folder is plugins/VexMotion/; a server coming from Battle Motion
-        // (plugins/BattleMotion/) or upstream Mental (plugins/Mental/) gets that folder
-        // COPIED over once — the old folder stays untouched as a backup.
+        // VexMotion's folder is plugins/VexMotion/; a server coming from upstream Mental
+        // (plugins/Mental/) gets that folder COPIED over once — the old folder stays untouched as a backup.
         LegacyDataMigration.run(dataDir, message -> getLogger().info(message));
         this.configStore = new ConfigStore(dataDir, this::getResource, message -> getLogger().info(message));
         configStore.ensureDefaultFiles();

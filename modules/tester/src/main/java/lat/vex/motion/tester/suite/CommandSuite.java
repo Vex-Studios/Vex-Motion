@@ -36,8 +36,8 @@ public final class CommandSuite {
                             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "vexmotion"));
                     context.expect(bare, "bare 'vexmotion' from the console was not handled");
                 }),
-                new TestCase("command: the earlier names still work as aliases", context -> {
-                    for (String alias : List.of("battlemotion", "mental", "mtl")) {
+                new TestCase("command: Mental's names still work as aliases", context -> {
+                    for (String alias : List.of("mental", "mtl")) {
                         boolean handled = context.sync(() ->
                                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), alias));
                         context.expect(handled, "the '" + alias + "' alias was not handled");

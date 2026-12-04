@@ -17,8 +17,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The rules-bundle supersession contract. The archived revisions are stored
- * verbatim under {@code superseded-rules-bundles/} (the 1.0.0-beta.1 files shipped
- * as Battle Motion): each must be recognised in LF and CRLF, every archived hash
+ * verbatim under {@code superseded-rules-bundles/} (the 1.0.0-beta.1 files): each must be recognised in LF and CRLF, every archived hash
  * must have its text, and — most importantly — no CURRENT bundle may be recognised
  * as superseded (that would make it upgrade to itself forever).
  */
@@ -50,7 +49,7 @@ class SupersededBundlesTest {
     }
 
     @Test
-    void theBattleMotionBundlesAreRecognisedInLfAndCrlf() {
+    void theBeta1BundlesAreRecognisedInLfAndCrlf() {
         for (String bundle : ConfigStore.BUNDLED_BUNDLES) {
             String text = archived(bundle);
             assertTrue(SupersededBundles.isSupersededBundleText(bundle, text),

@@ -171,10 +171,10 @@ class ConfigStoreTest {
     }
 
     @Test
-    void untouchedBattleMotionFilesPickUpTheVexMotionWording() throws Exception {
+    void untouchedBeta1FilesPickUpTheVexMotionWording() throws Exception {
         ConfigStore store = store();
         store.ensureDefaultFiles();
-        // An install made with 1.0.0-beta.1 (shipped as Battle Motion) still carries the
+        // An install made with 1.0.0-beta.1 (the first release) still carries the
         // Mental wording in its untouched preset files. Each one must upgrade in place.
         Path bundle = dataFolder.resolve(ConfigStore.BUNDLES_DIR).resolve("vanilla.yml");
         Files.writeString(profile("signature"), archived("signature@1.0.0-beta.1.yml"), StandardCharsets.UTF_8);
@@ -198,7 +198,7 @@ class ConfigStoreTest {
     }
 
     @Test
-    void anEditedBattleMotionFileIsNeverTouched() throws Exception {
+    void anEditedBeta1FileIsNeverTouched() throws Exception {
         ConfigStore store = store();
         store.ensureDefaultFiles();
         Path bundle = dataFolder.resolve(ConfigStore.BUNDLES_DIR).resolve("signature.yml");

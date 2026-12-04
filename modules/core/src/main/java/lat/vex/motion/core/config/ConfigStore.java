@@ -258,7 +258,7 @@ public final class ConfigStore {
      * {@link SupersededBundles} pristine upgrade — the exact profiles/effects
      * shape, minus the formula folder (bundles are one flat directory) and the
      * delivery-section back-fill (bundles have no such legacy). The archive holds
-     * the 1.0.0-beta.1 (Battle Motion) texts, so an untouched copy of one of those
+     * the 1.0.0-beta.1 texts, so an untouched copy of one of those
      * upgrades in place to the current bundle.
      */
     private void ensureBundleLibrary() {

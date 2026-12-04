@@ -17,23 +17,15 @@ import org.bukkit.permissions.Permissible;
 import org.junit.jupiter.api.Test;
 
 /**
- * The rename to VexMotion must not cost any server its existing grants: the new
- * {@code vexmotion.*} nodes are checked first, then the Battle Motion and Mental ones,
- * and plugin.yml keeps the old command names as aliases and the old nodes as parents
- * of the new ones.
+ * Moving from upstream Mental must not cost any server its existing grants: the
+ * {@code vexmotion.*} nodes are checked first, then the Mental ones, and plugin.yml keeps
+ * Mental's command names as aliases and its nodes as parents of the new ones.
  */
 class CommandPermissionTest {
 
     @Test
     void theNewNodeIsEnough() {
         assertTrue(VexMotionCommand.allowed(holding("vexmotion.command.use"), VexMotionCommand.USE_PERMISSION));
-    }
-
-    @Test
-    void battleMotionGrantsKeepWorking() {
-        Permissible admin = holding("battlemotion.command.reload");
-        assertTrue(VexMotionCommand.allowed(admin, VexMotionCommand.RELOAD_PERMISSION));
-        assertFalse(VexMotionCommand.allowed(admin, VexMotionCommand.USE_PERMISSION));
     }
 
     @Test
@@ -63,11 +55,11 @@ class CommandPermissionTest {
     void pluginYmlKeepsTheOldNamesWorking() throws Exception {
         YamlConfiguration yml = pluginYml();
         assertEquals("VexMotion", yml.getString("name"));
-        assertTrue(yml.getStringList("provides").containsAll(List.of("BattleMotion", "Mental")));
+        assertTrue(yml.getStringList("provides").contains("Mental"));
 
         ConfigurationSection command = yml.getConfigurationSection("commands.vexmotion");
         assertNotNull(command, "the main command must be /vexmotion");
-        assertTrue(command.getStringList("aliases").containsAll(List.of("battlemotion", "mental", "mtl")));
+        assertTrue(command.getStringList("aliases").containsAll(List.of("mental", "mtl")));
         assertEquals(VexMotionCommand.USE_PERMISSION, command.getString("permission"));
 
         for (String suffix : List.of("command.use", "command.reload", "command.debug", "pots.fill")) {
@@ -75,14 +67,12 @@ class CommandPermissionTest {
                     "vexmotion." + suffix + " must default to op");
             assertTrue(yml.getBoolean("permissions.vexmotion.*.children.vexmotion." + suffix),
                     "vexmotion.* must grant vexmotion." + suffix);
-            for (String legacy : List.of("battlemotion", "mental")) {
-                assertTrue(yml.getBoolean("permissions." + legacy + "." + suffix + ".children.vexmotion." + suffix),
-                        legacy + "." + suffix + " must still grant vexmotion." + suffix);
-                assertEquals("false", yml.getString("permissions." + legacy + "." + suffix + ".default"),
-                        "legacy nodes must not grant anything by default");
-            }
+            String legacy = "mental";
+            assertTrue(yml.getBoolean("permissions." + legacy + "." + suffix + ".children.vexmotion." + suffix),
+                    legacy + "." + suffix + " must still grant vexmotion." + suffix);
+            assertEquals("false", yml.getString("permissions." + legacy + "." + suffix + ".default"),
+                    "legacy nodes must not grant anything by default");
         }
-        assertTrue(yml.getBoolean("permissions.battlemotion.*.children.vexmotion.*"));
         assertTrue(yml.getBoolean("permissions.mental.*.children.vexmotion.*"));
     }
 

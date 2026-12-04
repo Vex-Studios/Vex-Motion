@@ -8,8 +8,8 @@ package lat.vex.motion.core.config.settings;
  *
  * <ul>
  *   <li>{@code permission} — the node a sender must hold to run {@code /potfill};
- *       {@code vexmotion.pots.fill} by default (the Battle Motion and Mental nodes
- *       are honoured too while the default is in use). A blank value would open the command
+ *       {@code vexmotion.pots.fill} by default (upstream Mental's node
+ *       is honoured too while the default is in use). A blank value would open the command
  *       to everyone, so the parser keeps the default on blank.</li>
  *   <li>{@code costPerPotion} — the per-potion charge through the soft Vault
  *       bridge; {@code 0.0} (free) by default, which needs no economy plugin at

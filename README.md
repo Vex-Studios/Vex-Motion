@@ -61,7 +61,7 @@ Old armour, no attack cooldown, 1.8 crits, sword blocking and more. All off by d
 3. Restart. The defaults are the classic combat, so there is nothing to set up.
 
 Settings are created in `plugins/VexMotion/`, one documented file per topic. Coming from
-Battle Motion or Mental? Your old folder is copied over on first boot and left untouched as a
+Mental? Your `plugins/Mental/` folder is copied over on first boot and left untouched as a
 backup. An old single-file config is migrated too: your values become `profiles/custom.yml`
 and the original is kept as `config-v1-backup.yml`.
 
@@ -103,7 +103,7 @@ The full pipeline is in [fast path](project/docs/fast-path.md).
 
 ## In-game menu
 
-`/vexmotion` (also `/battlemotion`, `/mental`, `/mtl`) opens the management menu, for
+`/vexmotion` (also `/mental`, `/mtl`) opens the management menu, for
 operators by default.
 
 - **Dashboard:** one tile per area (Combat Engine, Era Rules, Sustain & Potions, Effects &

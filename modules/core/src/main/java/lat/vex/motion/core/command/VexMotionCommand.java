@@ -31,11 +31,10 @@ public final class VexMotionCommand implements CommandExecutor {
     static final String DEBUG_PERMISSION = "vexmotion.command.debug";
     static final String CLIENTS_PERMISSION = "vexmotion.command.clients";
     /**
-     * Earlier permission roots — Battle Motion ({@code battlemotion.*}) and upstream
-     * Mental ({@code mental.*}). Still honoured so grants made before the rename keep
+     * The upstream Mental permission root ({@code mental.*}). Still honoured so grants made before the rename keep
      * working, even where a permissions plugin does not expand plugin.yml children.
      */
-    static final List<String> LEGACY_ROOTS = List.of("battlemotion.", "mental.");
+    static final List<String> LEGACY_ROOTS = List.of("mental.");
 
     private final VexMotionPlugin plugin;
     private final MenuManager menus;
