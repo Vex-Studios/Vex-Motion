@@ -483,10 +483,25 @@ anticheat:
     - GrimAC
     - Vulcan
 
-# Anonymous usage statistics via bStats (https://bstats.org/plugin/bukkit, id
-# 31788). No player data is collected — only aggregate counts (server software,
-# VexMotion's anticheat mode, latency probe strategy, and scheduling backend). Set
-# to false to opt out entirely.
+# The Vex Client link. Players on the Vex Client say hello when they join; VexMotion
+# answers, and from then on it tells their client whether classic combat is in
+# force, and other plugins can show them notifications and match data through the
+# API (lat.vex.motion.api.client.VexClient). Nothing here changes combat, and
+# players on any other client are not affected. Run /vexmotion clients to see who
+# is linked. Changes apply to players who join after a reload.
+client-link:
+  enabled: true
+  # How this server introduces itself to the client: 1 to 64 characters.
+  server-id: vexmotion
+  # What the server may use on clients that offer it.
+  rules: true     # tell the client whether classic (1.7.10) combat is in force
+  notify: true    # let plugins show short notifications on the HUD
+  match: true     # let plugins show match data (phase, clock, score) on the HUD
+
+# Anonymous usage statistics via bStats. Nothing is sent yet: the hook stays off
+# until VexMotion registers its own bStats id. When it is on, no player data is
+# collected — only aggregate counts (server software, VexMotion's anticheat mode,
+# latency probe strategy, and scheduling backend). Set to false to opt out.
 metrics:
   enabled: true
 

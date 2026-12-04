@@ -42,11 +42,21 @@ class CommandPermissionTest {
     }
 
     @Test
+    void theClientsListHasItsOwnNodeUnderTheWildcard() throws Exception {
+        assertTrue(VexMotionCommand.allowed(holding("vexmotion.command.clients"), VexMotionCommand.CLIENTS_PERMISSION));
+        assertFalse(VexMotionCommand.allowed(holding("vexmotion.command.use"), VexMotionCommand.CLIENTS_PERMISSION));
+        YamlConfiguration yml = pluginYml();
+        assertTrue(yml.getBoolean("permissions.vexmotion.*.children.vexmotion.command.clients"));
+        assertEquals("op", yml.getString("permissions.vexmotion.command.clients.default"));
+    }
+
+    @Test
     void nothingGrantedMeansRefused() {
         Permissible nobody = holding();
         assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.USE_PERMISSION));
         assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.RELOAD_PERMISSION));
         assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.DEBUG_PERMISSION));
+        assertFalse(VexMotionCommand.allowed(nobody, VexMotionCommand.CLIENTS_PERMISSION));
     }
 
     @Test

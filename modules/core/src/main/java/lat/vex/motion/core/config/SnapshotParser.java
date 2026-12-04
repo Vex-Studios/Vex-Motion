@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import lat.vex.motion.core.config.settings.AnticheatSettings;
 import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.config.settings.ClientLinkSettings;
 import lat.vex.motion.core.config.settings.ComboSettings;
 import lat.vex.motion.core.config.settings.CompensationSettings;
 import lat.vex.motion.core.config.settings.CraftingSettings;
@@ -26,6 +27,7 @@ import lat.vex.motion.core.config.settings.ProjectileKnockbackSettings;
 import lat.vex.motion.core.config.settings.ReachHandicapSettings;
 import lat.vex.motion.core.config.settings.WeaponSpeedSettings;
 import lat.vex.motion.kernel.math.TargetMode;
+import lat.vex.motion.core.link.LinkProtocol;
 import lat.vex.motion.core.feature.Feature;
 import org.bukkit.Material;
 import org.bukkit.configuration.Configuration;
@@ -133,6 +135,9 @@ public final class SnapshotParser {
         // `metrics` section (or key) reads true silently — the frozen bundled
         // config need not carry it. Warn-and-fallback on a non-boolean value.
         builder.metricsEnabled(reader(main, "metrics", "config.yml", issues).flag("enabled", true));
+        // The Vex Client link (project/docs/VEX-CLIENT-LINK.md). Parse-with-default: a
+        // config.yml without the section links with every capability on.
+        builder.clientLink(parseClientLink(reader(main, "client-link", "config.yml", issues)));
 
         return new Result(builder.build(), issues.all());
     }
@@ -621,6 +626,23 @@ public final class SnapshotParser {
                 ? d.knownPlugins()
                 : List.copyOf(reader.section().getStringList("known"));
         return new AnticheatSettings(mode, known);
+    }
+
+    private static ClientLinkSettings parseClientLink(ConfigReader reader) {
+        ClientLinkSettings d = ClientLinkSettings.DEFAULTS;
+        String serverId = reader.text("server-id", d.serverId());
+        if (!LinkProtocol.validServerId(serverId)) {
+            reader.issues().warn(reader.prefix() + ".server-id",
+                    "must be 1 to " + LinkProtocol.MAX_SERVER_ID
+                            + " characters, without formatting codes or control characters", d.serverId());
+            serverId = d.serverId();
+        }
+        return new ClientLinkSettings(
+                reader.flag("enabled", d.enabled()),
+                serverId,
+                reader.flag("rules", d.rules()),
+                reader.flag("notify", d.notifications()),
+                reader.flag("match", d.matches()));
     }
 
     private static DebugSettings parseDebug(ConfigReader reader) {

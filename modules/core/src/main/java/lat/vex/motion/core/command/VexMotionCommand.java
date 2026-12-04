@@ -1,8 +1,12 @@
 package lat.vex.motion.core.command;
 
 import java.util.List;
+import java.util.Optional;
+import lat.vex.motion.api.client.VexClientInfo;
 import lat.vex.motion.core.VexMotionPlugin;
+import lat.vex.motion.core.link.ClientLinkService;
 import lat.vex.motion.core.gui.MenuManager;
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -14,7 +18,8 @@ import org.jetbrains.annotations.NotNull;
  * The {@code /vexmotion} executor (spec §13). {@code reload} re-reads the
  * configuration (permission {@code vexmotion.command.reload}); {@code debug subscribe}
  * toggles streaming verbose debug lines to the caller's chat (permission {@code
- * vexmotion.command.debug}); a bare {@code /vexmotion} from a permitted player ({@code
+ * vexmotion.command.debug}); {@code clients [player]} lists the players linked through the Vex
+ * Client, or shows one of them (permission {@code vexmotion.command.clients}); a bare {@code /vexmotion} from a permitted player ({@code
  * vexmotion.command.use}) opens the in-game management menu, and from the console
  * prints the reload hint. plugin.yml already declares the command and its
  * permissions; this only supplies the executor.
@@ -24,6 +29,7 @@ public final class VexMotionCommand implements CommandExecutor {
     static final String RELOAD_PERMISSION = "vexmotion.command.reload";
     static final String USE_PERMISSION = "vexmotion.command.use";
     static final String DEBUG_PERMISSION = "vexmotion.command.debug";
+    static final String CLIENTS_PERMISSION = "vexmotion.command.clients";
     /**
      * Earlier permission roots — Battle Motion ({@code battlemotion.*}) and upstream
      * Mental ({@code mental.*}). Still honoured so grants made before the rename keep
@@ -82,6 +88,10 @@ public final class VexMotionCommand implements CommandExecutor {
             return handleDebug(sender, args);
         }
 
+        if (args.length > 0 && args[0].equalsIgnoreCase("clients")) {
+            return handleClients(sender, args);
+        }
+
         // A bare /vexmotion: a player opens the management menu; the console gets the hint.
         if (sender instanceof Player player) {
             if (!allowed(player, USE_PERMISSION)) {
@@ -94,6 +104,51 @@ public final class VexMotionCommand implements CommandExecutor {
 
         sender.sendMessage("§7VexMotion v" + plugin.getDescription().getVersion()
                 + " — the management menu is in-game only. Use §f/vexmotion reload§7 to reload the configuration.");
+        return true;
+    }
+
+    /**
+     * {@code /vexmotion clients [player]} — who is linked through the Vex Client, or what one
+     * linked player's client declared and was granted. Works from the console too.
+     */
+    private boolean handleClients(@NotNull CommandSender sender, @NotNull String[] args) {
+        if (!allowed(sender, CLIENTS_PERMISSION)) {
+            sender.sendMessage("§cYou lack the permission " + CLIENTS_PERMISSION + ".");
+            return true;
+        }
+        ClientLinkService link = plugin.clientLink();
+        if (!link.enabled()) {
+            sender.sendMessage("§eThe Vex Client link is off (client-link.enabled in config.yml).");
+        }
+        if (args.length < 2) {
+            List<Player> linked = link.linkedPlayers();
+            if (linked.isEmpty()) {
+                sender.sendMessage("§7No Vex Client players online.");
+                return true;
+            }
+            StringBuilder names = new StringBuilder();
+            for (Player player : linked) {
+                names.append(names.length() == 0 ? "" : "§7, ").append("§f").append(player.getName());
+            }
+            sender.sendMessage("§7Vex Client players online (" + linked.size() + "): " + names);
+            return true;
+        }
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            sender.sendMessage("§c" + args[1] + " is not online.");
+            return true;
+        }
+        Optional<VexClientInfo> info = link.info(target);
+        if (info.isEmpty()) {
+            sender.sendMessage("§f" + target.getName() + "§7 is not linked through the Vex Client.");
+            return true;
+        }
+        VexClientInfo client = info.get();
+        sender.sendMessage("§f" + target.getName() + "§7 — Vex Client §f"
+                + (client.clientVersion().isEmpty() ? "?" : client.clientVersion())
+                + "§7, protocol §f" + client.protocol()
+                + "§7, granted §f" + (client.capabilities().isEmpty() ? "nothing" : client.capabilities())
+                + "§7, open channels §f" + link.registeredChannels(target));
         return true;
     }
 

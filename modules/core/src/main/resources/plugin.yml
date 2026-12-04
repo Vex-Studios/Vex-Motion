@@ -18,7 +18,7 @@ softdepend: [PlaceholderAPI]
 
 commands:
   vexmotion:
-    description: Open the VexMotion management menu in-game; reload the config from the console; /vexmotion debug subscribe streams debug output to your chat.
+    description: Open the VexMotion management menu in-game; reload the config from the console; /vexmotion debug subscribe streams debug output to your chat; /vexmotion clients lists Vex Client players.
     # The earlier command names stay as aliases so existing muscle memory,
     # scripts and docs keep working.
     aliases: [battlemotion, mental, mtl]
@@ -32,6 +32,7 @@ permissions:
       vexmotion.command.use: true
       vexmotion.command.reload: true
       vexmotion.command.debug: true
+      vexmotion.command.clients: true
       vexmotion.pots.fill: true
   vexmotion.command.use:
     # Opens the in-game management menu — every setting (modules, the global
@@ -46,6 +47,11 @@ permissions:
     # subscribe, or the Debug menu tile) — the player-facing half of the debug
     # sink model. Cleared on quit.
     description: Subscribe your chat to VexMotion's verbose debug output.
+    default: op
+  vexmotion.command.clients:
+    # /vexmotion clients [player]: who is linked through the Vex Client, and what
+    # their client declared and was granted (project/docs/VEX-CLIENT-LINK.md).
+    description: List the players linked through the Vex Client.
     default: op
   vexmotion.pots.fill:
     # The default node /potfill checks (pots.yml can point it at another node).

@@ -5,6 +5,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import lat.vex.motion.kernel.profile.KnockbackProfile;
 import lat.vex.motion.core.config.settings.AnticheatSettings;
+import lat.vex.motion.core.config.settings.ClientLinkSettings;
 import lat.vex.motion.core.config.settings.DebugSettings;
 import lat.vex.motion.core.feature.Feature;
 import lat.vex.motion.core.feature.SettingsKey;
@@ -30,6 +31,7 @@ public final class Snapshot {
     private final AnticheatSettings anticheat;
     private final DebugSettings debug;
     private final boolean metricsEnabled;
+    private final ClientLinkSettings clientLink;
 
     private Snapshot(Builder builder) {
         this.enabled = new EnumMap<>(builder.enabled);
@@ -42,6 +44,7 @@ public final class Snapshot {
         this.anticheat = builder.anticheat;
         this.debug = builder.debug;
         this.metricsEnabled = builder.metricsEnabled;
+        this.clientLink = builder.clientLink;
     }
 
     /** Whether the module toggle for {@code feature} is on (modules.* / infra always on). */
@@ -129,6 +132,11 @@ public final class Snapshot {
         return metricsEnabled;
     }
 
+    /** The Vex Client link ({@code client-link}). */
+    public ClientLinkSettings clientLink() {
+        return clientLink;
+    }
+
     /** Built by the parser; every field is set before {@link #build()}. */
     static final class Builder {
         private final Map<Feature, Boolean> enabled = new EnumMap<>(Feature.class);
@@ -143,6 +151,7 @@ public final class Snapshot {
         private AnticheatSettings anticheat = AnticheatSettings.DEFAULTS;
         private DebugSettings debug = DebugSettings.DEFAULTS;
         private boolean metricsEnabled = true;
+        private ClientLinkSettings clientLink = ClientLinkSettings.DEFAULTS;
 
         Builder enable(Feature feature, boolean on) {
             enabled.put(feature, on);
@@ -179,6 +188,11 @@ public final class Snapshot {
 
         Builder metricsEnabled(boolean metricsEnabled) {
             this.metricsEnabled = metricsEnabled;
+            return this;
+        }
+
+        Builder clientLink(ClientLinkSettings clientLink) {
+            this.clientLink = clientLink;
             return this;
         }
 
