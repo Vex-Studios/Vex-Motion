@@ -14,15 +14,14 @@ import lat.vex.motion.core.link.LinkWire.Reader;
 import lat.vex.motion.core.link.LinkWire.Writer;
 
 /**
- * The Vex Client server-plugin protocol, version 1, as the client implements it in Horizon's
- * {@code battle-plugin-protocol} crate (see project/docs/VEX-CLIENT-LINK.md): the channels,
+ * The Vex Client server-plugin protocol, version 1 (project/docs/VEX-CLIENT-LINK.md): the channels,
  * the limits, the capability names, the hello the client sends and the messages the server
  * answers with. No Bukkit here, so every byte is unit-testable.
  */
 public final class LinkProtocol {
 
-    /** The channels' namespace. Still the client's original one; a rename is one constant. */
-    public static final String NAMESPACE = "battleclient";
+    /** The channels' namespace: every channel is {@code vexclient:<subject>}. */
+    public static final String NAMESPACE = "vexclient";
     public static final String HELLO = NAMESPACE + ":hello";
     public static final String WELCOME = NAMESPACE + ":welcome";
     public static final String RULES = NAMESPACE + ":rules";

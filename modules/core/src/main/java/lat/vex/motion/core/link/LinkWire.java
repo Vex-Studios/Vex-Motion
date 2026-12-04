@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * The Vex Client protocol's wire primitives — Minecraft's own VarInt and length-prefixed UTF-8
- * — mirroring the client's {@code battle_plugin_protocol::wire}. Every length is checked
+ * — exactly as the Vex Client reads and writes them. Every length is checked
  * before it is believed, so nothing a client sends can make the server allocate past a limit.
  */
 final class LinkWire {

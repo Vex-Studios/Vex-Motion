@@ -16,26 +16,18 @@ Vex Client (e qual versão), o client sabe que o servidor fala o protocolo. A pa
 Nada disso muda a matemática de combate. O servidor continua sendo o único juiz de cada hit. Jogador sem
 Vex Client, ou client com o recurso desligado, joga exatamente como hoje.
 
-## 2. O protocolo é o do client
+## 2. O protocolo do Vex Client
 
-O client já tem o seu lado pronto no Horizon, e o VexMotion fala exatamente aquilo, sem inventar campo:
+O formato das mensagens, os limites e as regras de confiança são os que o Vex Client já implementa do lado
+dele (repositório Horizon). O VexMotion segue esse formato sem inventar campo; o que muda é só o nome dos
+canais, que agora são todos `vexclient:`.
 
-| Onde | O quê |
-|---|---|
-| `Horizon/crates/battle-plugin-protocol` | mensagens, formato binário, limites, sessão e regras de confiança |
-| `Horizon/crates/battle-server-link` | o jogo: manda o `hello` ao entrar, desenha `notify`/`match` no HUD |
-| `Horizon/docs/battle/plugin-protocol.md` | a especificação |
-
-- Versão do protocolo: **1** (`PROTO_MIN = PROTO_MAX = 1`).
-- Namespace dos canais: **`battleclient:`**. O nome é do tempo do Battle Client; o plugin usa o mesmo para
-  funcionar com o client atual. A troca para `vexclient:` é trabalho do client (issue aberta no Horizon) e, no
-  plugin, é uma constante só (`LinkProtocol.NAMESPACE`).
-- O client oferece hoje `rules.classic`, `notify` e `match`. `screen` existe no protocolo, mas o client não
+- Versão do protocolo: **1**.
+- Namespace dos canais: **`vexclient:`**, em um lugar só no plugin (`LinkProtocol.NAMESPACE`). O client ainda
+  usa o nome antigo nos canais; a troca para `vexclient:` do lado dele está pedida no Horizon. Até lá, client e
+  plugin não se conectam.
+- O client oferece `rules.classic`, `notify` e `match`. `screen` existe no protocolo, mas o client não
   oferece e ele exige atestado de servidor parceiro; o plugin **nunca** concede `screen`.
-
-O `BattleBridge` (outro plugin Paper do grupo) usa um protocolo diferente, no canal `battle:bridge`, voltado ao
-mod Java. Os canais não se cruzam, então os dois podem ficar instalados juntos; o VexMotion não fala
-`battle:bridge`.
 
 ## 3. Transporte e canais
 
@@ -44,18 +36,18 @@ assunto; o canal diz qual é a mensagem (não há byte de tipo).
 
 | Canal | Direção | Plugin |
 |---|---|---|
-| `battleclient:hello` | client → servidor | escuta (incoming) |
-| `battleclient:welcome` | servidor → client | envia |
-| `battleclient:rules` | servidor → client | envia |
-| `battleclient:notify` | servidor → client | envia |
-| `battleclient:match` | servidor → client | envia |
+| `vexclient:hello` | client → servidor | escuta (incoming) |
+| `vexclient:welcome` | servidor → client | envia |
+| `vexclient:rules` | servidor → client | envia |
+| `vexclient:notify` | servidor → client | envia |
+| `vexclient:match` | servidor → client | envia |
 
 O Bukkit/Paper só entrega uma mensagem a um client que registrou o canal (`minecraft:register`). O client:
 
-1. ao entrar, registra só `battleclient:welcome` e manda o `hello`;
+1. ao entrar, registra só `vexclient:welcome` e manda o `hello`;
 2. depois do `welcome`, registra só os canais concedidos.
 
-Por isso o plugin manda `rules` quando o client registra `battleclient:rules` (`PlayerRegisterChannelEvent`), e
+Por isso o plugin manda `rules` quando o client registra `vexclient:rules` (`PlayerRegisterChannelEvent`), e
 a API só envia `notify`/`match` para quem já registrou o canal. Mensagem que não pode ser entregue não é
 enviada e a chamada da API devolve `false`.
 
@@ -89,7 +81,7 @@ de enviar, para o que o jogador vê ser o que o plugin mandou).
 
 ### Vetores de bytes
 
-As mesmas mensagens dos testes do Horizon (`tests/protocol.rs`), em hexadecimal. Os testes de unidade do
+As mesmas mensagens dos testes de protocolo do Vex Client (no Horizon), em hexadecimal. Os testes de unidade do
 plugin (`LinkProtocolTest`) conferem cada um byte a byte.
 
 | Mensagem | Bytes |
@@ -107,12 +99,12 @@ plugin (`LinkProtocolTest`) conferem cada um byte a byte.
 ```
 client                                   VexMotion
   | -- minecraft:register (welcome) ------> |
-  | -- battleclient:hello ----------------> |  valida tamanho e limites
+  | -- vexclient:hello ----------------> |  valida tamanho e limites
   |                                         |  escolhe proto = 1 se 1 ∈ [min, max]
   |                                         |  capacidades = oferecidas ∩ ligadas na config
-  | <------------- battleclient:welcome --- |  VexClientReadyEvent
+  | <------------- vexclient:welcome --- |  VexClientReadyEvent
   | -- minecraft:register (concedidos) ---> |
-  | <--------------- battleclient:rules --- |  quando registra o canal de rules
+  | <--------------- vexclient:rules --- |  quando registra o canal de rules
   | <------- notify / match (pela API) ---- |
 ```
 
@@ -131,7 +123,7 @@ client                                   VexMotion
 `classic_combat` = o perfil de knockback que vale no mundo do jogador usa a fórmula legada (1.7/1.8), ou seja,
 `profile.modern().enabled()` é falso. Enviado:
 
-- quando o client registra `battleclient:rules`;
+- quando o client registra `vexclient:rules`;
 - quando o jogador troca de mundo (o `knockback.yml` pode ter perfil por mundo);
 - depois de todo reload (inclui troca de perfil pelo menu e pela API), só se o valor mudou.
 

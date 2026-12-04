@@ -21,9 +21,8 @@ import lat.vex.motion.core.link.LinkWire.Writer;
 import org.junit.jupiter.api.Test;
 
 /**
- * The Vex Client protocol byte for byte. The messages are the ones Horizon's
- * {@code battle-plugin-protocol/tests/protocol.rs} builds, so the bytes here are the bytes the
- * client writes and reads (project/docs/VEX-CLIENT-LINK.md §4).
+ * The Vex Client protocol byte for byte. The messages are the ones the Vex Client's own protocol
+ * tests build (in the Horizon repository), so the bytes here are the bytes the client writes and reads (project/docs/VEX-CLIENT-LINK.md §4).
  */
 class LinkProtocolTest {
 
@@ -218,6 +217,6 @@ class LinkProtocolTest {
                 LinkProtocol.NOTIFY, LinkProtocol.MATCH)) {
             assertTrue(channel.length() <= 20, channel);
         }
-        assertEquals("battleclient:welcome", LinkProtocol.WELCOME);
+        assertEquals("vexclient:welcome", LinkProtocol.WELCOME);
     }
 }
