@@ -38,11 +38,13 @@ import lat.vex.motion.platform.SchedulingFactory;
 import lat.vex.motion.platform.debug.DebugCategory;
 import lat.vex.motion.platform.debug.DebugLog;
 import lat.vex.motion.api.VexMotion;
+import lat.vex.motion.api.client.VexClient;
 import lat.vex.motion.api.VexMotionCombat;
 import lat.vex.motion.api.timing.HitTimingOverrides;
 import lat.vex.motion.core.api.HitTimingService;
 import lat.vex.motion.core.api.VexMotionCombatService;
 import lat.vex.motion.core.api.VexMotionFacade;
+import lat.vex.motion.core.link.ClientLinkService;
 import lat.vex.motion.core.coexist.AnticheatPolicy;
 import lat.vex.motion.core.command.VexMotionCommand;
 import lat.vex.motion.core.debug.JournalCapture;
@@ -225,6 +227,7 @@ public final class VexMotionPlugin extends JavaPlugin {
     private MenuManager menuManager;
     private ChatPrompt chatPrompt;
     private VexMotionFacade facade;
+    private ClientLinkService clientLink;
 
     private List<String> parseIssues = List.of();
 
@@ -272,9 +275,8 @@ public final class VexMotionPlugin extends JavaPlugin {
         // (Phase 3 outcome): the bundle stamps config-version: 2, so migrate()
         // sees a v2 tree and carries it to v3 on first boot.
         Path dataDir = getDataFolder().toPath();
-        // VexMotion's folder is plugins/VexMotion/; a server coming from Battle Motion
-        // (plugins/BattleMotion/) or upstream Mental (plugins/Mental/) gets that folder
-        // COPIED over once — the old folder stays untouched as a backup.
+        // VexMotion's folder is plugins/VexMotion/; a server coming from upstream Mental
+        // (plugins/Mental/) gets that folder COPIED over once — the old folder stays untouched as a backup.
         LegacyDataMigration.run(dataDir, message -> getLogger().info(message));
         this.configStore = new ConfigStore(dataDir, this::getResource, message -> getLogger().info(message));
         configStore.ensureDefaultFiles();
@@ -454,6 +456,13 @@ public final class VexMotionPlugin extends JavaPlugin {
                 HitTimingOverrides.class, hitTimingService, this, ServicePriority.Normal);
         this.overrideSweepTask = scheduling.repeatGlobal(20L, 20L, hitTimingService::sweep);
 
+        // The Vex Client link (project/docs/VEX-CLIENT-LINK.md): plugin messages only, no
+        // game packet and no combat — it answers the client's hello and carries the rules,
+        // notifications and match data. Published to the api only after it is listening.
+        this.clientLink = new ClientLinkService(this, scheduling, this::snapshot, debug.scoped(DebugCategory.PACKETS));
+        clientLink.start();
+        VexClient.register(clientLink);
+
         // The descriptor-driven management GUI (Phase 6). Always-on infrastructure
         // (like the command system it fronts): the click router is registered for
         // the plugin's lifetime and never touches the game, so zero-touch holds
@@ -538,6 +547,12 @@ public final class VexMotionPlugin extends JavaPlugin {
                 sessions.drainComboTerminals();
             }
         });
+        isolate("vex client link shutdown", () -> {
+            VexClient.register(null);
+            if (clientLink != null) {
+                clientLink.stop();
+            }
+        });
         isolate("api facade unregister", () -> {
             VexMotion.register(null);
             if (facade != null) {
@@ -589,6 +604,9 @@ public final class VexMotionPlugin extends JavaPlugin {
         this.snapshot = parseSnapshot();
         applyDebug(snapshot.debug());
         reconciler.converge(snapshot);
+        if (clientLink != null) {
+            clientLink.reloaded();
+        }
         return parseIssues;
     }
 
@@ -674,6 +692,11 @@ public final class VexMotionPlugin extends JavaPlugin {
     }
 
     /** The player-facing debug sink — the {@code /mental debug subscribe} surface and the GUI tile toggle it. */
+    /** The Vex Client link (the admin command lists its sessions). */
+    public @NotNull ClientLinkService clientLink() {
+        return clientLink;
+    }
+
     public @NotNull PlayerDebugSink playerDebugSink() {
         return playerDebugSink;
     }

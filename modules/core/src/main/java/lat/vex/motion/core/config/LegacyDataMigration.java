@@ -16,18 +16,16 @@ import org.jetbrains.annotations.Nullable;
  * One-time carry-over of a previous installation's data folder.
  *
  * <p>VexMotion keeps its files in {@code plugins/VexMotion/}. A server that previously
- * ran the plugin under its earlier name (Battle Motion, {@code plugins/BattleMotion/}) or
- * ran upstream Mental ({@code plugins/Mental/}) has its configuration in that folder. On
- * the first boot with no VexMotion configuration yet, the most recent of those folders
- * is COPIED (never moved or deleted — the old folder stays untouched as a backup) so the
- * admin keeps their profiles, presets and settings. Once {@code plugins/VexMotion/config.yml}
+ * ran upstream Mental ({@code plugins/Mental/}) has its configuration there. On the first
+ * boot with no VexMotion configuration yet, that folder is COPIED (never moved or deleted —
+ * the old folder stays untouched as a backup) so the admin keeps their profiles, presets and settings. Once {@code plugins/VexMotion/config.yml}
  * exists this is a no-op, and a file already present in the new folder is never
  * overwritten.</p>
  */
 public final class LegacyDataMigration {
 
-    /** Earlier data-folder names, newest first: Battle Motion, then upstream Mental. */
-    public static final List<String> LEGACY_FOLDERS = List.of("BattleMotion", "Mental");
+    /** Earlier data-folder names, newest first: upstream Mental. */
+    public static final List<String> LEGACY_FOLDERS = List.of("Mental");
 
     private LegacyDataMigration() {}
 

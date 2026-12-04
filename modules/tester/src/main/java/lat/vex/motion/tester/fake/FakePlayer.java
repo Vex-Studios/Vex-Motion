@@ -39,7 +39,7 @@ import xyz.jpenilla.reflectionremapper.ReflectionRemapper;
 
 /**
  * A synthetic player built straight onto the server internals — ported from
- * BukkitOldCombatMechanics' battle-tested FakePlayer. Two bootstrap branches
+ * BukkitOldCombatMechanics' well-tested FakePlayer. Two bootstrap branches
  * share one class:
  *
  * <ul>

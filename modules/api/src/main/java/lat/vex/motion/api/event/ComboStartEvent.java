@@ -50,7 +50,7 @@ public final class ComboStartEvent extends Event {
     }
 
     /**
-     * Constructor kept for binary compatibility; events Mental fires always
+     * Constructor kept for binary compatibility; events VexMotion fires always
      * carry a non-null attacker id (derived here from the entity when present)
      * and a real started tick.
      *
@@ -71,7 +71,7 @@ public final class ComboStartEvent extends Event {
         return attacker;
     }
 
-    /** The attacker's UUID — always present on events Mental fires. */
+    /** The attacker's UUID — always present on events VexMotion fires. */
     public @NotNull UUID getAttackerId() {
         return attackerId;
     }
@@ -81,7 +81,7 @@ public final class ComboStartEvent extends Event {
         return hits;
     }
 
-    /** The Mental-clock tick (see {@link VexMotionCombat}) the combo activated on. */
+    /** The VexMotion-clock tick (see {@link VexMotionCombat}) the combo activated on. */
     public long getStartedTick() {
         return startedTick;
     }

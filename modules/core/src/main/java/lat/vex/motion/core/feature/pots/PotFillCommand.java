@@ -52,8 +52,8 @@ public final class PotFillCommand extends Command {
 
     /**
      * The configured node; when it is still the default {@code vexmotion.pots.fill}, the
-     * same node under the earlier {@code battlemotion.} and {@code mental.} roots passes
-     * too, so grants made before the rename keep working.
+     * same node under upstream Mental's {@code mental.} root passes too, so grants made for
+     * Mental keep working.
      */
     static boolean permitted(@NotNull Permissible player, @NotNull String node) {
         if (PotFillSettings.DEFAULT_PERMISSION.equals(node)) {

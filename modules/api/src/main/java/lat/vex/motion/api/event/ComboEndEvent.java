@@ -64,7 +64,7 @@ public final class ComboEndEvent extends Event {
     }
 
     /**
-     * Constructor kept for binary compatibility; events Mental fires always
+     * Constructor kept for binary compatibility; events VexMotion fires always
      * carry a non-null attacker id (derived here from the entity when present),
      * the final chain length, and a real ended tick.
      *
@@ -85,7 +85,7 @@ public final class ComboEndEvent extends Event {
         return attacker;
     }
 
-    /** The attacker's UUID — always present on events Mental fires. */
+    /** The attacker's UUID — always present on events VexMotion fires. */
     public @NotNull UUID getAttackerId() {
         return attackerId;
     }
@@ -100,7 +100,7 @@ public final class ComboEndEvent extends Event {
         return hits;
     }
 
-    /** The Mental-clock tick (see {@link VexMotionCombat}) the combo ended on. */
+    /** The VexMotion-clock tick (see {@link VexMotionCombat}) the combo ended on. */
     public long getEndedTick() {
         return endedTick;
     }

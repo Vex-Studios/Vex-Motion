@@ -9,7 +9,7 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Fired asynchronously when Mental observes a player's attack packet,
+ * Fired asynchronously when VexMotion observes a player's attack packet,
  * <strong>before</strong> the server processes the attack.
  *
  * <p>Cancelling drops the hit before vanilla ever sees it. Listeners run on

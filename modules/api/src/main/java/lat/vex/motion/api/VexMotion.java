@@ -7,19 +7,19 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Mental's public surface for other plugins.
+ * VexMotion's public surface for other plugins.
  *
  * <pre>{@code
- * VexMotionApi mental = VexMotion.get();
- * if (mental != null && mental.moduleEnabled("knockback")) {
+ * VexMotionApi api = VexMotion.get();
+ * if (api != null && api.moduleEnabled("knockback")) {
  *     // pin the whole server to the kohi feel:
- *     mental.setKnockbackProfile("kohi");
+ *     api.setKnockbackProfile("kohi");
  * }
  * }</pre>
  */
 public final class VexMotion {
 
-    /** Implemented by the Mental plugin and published here while enabled. */
+    /** Implemented by the VexMotion plugin and published here while enabled. */
     public interface VexMotionApi {
 
         boolean moduleEnabled(@NotNull String moduleId);
@@ -114,7 +114,7 @@ public final class VexMotion {
     }
 
     /**
-     * Internal — called by the Mental plugin on enable/disable. Registered on
+     * Internal — called by the VexMotion plugin on enable/disable. Registered on
      * enable <em>before</em> any generation-3 event can fire; nulled on disable
      * <em>after</em> the last balanced terminal event (every open sequence's
      * ComboEnd / ComboChainAbort) has already fired.

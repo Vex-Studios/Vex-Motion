@@ -1,14 +1,14 @@
 /**
- * Mental's public combat-integration surface (API generation 3).
+ * VexMotion's public combat-integration surface (API generation 3).
  *
- * <p>The division of ownership is: <b>Mental publishes combat truth; integrators
- * defer/shape their own effects.</b> Mental never holds, delays, or re-mints a
+ * <p>The division of ownership is: <b>VexMotion publishes combat truth; integrators
+ * defer/shape their own effects.</b> VexMotion never holds, delays, or re-mints a
  * foreign plugin's events or damage. The following policy contracts are part of
  * the surface, not incidental behaviour.</p>
  *
  * <h2>1. Era-authenticity stance</h2>
  * <p>Vanilla periodic damage (fire tick, poison, wither, drowning…) interacts
- * with combos exactly as 1.8 vanilla — it CAN break them, and Mental will never
+ * with combos exactly as 1.8 vanilla — it CAN break them, and VexMotion will never
  * defer or suppress it. Custom plugin damage is the plugin's own responsibility,
  * using the combo events, the {@link lat.vex.motion.api.VexMotionCombat} queries,
  * and the ordering contract below.</p>
@@ -16,7 +16,7 @@
  * <h2>2. Foreign-window behaviour</h2>
  * <p>Foreign damage landed mid-combo re-arms the victim's hurt window; the next
  * era knock is then window-swallowed and the combo's motion chain breaks. That
- * failure chain is precisely WHY integrators defer their own effects: Mental
+ * failure chain is precisely WHY integrators defer their own effects: VexMotion
  * publishes combat truth, and the integrator defers or shapes its own effects
  * around it — the ownership split. An integrator that fires its damage/effects
  * blindly mid-combo re-arms the window itself and breaks the very chain it meant

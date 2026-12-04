@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
  * see. A pure notification (not cancellable), so a consumer can arm its own
  * deferral for the developing window exactly, before the combo ever promotes.
  *
- * <p>"Qualifying knock" is precise: a melee knock Mental <em>confirmed shipped</em>
+ * <p>"Qualifying knock" is precise: a melee knock VexMotion <em>confirmed shipped</em>
  * on the victim's {@code PlayerVelocityEvent} — a foreign plugin that cancels
  * that velocity event never advances a chain (D1), and a natively blocked melee
  * hit DOES qualify, because it re-delivers through the same authoritative
@@ -68,7 +68,7 @@ public final class ComboChainEvent extends Event {
     }
 
     /**
-     * The Mental-clock tick (see {@link VexMotionCombat}) by which the next
+     * The VexMotion-clock tick (see {@link VexMotionCombat}) by which the next
      * qualifying knock must ship or this chain dies. Compute "ticks remaining"
      * only as a delta against {@link VexMotionCombat#currentTick()}.
      */

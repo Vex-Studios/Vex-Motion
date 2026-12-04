@@ -20,9 +20,8 @@ class PotFillPermissionTest {
     }
 
     @Test
-    void earlierNodesPassWhileTheDefaultIsInUse() {
+    void mentalsNodePassesWhileTheDefaultIsInUse() {
         assertTrue(PotFillCommand.permitted(holding("mental.pots.fill"), DEFAULT));
-        assertTrue(PotFillCommand.permitted(holding("battlemotion.pots.fill"), DEFAULT));
         assertFalse(PotFillCommand.permitted(holding(), DEFAULT));
     }
 

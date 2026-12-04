@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Pins the byte-identity archive behind the pristine preset upgrade
  * ({@link SupersededPresets#isSupersededBundleText}). Every historical bundled
- * revision (the 1.0.0-beta.1 Battle Motion files included) is stored verbatim
+ * revision (the 1.0.0-beta.1 files included) is stored verbatim
  * under {@code superseded-bundles/}; this test
  * recomputes each hash by asking the kernel to recognise the text (both LF and
  * CRLF), proves NO archived revision collides with a current bundle (the
@@ -68,7 +68,7 @@ class SupersededBundleHashTest {
         map.put("custom@1.5.0.yml", "custom");
         map.put("custom@2.4.0.yml", "custom");
         map.put("custom@2.4.8.yml", "custom");
-        // The 1.0.0-beta.1 files, shipped under the earlier name Battle Motion.
+        // The 1.0.0-beta.1 files (the fork's first release).
         for (String preset : List.of("badlion", "custom", "kohi", "legacy-1.7", "minehq", "mmc", "signature",
                 "velt", "ct8c", "modern-combo", "modern-uplift", "modern-vanilla")) {
             map.put(preset + "@1.0.0-beta.1.yml", preset);

@@ -10,11 +10,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import lat.vex.motion.api.client.VexClientCapability;
 import lat.vex.motion.kernel.profile.KnockbackProfile;
 import lat.vex.motion.core.config.settings.ComboSettings;
 import lat.vex.motion.core.config.settings.ChargedAttackSettings;
+import lat.vex.motion.core.config.settings.ClientLinkSettings;
 import lat.vex.motion.core.config.settings.CompensationSettings;
 import lat.vex.motion.core.config.settings.CraftingSettings;
 import lat.vex.motion.core.config.settings.DropProtectionSettings;
@@ -261,6 +264,33 @@ class SnapshotTest {
         // Explicit true and an absent section both read true.
         assertTrue(parse("metrics:\n  enabled: true\n", "", "", "").snapshot().metricsEnabled());
         assertTrue(parse("", "", "", "").snapshot().metricsEnabled());
+    }
+
+    @Test
+    void clientLinkReadsFromTheConfig() throws Exception {
+        // An absent section links with every capability on, without an issue.
+        SnapshotParser.Result absent = parse("", "", "", "");
+        assertEquals(ClientLinkSettings.DEFAULTS, absent.snapshot().clientLink());
+        assertEquals(EnumSet.allOf(VexClientCapability.class), absent.snapshot().clientLink().capabilities());
+
+        SnapshotParser.Result tuned = parse("""
+                client-link:
+                  enabled: false
+                  server-id: arena-1
+                  notify: false
+                """, "", "", "");
+        assertTrue(tuned.issues().isEmpty(), () -> "unexpected issues: " + tuned.issues());
+        ClientLinkSettings link = tuned.snapshot().clientLink();
+        assertFalse(link.enabled());
+        assertEquals("arena-1", link.serverId());
+        assertEquals(EnumSet.of(VexClientCapability.RULES, VexClientCapability.MATCH), link.capabilities());
+
+        // A server id the client would refuse falls back to the default, loudly.
+        SnapshotParser.Result bad = parse("client-link:\n  server-id: \"§cRed\"\n", "", "", "");
+        assertEquals(ClientLinkSettings.DEFAULT_SERVER_ID, bad.snapshot().clientLink().serverId());
+        assertEquals(1, bad.issues().size(), () -> "issues: " + bad.issues());
+        SnapshotParser.Result tooLong = parse("client-link:\n  server-id: " + "a".repeat(65) + "\n", "", "", "");
+        assertEquals(ClientLinkSettings.DEFAULT_SERVER_ID, tooLong.snapshot().clientLink().serverId());
     }
 
     @Test
