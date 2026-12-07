@@ -188,6 +188,14 @@ jobs:
           name: release-integration-log-${{ matrix.version }}
           path: modules/core/build/integration-test-logs/${{ matrix.version }}.log
 
+      # The end of the server log right in the job's output, so a failed or hung boot can be read
+      # without downloading the artifact.
+      - name: Show the end of the server log
+        if: failure() || cancelled()
+        env:
+          MATRIX_VERSION: ${{ matrix.version }}
+        run: tail -n 150 "modules/core/build/integration-test-logs/$MATRIX_VERSION.log" || true
+
   # The Folia gate — release-only (ci: "release" in project/support-matrix.json). Boots
   # a real Folia server (fetched from the Folia project on the PaperMC API by the
   # RunServer's Folia downloads service) with VexMotion + the tester, which

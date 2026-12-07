@@ -179,7 +179,7 @@ run_one() {
     cp "$MENTAL_JAR" "$TESTER_JAR" "$dir/plugins/"
 
     # The declared Multi-Release bytecodeTier for this entry — passed to the tester
-    # as -Dmental.tester.tier so its boot suite asserts the tree that actually loaded.
+    # as -Dvexmotion.tester.tier so its boot suite asserts the tree that actually loaded.
     local tier
     tier=$(tier_for "$version")
 
@@ -199,8 +199,8 @@ run_one() {
     # Bare 'nogui' token: the legacy joptsimple REJECTS the dashed --nogui form
     # (help-dumps + exits — scout-proven range-wide); bare nogui works everywhere.
     ( cd "$dir" && exec $keepawake "$java" -Xmx768M -Dcom.mojang.eula.agree=true \
-            -Ddisable.watchdog=true -Dmental.tester.nonce="$nonce" \
-            -Dmental.tester.tier="$tier" \
+            -Ddisable.watchdog=true -Dvexmotion.tester.nonce="$nonce" \
+            -Dvexmotion.tester.tier="$tier" \
             -jar "$jar" nogui --port "$port" ) > "$log" 2>&1 &
     local server=$!
 

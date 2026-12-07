@@ -57,7 +57,7 @@ val supportEntries: List<SupportEntry> =
             // The suite tier the tester runs on this version (full | boot | combat-smoke); the boot tier
             // is the legacy-backport classload/boot-safety suite. bytecodeTier is the Multi-Release class
             // major this entry's plugin loader × JVM actually reads from the mega jar (52 base / 61
-            // versions/17) — passed as -Dmental.tester.tier so the loaded tree is asserted live per-entry.
+            // versions/17) — passed as -Dvexmotion.tester.tier so the loaded tree is asserted live per-entry.
             suites = entry["suites"] as String,
             bytecodeTier = (entry["bytecodeTier"] as Number).toInt(),
         )
@@ -679,7 +679,7 @@ fun registerIntegrationServer(
     val label = version + flavour
 
     // A fresh freshness nonce per Gradle invocation, shared by this run+check
-    // pair: the run task stamps it into the boot (-Dmental.tester.nonce), the
+    // pair: the run task stamps it into the boot (-Dvexmotion.tester.nonce), the
     // tester echoes it into the verdict line, and the check accepts ONLY this
     // nonce. A leftover test-results.txt from an earlier boot fails the check
     // structurally — it can never masquerade as this run's PASS.
@@ -708,8 +708,8 @@ fun registerIntegrationServer(
         // Java-version-guard bypass flag is passed: every legacy build runs its
         // newest clean flagless JVM, and the v52 base tree loads there natively.
         jvmArgs("-Dcom.mojang.eula.agree=true", "-Ddisable.watchdog=true", "-Xmx2G",
-                "-Dmental.tester.nonce=$nonce", "-Dmental.tester.suites=$suites",
-                "-Dmental.tester.tier=$bytecodeTier")
+                "-Dvexmotion.tester.nonce=$nonce", "-Dvexmotion.tester.suites=$suites",
+                "-Dvexmotion.tester.tier=$bytecodeTier")
         javaLauncher.set(javaToolchains.launcherFor {
             languageVersion.set(JavaLanguageVersion.of(jdk))
         })
