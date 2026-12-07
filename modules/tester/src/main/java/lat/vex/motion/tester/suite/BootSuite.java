@@ -88,7 +88,7 @@ public final class BootSuite {
                     // Q1/H5: the Multi-Release tree that actually loaded is a per-version live fact, not
                     // an assumption. The plugin self-inspects its own class bytes (the SAME value the boot
                     // report prints); the tester asserts it against the expected tier — the entry-declared
-                    // -Dmental.tester.tier when Phase 2 wires it per-entry, else the JVM-derived default
+                    // -Dvexmotion.tester.tier when Phase 2 wires it per-entry, else the JVM-derived default
                     // (Java 17+ ⇒ original versions/17 v61; Java 8–16 ⇒ base v52 — no versions/16 tier exists).
                     // A modern loader that surprised us by serving the downgraded base fails HERE, loudly.
                     int actual = mental.loadedBytecodeMajor();
@@ -248,13 +248,13 @@ public final class BootSuite {
 
     /**
      * The class-file major the plugin's bytecode is expected to load at on this server.
-     * The entry-declared {@code -Dmental.tester.tier} (an integer major) wins when present —
+     * The entry-declared {@code -Dvexmotion.tester.tier} (an integer major) wins when present —
      * Phase 2 sets it per matrix entry from the support-matrix {@code bytecodeTier}. Absent,
      * it derives from the running JVM's feature version: Java 17+ reads the original
      * versions/17 tree (v61); everything below (Java 8–16) reads the mega-jar base (v52).
      * There is NO versions/16 tier — jvmdg 1.3.6 cannot co-produce it alongside versions/17
      * (Phase 1 escalation 1) — so even a Java-16 MR-aware loader finds no versioned tier
-     * ≤ 16 and reads base. (The per-entry -Dmental.tester.tier is the authority in the
+     * ≤ 16 and reads base. (The per-entry -Dvexmotion.tester.tier is the authority in the
      * matrix; this default only backs ad-hoc boots that do not set it.)
      */
     private static int expectedBytecodeMajor() {

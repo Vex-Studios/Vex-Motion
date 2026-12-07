@@ -16,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
  * earlier server boot can never be mistaken for this run's answer: the Gradle
  * check task and the concurrent-matrix script both reject any file whose nonce
  * is not the one this exact invocation generated. See {@code
- * -Dmental.tester.nonce} in core/build.gradle.kts and integration-matrix.sh.</p>
+ * -Dvexmotion.tester.nonce} in core/build.gradle.kts and integration-matrix.sh.</p>
  */
 final class TestResultWriter {
 

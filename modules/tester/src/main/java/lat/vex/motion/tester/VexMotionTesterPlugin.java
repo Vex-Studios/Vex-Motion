@@ -65,7 +65,7 @@ public final class VexMotionTesterPlugin extends JavaPlugin {
             return;
         }
 
-        // The suite tier for this boot, from the integration harness (-Dmental.tester.suites). "boot" is
+        // The suite tier for this boot, from the integration harness (-Dvexmotion.tester.suites). "boot" is
         // the legacy-backport classload/boot-safety tier: run BootSuite ONLY, whatever else is detected —
         // feature correctness on those versions is promoted per-phase. Any other value (or absent, a manual
         // boot) keeps the historical behavior, so every modern/Folia entry is untouched.
