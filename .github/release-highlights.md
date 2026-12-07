@@ -1,4 +1,4 @@
-<!-- v1.1.0-beta.1 -->
+<!-- v1.1.0 -->
 - The plugin is now called VexMotion, part of the Vex Client ecosystem. Combat behaviour
   (knockback, damage, hit registration, presets) is unchanged.
 - Use `/vexmotion`; Mental's `/mental` and `/mtl` still work as aliases.
