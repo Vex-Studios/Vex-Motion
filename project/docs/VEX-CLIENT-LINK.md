@@ -1,6 +1,6 @@
 # VexMotion ↔ Vex Client — design da conexão
 
-Estado: **implementado no VexMotion 1.1.0-beta.1** (API 4.1.0), lado do servidor. Testado com testes de
+Estado: **implementado no VexMotion 1.1.0** (API 4.1.0), lado do servidor. Testado com testes de
 unidade contra os mesmos bytes do client; **ainda não testado com o client de verdade** (não havia client
 nem servidor com jogador real no ambiente em que foi feito).
 
