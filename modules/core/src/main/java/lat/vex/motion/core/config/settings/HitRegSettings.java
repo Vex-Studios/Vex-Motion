@@ -20,8 +20,8 @@ public record HitRegSettings(
     public static final long FEEDBACK_INTERVAL_AUTO = -1L;
 
     /**
-     * Rewound-reach validation for player-vs-player attack packets. Off by
-     * default and deferred entirely to a detected anticheat.
+     * Rewound-reach validation for player-vs-player attack packets. On by
+     * default (secure by default) and deferred entirely to a detected anticheat.
      */
     public record ReachValidation(
             boolean enabled,
@@ -30,7 +30,7 @@ public record HitRegSettings(
             int interpolationOffsetMillis,
             int rewindCapMillis) {
 
-        public static final ReachValidation DEFAULTS = new ReachValidation(false, 3.0, 0.4, 100, 500);
+        public static final ReachValidation DEFAULTS = new ReachValidation(true, 3.0, 0.4, 100, 500);
     }
 
     public static final HitRegSettings DEFAULTS = new HitRegSettings(

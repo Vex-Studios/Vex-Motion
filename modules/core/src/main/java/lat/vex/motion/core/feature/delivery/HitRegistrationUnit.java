@@ -36,6 +36,7 @@ import lat.vex.motion.kernel.model.TickStamp;
 import lat.vex.motion.kernel.port.TickClock;
 import lat.vex.motion.kernel.profile.KnockbackProfile;
 import lat.vex.motion.kernel.profile.ResistancePolicy;
+import lat.vex.motion.kernel.wire.AttackGate;
 import lat.vex.motion.kernel.wire.CompensationQuery;
 import lat.vex.motion.kernel.wire.CpsLimiter;
 import lat.vex.motion.kernel.wire.LatencyModel;
@@ -298,6 +299,24 @@ public final class HitRegistrationUnit implements FeatureUnit {
                     return;
                 }
                 damageable = resolved;
+            }
+
+            // Server-side preconditions, decided BEFORE anything reaches the victim:
+            // plan() below pre-sends the knock to the victim's client, and the
+            // authoritative step's own world/reach/state checks only run after that.
+            // The attacker must not be the victim, both must be able to fight, stand in
+            // the same world, and be within the same reach the authoritative step
+            // enforces (isInReach). A refused swing stays off the fast path and is left
+            // to vanilla, which judges it with its own rules (and disconnects a
+            // self-attack, as vanilla does).
+            if (playerVictim != null) {
+                AttackGate.Refusal refusal =
+                        sessions.attackGate().check(attackerId, victimId, MAX_REACH_SQUARED);
+                if (refusal != null) {
+                    debug.log(() -> "fast-path hit REFUSED (" + refusal + "): attacker " + attackerId
+                            + " victim " + victimId);
+                    return;
+                }
             }
 
             if (playerVictim != null && !passesReach(attackerId, victimId, settings)) {

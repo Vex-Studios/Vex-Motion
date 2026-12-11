@@ -17,11 +17,11 @@ hit-registration:
   # misses by more than max-reach + leniency at every candidate instant.
   # A sanity gate against blatant reach, deliberately lenient; while a
   # known anticheat is detected (anticheat.mode in config.yml) VexMotion
-  # defers to it and this check idles. Off by default — enable it on
-  # servers that run no anticheat. Creative attackers are exempt, and the
+  # defers to it and this check idles. On by default, so a server with no
+  # anticheat is covered out of the box. Creative attackers are exempt, and the
   # 1.20.5+ entity-interaction-range attribute is honored when raised.
   reach-validation:
-    enabled: false
+    enabled: true
     # Survival attack reach, attacker eye to the victim's hitbox.
     max-reach: 3.0
     # Slack for hitbox/eye-height approximation and victim motion.
