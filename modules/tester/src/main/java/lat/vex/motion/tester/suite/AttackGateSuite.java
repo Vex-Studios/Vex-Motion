@@ -52,11 +52,10 @@ public final class AttackGateSuite {
             });
             UUID a = attacker.uuid();
             UUID v = victim.uuid();
-            context.awaitUntil(() -> gate.presenceOf(a) != null && gate.presenceOf(v) != null, 40,
-                    "both players' presences to be published");
-
-            context.expect(gate.check(a, v, MAX_REACH_SQUARED) == null,
-                    "a close same-world swing must pass the gate, got " + gate.check(a, v, MAX_REACH_SQUARED));
+            // Presences are republished every session tick, so wait for the spawn positions to land.
+            context.awaitUntil(() -> gate.check(a, v, MAX_REACH_SQUARED) == null, 40,
+                    () -> "a close same-world swing to pass the gate (got " + gate.check(a, v, MAX_REACH_SQUARED)
+                            + "; attacker " + gate.presenceOf(a) + ", victim " + gate.presenceOf(v) + ")");
             context.expect(gate.check(a, a, MAX_REACH_SQUARED) == AttackGate.Refusal.SELF,
                     "attacking oneself must be refused");
 
