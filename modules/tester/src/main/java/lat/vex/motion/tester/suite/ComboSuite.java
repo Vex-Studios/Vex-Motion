@@ -760,7 +760,7 @@ public final class ComboSuite {
             context.syncRun(() -> {
                 mental.overlaySet("modules.combo-reach-handicap", false);
                 mental.overlaySet("modules.combo-hold", false);
-                mental.overlaySet("hit-registration.reach-validation.enabled", false);
+                mental.overlayRemove("hit-registration.reach-validation.enabled");
                 mental.reloadAll();
             });
         }

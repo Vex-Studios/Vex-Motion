@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lat.vex.motion.platform.Scheduling;
 import lat.vex.motion.platform.TaskHandle;
+import lat.vex.motion.tester.suite.AttackGateSuite;
 import lat.vex.motion.tester.suite.BlockingSuite;
 import lat.vex.motion.tester.suite.BootSuite;
 import lat.vex.motion.tester.suite.CombatTest8cSuite;
@@ -100,6 +101,7 @@ public final class VexMotionTesterPlugin extends JavaPlugin {
                 suite.addAll(FeedbackSuite.tests(mental, this));
                 suite.addAll(FeedbackCoherenceSuite.tests(mental, this));
                 suite.addAll(HitboxSuite.tests(mental, this));
+                suite.addAll(AttackGateSuite.tests(mental, this));
                 suite.addAll(InventoryRulesSuite.tests(mental, this));
                 suite.addAll(PotsSuite.tests(mental, this));
                 suite.addAll(CommandSuite.tests(mental, this));

@@ -29,6 +29,7 @@ import lat.vex.motion.kernel.model.PlayerView;
 import lat.vex.motion.kernel.model.TickStamp;
 import lat.vex.motion.kernel.port.TickClock;
 import lat.vex.motion.kernel.profile.KnockbackProfile;
+import lat.vex.motion.kernel.wire.AttackGate;
 import lat.vex.motion.kernel.wire.GroundFsm;
 import lat.vex.motion.kernel.wire.PositionRing;
 import lat.vex.motion.platform.Attributes;
@@ -46,6 +47,7 @@ import lat.vex.motion.core.config.Snapshot;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -126,6 +128,8 @@ public final class SessionService implements Listener, SessionAccess {
      * ledger is never double-fed.
      */
     private final ConcurrentHashMap<UUID, GroundFsm> samplers = new ConcurrentHashMap<>();
+    /** Each player's frozen world, position and fighting state — the fast path's pre-hit gate. */
+    private final AttackGate attackGate = new AttackGate();
 
     /** Forget hooks other subsystems register (connection domains, latency, valve). */
     private final List<Consumer<UUID>> forgetHooks = new ArrayList<>();
@@ -173,6 +177,28 @@ public final class SessionService implements Listener, SessionAccess {
     /** The per-player position ring the fast path rewinds through (reach) and reads latest (pre-send). */
     public PositionRing positions() {
         return positions;
+    }
+
+    /**
+     * Where each player stands and whether it can fight, published on its owning thread:
+     * the netty fast path refuses a swing that fails it before anything reaches the victim.
+     */
+    public AttackGate attackGate() {
+        return attackGate;
+    }
+
+    /** Publishes {@code player}'s presence at {@code location} for the fast path's pre-hit gate. */
+    private void publishPresence(Player player, Location location, boolean dead) {
+        World world = location.getWorld();
+        if (world == null) {
+            // No world to compare against: a stale presence would be wrong, so drop it and
+            // let the gate refuse (vanilla then judges the swing) until the next tick publishes.
+            attackGate.forget(player.getUniqueId());
+            return;
+        }
+        attackGate.publish(player.getUniqueId(), new AttackGate.Presence(world.getUID(),
+                player.getGameMode() == GameMode.SPECTATOR, dead,
+                location.getX(), location.getY(), location.getZ()));
     }
 
     /** Registers the join/quit/world-change listeners and adopts already-online players. */
@@ -322,6 +348,10 @@ public final class SessionService implements Listener, SessionAccess {
         // residual so no phantom knock crosses it (the FSM resyncs on the next
         // movement packet independently).
         enqueue(event.getPlayer().getUniqueId(), new LedgerEvent.Reset(clock.current()));
+        // The pre-hit gate must see the new world at once, not a tick later: until then a
+        // swing from the old world's neighbours would still read as same-world.
+        Player player = event.getPlayer();
+        publishPresence(player, player.getLocation(), player.isDead());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -329,6 +359,8 @@ public final class SessionService implements Listener, SessionAccess {
         // Death → respawn re-grounds the player; forget the flight residual so no
         // pre-death knock survives into the respawn.
         enqueue(event.getEntity().getUniqueId(), new LedgerEvent.Reset(clock.current()));
+        Player player = event.getEntity();
+        publishPresence(player, player.getLocation(), true);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -339,6 +371,7 @@ public final class SessionService implements Listener, SessionAccess {
         Location location = event.getRespawnLocation();
         positions.record(event.getPlayer().getUniqueId(),
                 location.getX(), location.getY(), location.getZ(), System.nanoTime());
+        publishPresence(event.getPlayer(), location, false);
     }
 
     void join(Player player) {
@@ -357,6 +390,7 @@ public final class SessionService implements Listener, SessionAccess {
         // record(), so viewOf() is non-null while positions.latest() would be null.
         Location location = player.getLocation();
         positions.record(id, location.getX(), location.getY(), location.getZ(), System.nanoTime());
+        publishPresence(player, location, player.isDead());
         scheduleTick(player, id);
     }
 
@@ -417,6 +451,7 @@ public final class SessionService implements Listener, SessionAccess {
             playerIdByEntityId.remove(entityId, id);
         }
         positions.forget(id);
+        attackGate.forget(id);
         // Drop any published combo view for this victim (gen-3 §6). Defensive
         // hygiene — the quit path's RETIRED terminal already publishes the NONE
         // removal — but a forget without a prior terminal (a keeperless session)
@@ -493,6 +528,7 @@ public final class SessionService implements Listener, SessionAccess {
         steps.run(id, "recordPosition", () -> {
             Location location = player.getLocation();
             positions.record(id, location.getX(), location.getY(), location.getZ(), System.nanoTime());
+            publishPresence(player, location, player.isDead());
         });
     }
 
