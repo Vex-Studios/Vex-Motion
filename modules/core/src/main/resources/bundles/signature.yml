@@ -61,6 +61,7 @@ modules:
   fishing-knockback: true         # 1.7 rod combat — hooks are zero-damage knocks
   rod-velocity: true              # 1.7 rod cast feel (launch speed, spread, gravity)
   projectile-knockback: true      # 1.7 projectile knockback (snowballs, eggs, pearls, arrows)
+  legacy-throwables: false        # 1.7.10 throws, no thrower motion (opt-in)
 
   # ── The 13 Combat Test 8c rule features — all OFF ─────────────────────────
   weapon-attack-speeds: false

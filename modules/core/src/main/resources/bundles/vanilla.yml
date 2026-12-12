@@ -6,7 +6,7 @@
 #  into VexMotion's machine overlay in one atomic reload; editing this file changes
 #  what a FUTURE apply does, not the running server.
 #
-#  This bundle turns EVERYTHING off — all 44 toggleable modules, including the
+#  This bundle turns EVERYTHING off — all 45 toggleable modules, including the
 #  delivery engine — and selects the `modern-vanilla` knockback profile (vanilla's
 #  own two-stage formula, no VexMotion shaping). By the zero-touch invariant a
 #  disabled feature does NOTHING to the game, so applying this makes VexMotion
@@ -74,5 +74,6 @@ modules:
   fishing-knockback: false
   rod-velocity: false
   projectile-knockback: false
+  legacy-throwables: false
 
 # settings: (unset) — nothing to tune when everything is off.
