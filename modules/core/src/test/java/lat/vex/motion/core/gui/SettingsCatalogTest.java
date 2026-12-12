@@ -42,7 +42,7 @@ class SettingsCatalogTest {
             Feature.TOOL_DURABILITY, Feature.SWORD_BLOCKING, Feature.ATTACK_COOLDOWN,
             Feature.ATTACK_SOUNDS, Feature.SWEEP, Feature.GOLDEN_APPLES,
             Feature.ENDER_PEARL_COOLDOWN, Feature.REGEN, Feature.POTION_DURATIONS,
-            Feature.POTION_VALUES, Feature.HITBOX,
+            Feature.POTION_VALUES, Feature.HITBOX, Feature.LEGACY_THROWABLES,
             // Combat Test 8c rule features that are era-fixed toggles (the two with
             // tunables — WEAPON_ATTACK_SPEEDS, CHARGED_ATTACKS — own settings pages).
             Feature.CT8C_PROJECTILES, Feature.CT8C_DAMAGE, Feature.CT8C_CRITS,

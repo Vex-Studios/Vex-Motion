@@ -49,7 +49,7 @@ modules:
   ct8c-projectiles: true          # snowball/egg 0-dmg knock, 4-tick gate, bow fatigue
   cleaving: true                  # the axe-only Cleaving enchant (probe-gated ~1.21.3+)
 
-  # ── The 24 classic 1.7/1.8 rule features — all OFF ────────────────────────
+  # ── The 25 classic 1.7/1.8 rule features — all OFF ────────────────────────
   # These are the "signature" 1.7 feel; CT8c replaces every one of them, so the
   # bundle states them explicitly OFF rather than leaving stale toggles behind.
   old-armour-strength: false
@@ -76,5 +76,6 @@ modules:
   damage-indicators: false
   death-effects: false
   drop-protection: false
+  legacy-throwables: false        # the 1.7.10 launch; CT8c shapes throws its own way
 
 # settings: (unset) — the CT8c defaults already ARE the CT8c values.

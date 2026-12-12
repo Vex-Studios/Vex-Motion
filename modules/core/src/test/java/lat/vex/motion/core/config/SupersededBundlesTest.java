@@ -11,6 +11,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
@@ -33,8 +34,15 @@ class SupersededBundlesTest {
         }
     }
 
+    /** Every archived revision, oldest first. */
+    private static final List<String> REVISIONS = List.of("1.0.0-beta.1", "1.1.0");
+
     private static String archived(String bundle) {
-        return resource("superseded-rules-bundles/" + bundle + "@1.0.0-beta.1.yml");
+        return archived(bundle, "1.0.0-beta.1");
+    }
+
+    private static String archived(String bundle, String revision) {
+        return resource("superseded-rules-bundles/" + bundle + "@" + revision + ".yml");
     }
 
     @Test
@@ -49,13 +57,16 @@ class SupersededBundlesTest {
     }
 
     @Test
-    void theBeta1BundlesAreRecognisedInLfAndCrlf() {
+    void theArchivedBundlesAreRecognisedInLfAndCrlf() {
         for (String bundle : ConfigStore.BUNDLED_BUNDLES) {
-            String text = archived(bundle);
-            assertTrue(SupersededBundles.isSupersededBundleText(bundle, text),
-                    () -> "the 1.0.0-beta.1 " + bundle + " bundle must be recognised as superseded");
-            assertTrue(SupersededBundles.isSupersededBundleText(bundle, text.replace("\n", "\r\n")),
-                    () -> "the 1.0.0-beta.1 " + bundle + " bundle must still match after CRLF normalization");
+            for (String revision : REVISIONS) {
+                String text = archived(bundle, revision);
+                assertTrue(SupersededBundles.isSupersededBundleText(bundle, text),
+                        () -> "the " + revision + " " + bundle + " bundle must be recognised as superseded");
+                assertTrue(SupersededBundles.isSupersededBundleText(bundle, text.replace("\n", "\r\n")),
+                        () -> "the " + revision + " " + bundle
+                                + " bundle must still match after CRLF normalization");
+            }
         }
     }
 
@@ -68,7 +79,11 @@ class SupersededBundlesTest {
     @Test
     void everyArchivedHashHasItsTextInTheArchive() {
         for (String bundle : ConfigStore.BUNDLED_BUNDLES) {
-            assertEquals(Set.of(sha256Hex(archived(bundle))),
+            Set<String> expected = new TreeSet<>();
+            for (String revision : REVISIONS) {
+                expected.add(sha256Hex(archived(bundle, revision)));
+            }
+            assertEquals(expected,
                     new TreeSet<>(SupersededBundles.archivedHashes(bundle)),
                     () -> "the archived " + bundle + " text must reproduce exactly the class's hash set");
         }
