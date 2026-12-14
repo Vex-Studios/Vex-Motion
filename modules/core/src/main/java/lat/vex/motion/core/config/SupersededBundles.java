@@ -31,15 +31,19 @@ public final class SupersededBundles {
      * {@code bundles/*.yml} resource changes. The first entries are the
      * 1.0.0-beta.1 bundles (the fork's first release): same
      * module maps, but their comments and descriptions still named Mental. The
-     * verbatim texts live under the {@code superseded-rules-bundles/} test resources.
+     * verbatim texts live under the {@code superseded-rules-bundles/} test resources. The
+     * 1.1.0 entries are the bundles before {@code legacy-throwables} joined their module maps.
      */
     private static final Map<String, Set<String>> ARCHIVED_HASHES = Map.of(
             "ct8c", Set.of(
-                    "d8e0770af6880c5acd06a4f6d8d6b8d4a452b04aeda8abbbab72d1461b8dbfa6"), // ct8c@1.0.0-beta.1
+                    "d8e0770af6880c5acd06a4f6d8d6b8d4a452b04aeda8abbbab72d1461b8dbfa6", // ct8c@1.0.0-beta.1
+                    "e2b43476dc751c18c4190b163bb17b25c577ad1002ee6b89b56e58c66276e90b"), // ct8c@1.1.0
             "signature", Set.of(
-                    "5aafb2bc8a66119b0fc42d29ce4d6bb21337153bc30798111a001676d028bdad"), // signature@1.0.0-beta.1
+                    "5aafb2bc8a66119b0fc42d29ce4d6bb21337153bc30798111a001676d028bdad", // signature@1.0.0-beta.1
+                    "a7388328fb1bb4ec42e41249deb01bbcfa8af73636ab7c98ae2caa51c44b2da3"), // signature@1.1.0
             "vanilla", Set.of(
-                    "ed19fe1dfaac36593090c5c33de2c35dfe4b5be35cb397e010f9ff9458f24ec5")); // vanilla@1.0.0-beta.1
+                    "ed19fe1dfaac36593090c5c33de2c35dfe4b5be35cb397e010f9ff9458f24ec5", // vanilla@1.0.0-beta.1
+                    "dd46b5562bdbef46656567debdd103cbf40382ce35abffa0d14e7a407a811842")); // vanilla@1.1.0
 
     private SupersededBundles() {}
 

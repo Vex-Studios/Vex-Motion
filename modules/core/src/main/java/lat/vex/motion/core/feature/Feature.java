@@ -125,6 +125,16 @@ public enum Feature {
                     Facets.none("thrown damage is nulled, not shaped")),
             new SettingsKey<>("ct8c-projectiles", NoSettings.class)),
 
+    LEGACY_THROWABLES("legacy-throwables", Family.KNOCKBACK, "1.7 Throwables",
+            "1.7.10 throws — snowballs, eggs, pearls and potions leave along the look with a gaussian spread and none of the thrower's motion.",
+            "ENDER_PEARL", false,
+            new Facets(
+                    Facets.handled(),
+                    Facets.none("server-side launch velocity only"),
+                    Facets.none("no damage contribution"),
+                    Facets.none("no damage contribution")),
+            new SettingsKey<>("legacy-throwables", NoSettings.class)),
+
     /* -------------------------------- DAMAGE -------------------------------- */
 
     ARMOUR_STRENGTH("old-armour-strength", Family.DAMAGE, "Old Armour Strength",

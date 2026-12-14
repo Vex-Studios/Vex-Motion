@@ -68,14 +68,15 @@ class RulesBundleApplyTest {
                 "disable-sword-sweep", "old-golden-apples", "disable-enderpearl-cooldown",
                 "old-player-regen", "old-potion-durations", "old-potion-values", "disable-crafting",
                 "disable-offhand", "old-hitboxes", "combo-hold", "combo-reach-handicap", "pot-fill",
-                "fast-pots", "hit-feedback", "damage-indicators", "death-effects", "drop-protection")) {
+                "fast-pots", "hit-feedback", "damage-indicators", "death-effects", "drop-protection",
+                "legacy-throwables")) {
             expected.put("modules." + key, false);
         }
         expected.put("knockback.profile", "ct8c");
 
-        // Exact key set + values (13 on, 24 off, one profile — 38 keys, no effects.preset).
+        // Exact key set + values (13 on, 25 off, one profile — 39 keys, no effects.preset).
         assertEquals(expected, plan.overlay());
-        assertEquals(38, plan.overlay().size());
+        assertEquals(39, plan.overlay().size());
         // Deterministic order: CT8c keys, then classics, then the profile.
         assertIterableEquals(new ArrayList<>(expected.keySet()),
                 new ArrayList<>(plan.overlay().keySet()));
@@ -91,8 +92,8 @@ class RulesBundleApplyTest {
         assertEquals("signature", plan.overlay().get("effects.preset"));
         assertEquals(Boolean.TRUE, plan.overlay().get("modules.hit-registration"));
         assertEquals(Boolean.FALSE, plan.overlay().get("modules.ct8c-damage"));
-        // 44 module keys + profile + preset.
-        assertEquals(46, plan.overlay().size());
+        // 45 module keys + profile + preset.
+        assertEquals(47, plan.overlay().size());
     }
 
     @Test

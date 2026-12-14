@@ -69,7 +69,9 @@ class FeatureRegistryTest {
             "ct8c-potions",
             "ct8c-reach",
             "ct8c-projectiles",
-            "cleaving");
+            "cleaving",
+            // 1.7.10 throws, from the VexClient parity work against the 1.7.10 jar
+            "legacy-throwables");
 
     @Test
     void yamlKeysAreExactlyTheOperatorContractSetUniqueAndNonNull() {

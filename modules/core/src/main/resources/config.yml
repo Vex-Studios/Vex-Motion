@@ -417,6 +417,11 @@ modules:
   # critical arrow); projectiles inherit only the thrower's aim-direction momentum.
   # (Projectile i-frames live in ct8c-iframes.) Default OFF (era-exact no-op).
   ct8c-projectiles: false
+  # legacy-throwables: 1.7.10 throws — a snowball, egg, ender pearl, splash potion
+  # or bottle o' enchanting a player throws leaves along the look (potions and
+  # bottles 20 degrees up) with 1.7.10's gaussian spread and NONE of the thrower's
+  # own motion, which the modern launch adds. Default OFF (era-exact no-op).
+  legacy-throwables: false
   # cleaving: the CT8c axe-only Cleaving enchantment (max 3, incompatible with
   # Sharpness/Smite/Bane) — +1+level damage folded through ct8c-damage and
   # +10 ticks/level of shield disable consumed by ct8c-shields. A real enchantment

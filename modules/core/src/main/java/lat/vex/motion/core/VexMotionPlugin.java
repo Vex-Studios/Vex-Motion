@@ -125,6 +125,7 @@ import lat.vex.motion.core.feature.knockback.Ct8cProjectilesUnit;
 import lat.vex.motion.core.feature.knockback.FishingKnockbackUnit;
 import lat.vex.motion.core.feature.knockback.KnockbackUnit;
 import lat.vex.motion.core.feature.knockback.LatencyCompensationUnit;
+import lat.vex.motion.core.feature.knockback.LegacyThrowablesUnit;
 import lat.vex.motion.core.feature.knockback.ProjectileKnockbackUnit;
 import lat.vex.motion.core.feature.knockback.RodVelocityUnit;
 import lat.vex.motion.core.rim.ConnectionDomains;
@@ -888,6 +889,7 @@ public final class VexMotionPlugin extends JavaPlugin {
         reconciler.register(new FishingKnockbackUnit(
                 sessions, scheduling, this::snapshot, hitIds, clock, folia));
         reconciler.register(new RodVelocityUnit(scheduling));
+        reconciler.register(new LegacyThrowablesUnit());
         reconciler.register(new ProjectileKnockbackUnit(
                 this, sessions, scheduling, this::snapshot, hitIds, clock,
                 platformProfile.projectileKnockbackRestored()));
